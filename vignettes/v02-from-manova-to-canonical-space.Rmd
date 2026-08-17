@@ -1,0 +1,35 @@
+---
+title: "From MANOVA to canonical space"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{From MANOVA to canonical space}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+MANOVA asks whether group mean vectors differ; canonical discriminant analysis asks which linear combinations of the response variables display those differences most efficiently.
+
+```{r}
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width, data=iris)
+cda_manova(fit, test="Pillai")
+cda_dimensions(fit)
+```
+
+The core generalized eigenproblem is
+
+\[
+H a_k = \lambda_k E a_k,
+\]
+
+where `E` is the within-group SSCP matrix and `H` is the between-group (hypothesis) SSCP matrix. The maximum number of non-zero canonical dimensions is `min(p, g - 1)`.
+
+```{r}
+cda_matrices(fit)[c("E","H")]
+```
+
+Use Pillai or another justified multivariate statistic for the omnibus question, and use canonical roots for interpretation rather than treating the first plot as a replacement for MANOVA.

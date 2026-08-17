@@ -1,0 +1,39 @@
+---
+title: "Permutation and bootstrap inference"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Permutation and bootstrap inference}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+Sequential canonical-root inference is available through a classical approximation and through permutation.
+
+```{r}
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width, data=iris)
+cda_test_dimensions(fit, method="bartlett")
+set.seed(4)
+cda_test_dimensions(fit, method="permutation", B=99, seed=4)
+```
+
+For blocked or restricted designs, provide an exchangeability `strata` vector. Unrestricted label permutation is not appropriate when the experimental design does not make observations exchangeable.
+
+For heteroscedastic or non-normal MANOVA sensitivity, `MANOVA.RM` can be invoked explicitly:
+
+```{r eval=FALSE}
+cda_manova(fit, method="resampling", resampling="WildBS", iter=9999, seed=4)
+```
+
+This produces WTS/MATS resampling inference and is kept distinct from the descriptive canonical coordinates.
+
+Bootstrap is used for stability rather than silently replacing every classical test:
+
+```{r eval=FALSE}
+st <- cda_stability(fit, R=999, seed=4)
+cda_subspace_stability(st)
+```

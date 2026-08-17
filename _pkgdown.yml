@@ -1,0 +1,38 @@
+template:
+  bootstrap: 5
+reference:
+- title: Core canonical analysis
+  contents:
+  - cda
+  - cda_term
+  - cda_manova
+  - cda_dimensions
+  - cda_structure
+  - cda_centroids
+- title: Inference, diagnostics, and stability
+  contents:
+  - cda_diagnose
+  - cda_test_dimensions
+  - cda_stability
+  - cda_subspace_stability
+  - cda_confidence_circles
+  - cda_confidence_groups
+- title: Prediction and modern methods
+  contents:
+  - cda_classify
+  - cda_validate
+  - cda_select
+  - cda_compare
+- title: Visualization and teaching
+  contents:
+  - autoplot.cda_fit
+  - plot_interactive
+  - cda_tour
+  - explain_cda
+  - simulate_cda
+- title: Reporting and interoperability
+  contents:
+  - cda_report
+  - compare_sas_candisc
+  - cda_audit
+  - cda_capabilities

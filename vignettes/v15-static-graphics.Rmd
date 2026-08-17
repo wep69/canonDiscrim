@@ -1,0 +1,51 @@
+---
+title: "Static scientific graphics"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Static scientific graphics}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+All core static graphics return editable `ggplot2` objects.
+
+```{r}
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width, data=iris)
+plot(fit, confidence="chi-square", show_groups=TRUE)
+plot(fit, type="structure")
+plot(fit, type="eigen")
+plot(fit, type="distances")
+```
+
+## Chi-square confidence-circle treatment grouping
+
+For two displayed canonical dimensions, group `i` receives the classical conditional radius
+
+\[
+r_i = \sqrt{\chi^2_{1-\alpha,2}/n_i}.
+\]
+
+Two groups are adjacent in the display graph when the centroid distance is no greater than `r_i + r_j`. Shared letters represent maximal directly overlapping sets. Connected components are also reported. The grouping is descriptive; formal pairwise claims require a separate inferential procedure.
+
+## Additional professional displays
+
+```{r eval=FALSE}
+plot(fit, type="structure_heatmap")
+plot(fit, type="coef_structure", dims=1)
+plot(fit, confidence="chi-square", show_groups=TRUE, data_ellipse=TRUE, show_vectors=TRUE)
+cda_heplot(fit)
+
+diag <- cda_diagnose(fit)
+plot(diag, type="mahalanobis")
+
+st <- cda_stability(fit, R=999, seed=11)
+plot(st, type="coefficients", dimension=1)
+plot(st, type="angles")
+```
+
+Data ellipses describe the distribution of observations; chi-square circles describe conditional uncertainty of treatment/group centroids in the standardized canonical plane. They are deliberately represented as different graphical layers.

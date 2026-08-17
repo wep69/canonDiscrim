@@ -1,0 +1,30 @@
+---
+title: "Understanding H, E, and whitening"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Understanding H, E, and whitening}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+The package exposes the matrices rather than hiding the geometry.
+
+```{r}
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width, data=iris)
+explain_cda(fit, "E")
+explain_cda(fit, "H")
+explain_cda(fit, "whitening")
+```
+
+With pooled within-group covariance `S_p = E / df_E`, the native coefficients are normalized so that
+
+\[
+A^\mathsf{T} S_p A = I.
+\]
+
+That within-standardized scale is also the basis for the classical chi-square confidence circle for a group mean in retained canonical dimensions.

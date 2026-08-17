@@ -1,0 +1,26 @@
+---
+title: "Fisher LDA and predictive classification"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Fisher LDA and predictive classification}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+Descriptive canonical decomposition and classification are linked but not identical tasks. Fit classification explicitly.
+
+```{r}
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width, data=iris)
+if (requireNamespace("MASS", quietly=TRUE)) {
+  clf <- cda_classify(fit, method="lda")
+  predict(clf, iris[1:5,1:4])
+  cda_validate(fit, method="lda", v=3, seed=1)$summary
+}
+```
+
+Do not use apparent training accuracy as evidence of predictive performance. Priors are explicit and can differ from sample frequencies when the scientific decision problem requires it.

@@ -1,0 +1,25 @@
+---
+title: "Interpreting canonical coefficients and structures"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Interpreting canonical coefficients and structures}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+Raw coefficients, standardized coefficients, and structure correlations answer different questions. Large raw coefficients can reflect scale and multicollinearity; structure correlations describe association between original variables and canonical scores.
+
+```{r}
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width, data=iris)
+coef(fit, type="raw")
+coef(fit, type="pooled")
+cda_structure(fit, type="pooled")
+plot(fit, type="structure")
+```
+
+Interpret variable importance from a combination of scientific meaning, standardized coefficients, structure correlations, and bootstrap stability. Avoid declaring a variable important from one coefficient alone.

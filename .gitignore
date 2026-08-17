@@ -1,0 +1,16 @@
+.Rhistory
+.RData
+.Rproj.user
+*.Rproj
+*.tar.gz
+*.zip
+*.log
+inst/doc/
+doc/
+_meta/
+*.o
+*.dll
+*.so
+.Rcheck/
+src/*.o
+src/*.dll

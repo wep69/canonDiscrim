@@ -1,0 +1,26 @@
+---
+title: "Canonical-space stability and uncertainty"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Canonical-space stability and uncertainty}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+Eigenvector signs are arbitrary, and nearly tied roots can rotate within an equivalent subspace. `cda_stability()` therefore refits within-group bootstrap samples and aligns the recovered canonical space by orthogonal Procrustes transformation.
+
+```{r eval=FALSE}
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width, data=iris)
+st <- cda_stability(fit, R=999, seed=123)
+st
+cda_subspace_stability(st)
+```
+
+Coefficient, structure, and centroid intervals should be interpreted alongside principal-angle stability. Stable group separation with unstable individual roots is possible when eigenvalues are close.
+
+For plotted group means, `cda_confidence_circles(method="bootstrap-radius")` provides a sensitivity display that includes re-estimation of the canonical axes.

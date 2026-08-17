@@ -1,0 +1,52 @@
+---
+title: "Interactive graphics and multivariate tours"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Interactive graphics and multivariate tours}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+Interactive plots support 2D and 3D canonical scores. In 2D the same confidence circles and overlap labels used by static plots are available.
+
+```{r eval=FALSE}
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width, data=iris)
+plot_interactive(fit, dims=c(1,2), confidence="chi-square")
+```
+
+If three roots exist:
+
+```{r eval=FALSE}
+plot_interactive(fit, dims=c(1,2,3), confidence="none")
+```
+
+Tours prevent Can1/Can2 from becoming the only view of a high-dimensional dataset:
+
+```{r eval=FALSE}
+cda_tour(fit, type="grand", animate=TRUE)
+```
+
+## 3D ellipsoids and canonical structure vectors
+
+```{r eval=FALSE}
+plot_interactive(
+  fit, dims=c(1,2,3), confidence="none",
+  data_ellipsoids=TRUE, ellipse_level=.68,
+  show_vectors=TRUE
+)
+```
+
+The ellipsoids describe within-group score dispersion. They are not treatment-mean confidence regions.
+
+## Linked observation profiles
+
+```{r eval=FALSE}
+launch_cda_app(fit)
+```
+
+Clicking a point in the canonical map updates a standardized profile of that observation in the original variables. This deliberately links the low-dimensional canonical representation back to the measured multivariate profile.

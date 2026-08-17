@@ -1,0 +1,23 @@
+---
+title: "Regularized and high-dimensional discrimination"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Regularized and high-dimensional discrimination}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+When the pooled within-group covariance is singular or severely ill-conditioned, `method="auto"` routes the descriptive geometry to ridge regularization rather than using a pseudoinverse silently.
+
+```{r}
+dat <- simulate_cda("highdim", n_per_group=12, groups=3, p=40, seed=10)
+fit <- cda(group ~ ., data=dat, method="auto")
+fit$data_info$method_used
+```
+
+Predictive adapters include `sda` shrinkage and high-dimensional regularized DA through `sparsediscrim` when installed. Their predictive outputs should not be mislabeled as classical canonical roots.

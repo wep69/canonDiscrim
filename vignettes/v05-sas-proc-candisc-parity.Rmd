@@ -1,0 +1,49 @@
+---
+title: "SAS PROC CANDISC parity and migration"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{SAS PROC CANDISC parity and migration}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+`canonDiscrim` is designed to expose the principal statistical entities used in a classical `PROC CANDISC` workflow: canonical roots, correlations, coefficients, structures, scores, centroids, and Mahalanobis separation.
+
+A SAS run can export observation-level scores:
+
+```text
+proc candisc data=mydata out=outcan outstat=outstat;
+  class treatment;
+  var x1-x5;
+run;
+```
+
+After exporting `outcan` and `outstat` as CSV files:
+
+```{r eval=FALSE}
+compare_sas_candisc(fit, "outcan.csv", "outstat.csv")
+```
+
+For one-way classical problems an additional current-R reference fit can be attached with:
+
+```{r eval=FALSE}
+fit_ref <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+               data=iris, engine="candisc")
+```
+
+The native standardized result remains the package output while the `candisc` object is retained in `backend_model` for numerical cross-checking.
+
+Canonical vector signs are arbitrary. The comparator sign-aligns score columns before assessing numerical differences. When roots are tied or nearly tied, column-wise equality is not sufficient; subspace comparison is required.
+
+## CANDISC-oriented summary
+
+```{r eval=FALSE}
+summary(fit, style="sas")
+```
+
+This presentation reports canonical roots/correlations, raw and standardized coefficients, structure matrices, centroids, and Mahalanobis distances using CANDISC-oriented terminology while remaining a native R result object.

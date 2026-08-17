@@ -1,0 +1,13 @@
+scenario_id,scenario,n_per_group,groups,p,separation,seed,primary_question
+SIM01,balanced,30,3,5,1.5,410001,Classical recovery
+SIM02,heterocov,30,3,5,1.5,410002,Covariance heterogeneity
+SIM03,overlap,20,4,6,1.0,410003,Weak separation
+SIM04,separated,20,4,6,1.0,410004,Strong separation
+SIM05,collinear,25,3,8,1.5,410005,Conditioning and regularization
+SIM06,highdim,18,3,60,1.5,410006,p > n routes
+SIM07,outliers,30,3,5,1.5,410007,Robust sensitivity
+SIM08,heavy_tail,30,3,5,1.5,410008,Non-normality
+SIM09,irrelevant,30,3,25,1.5,410009,Feature ranking
+SIM10,sparse,25,3,40,1.5,410010,Sparse recovery
+SIM11,unbalanced,30,4,6,1.5,410011,Unequal group sizes
+SIM12,multimodal,30,3,5,1.5,410012,Mixture classifier

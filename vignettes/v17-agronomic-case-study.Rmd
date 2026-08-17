@@ -1,0 +1,27 @@
+---
+title: "Agronomic case study: treatment separation"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Agronomic case study: treatment separation}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+This simulated experiment contains six treatments measured on four correlated agronomic traits. The example emphasizes treatment interpretation, uncertainty, and confidence-circle grouping.
+
+```{r}
+set.seed(1701)
+dat <- simulate_cda("balanced", n_per_group=18, groups=6, p=4, separation=1.1, seed=1701)
+names(dat) <- c("treatment","biomass","leaf_area","chlorophyll","yield")
+fit <- cda(treatment ~ biomass + leaf_area + chlorophyll + yield, data=dat)
+cda_manova(fit, "Pillai")
+plot(fit, confidence="chi-square", show_groups=TRUE)
+cda_confidence_groups(fit)
+```
+
+Treatments with overlapping circles are visually compatible in the displayed conditional canonical-mean geometry. This does not mean their full multivariate mean vectors are proven equal. Report the omnibus MANOVA, canonical roots, structure correlations, uncertainty/stability, and any formal pairwise analysis separately.

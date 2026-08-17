@@ -1,0 +1,27 @@
+---
+title: "Validation, reproducibility, and release gates"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Validation, reproducibility, and release gates}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+The development workflow separates static source validation from runtime R validation.
+
+## Numerical invariants
+
+Tests cover the root/correlation identity, within-standardization of canonical coefficients, centroid reconstruction, confidence-circle radii, overlap-graph symmetry, permutation reproducibility, singular-covariance routing, and optional backend adapters.
+
+## Frozen scenarios
+
+`inst/metadata/simulation_scenarios.csv` and `inst/metadata/frozen_seeds.csv` define simulation scenarios and seeds that should not change silently once publication benchmarking begins.
+
+## Runtime release gate
+
+A source archive is not declared CRAN-ready until `R CMD build` and `R CMD check --as-cran` run successfully in an R-enabled environment. Follow `LOCAL_VALIDATION.md` and inspect `VALIDATION.md` for the exact status.

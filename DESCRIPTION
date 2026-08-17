@@ -1,0 +1,51 @@
+Package: canonDiscrim
+Type: Package
+Title: Canonical Discriminant Analysis and Modern Multivariate Discrimination Workflows
+Version: 0.1.0.9000
+Authors@R: person("canonDiscrim", "Development Team", email = "maintainer@example.org", role = c("aut", "cre"))
+Description: Provides an integrated workflow for canonical discriminant analysis,
+    post-MANOVA canonical interpretation, Fisher linear discrimination, uncertainty
+    and stability assessment, regularized and sparse alternatives, diagnostic tools,
+    predictive validation, treatment-centroid confidence regions, and static and
+    interactive visualization. The package is designed for teaching and professional
+    scientific analysis and includes interoperability helpers for SAS PROC CANDISC.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Language: en-US
+Depends: R (>= 4.2.0)
+Imports:
+    stats,
+    utils,
+    ggplot2
+Suggests:
+    MASS,
+    candisc,
+    heplots,
+    car,
+    MVN,
+    biotools,
+    MANOVA.RM,
+    corpcor,
+    rrcov,
+    sda,
+    sparsediscrim,
+    sparseLDA,
+    klaR,
+    discrim,
+    mclust,
+    plotly,
+    tourr,
+    shiny,
+    bslib,
+    future,
+    future.apply,
+    tibble,
+    dplyr,
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    vdiffr
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.0

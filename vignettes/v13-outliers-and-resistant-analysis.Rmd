@@ -1,0 +1,24 @@
+---
+title: "Outliers and resistant sensitivity analysis"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Outliers and resistant sensitivity analysis}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+A few multivariate outliers can rotate canonical axes substantially. The resistant route uses robust group location/covariance estimates as a sensitivity analysis.
+
+```{r eval=FALSE}
+dat <- simulate_cda("outliers", seed=31)
+classical <- cda(group ~ ., data=dat)
+resistant <- cda(group ~ ., data=dat, method="resistant")
+cda_compare(classical, methods=c("classical","resistant"), validate=FALSE)
+```
+
+The resistant solution is not used to recycle classical p-values. Compare subspaces, centroids, structures, and substantive conclusions.

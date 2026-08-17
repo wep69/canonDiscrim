@@ -1,0 +1,28 @@
+---
+title: "Model-based and covariance-heterogeneous discrimination"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Model-based and covariance-heterogeneous discrimination}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+Equal covariance is central to classical LDA. When the scientific problem supports heterogeneous covariance, predictive alternatives include QDA and regularized DA. Multimodal groups can be modeled with Gaussian-mixture discriminant analysis.
+
+```{r eval=FALSE}
+fit <- cda(group ~ ., data=simulate_cda("heterocov", seed=41))
+qda <- cda_classify(fit, "qda")
+rda <- cda_classify(fit, "rda")
+```
+
+```{r eval=FALSE}
+mm <- cda(group ~ ., data=simulate_cda("multimodal", seed=42))
+mc <- cda_classify(mm, "mixture")
+```
+
+These classifiers do not automatically produce a classical canonical interpretation. Their predictive and geometric questions remain explicitly separated.

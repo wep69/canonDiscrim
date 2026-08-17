@@ -1,0 +1,23 @@
+---
+title: "Sparse discriminant analysis"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Sparse discriminant analysis}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+Sparse directions are useful when only a small subset of variables is expected to drive class separation.
+
+```{r eval=FALSE}
+dat <- simulate_cda("sparse", n_per_group=25, groups=3, p=30, seed=21)
+sp <- cda(group ~ ., data=dat, method="sparse")
+coef(sp, type="raw")
+```
+
+The sparse adapter uses `sparseLDA` and labels its geometry as sparse discriminant rather than pretending that its roots have the exact classical `E^{-1}H` inference. For feature ranking, compare sparse selection with CAT scores and bootstrap stability.

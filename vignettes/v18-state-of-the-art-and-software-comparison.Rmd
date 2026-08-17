@@ -1,0 +1,39 @@
+---
+title: "State of the art, software ecosystem, and package rationale"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{State of the art, software ecosystem, and package rationale}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+## Scope of the review
+
+The software ecosystem was reviewed through **14 August 2026**. The package does not claim that canonical discriminant analysis is absent from R. Instead, it addresses fragmentation across descriptive canonical analysis, modern discriminant alternatives, diagnostics, stability, predictive validation, and visualization.
+
+## Core software landscape
+
+- `candisc` is the principal R reference for generalized canonical discriminant analysis of multivariate linear models and term-wise canonical interpretation.
+- `MASS::lda()` and `MASS::qda()` remain standard discriminant classifiers.
+- `heplots` provides hypothesis-error visualization and multivariate-model diagnostics.
+- `sda`, `sparseLDA`, and `sparsediscrim` provide shrinkage, sparse, and high-dimensional discriminant tools.
+- `klaR::rda()` implements regularized discriminant analysis.
+- `rrcov` provides resistant multivariate methods.
+- `MANOVA.RM` provides resampling-based multivariate inference for designs where classical assumptions are questionable.
+- `mclust::MclustDA()` provides Gaussian-mixture model-based discrimination.
+- `plotly` and `tourr` provide interactive and dynamic multivariate graphics.
+
+## Identified integration gap
+
+No absolute novelty claim is made. The package contribution is the dated combination of: CANDISC-oriented reporting; generalized post-MANOVA interpretation; explicit separation of descriptive geometry and prediction; confidence-circle treatment displays; stability of canonical subspaces; high-dimensional/sparse/resistant routes; resampling validation; static/interative visualization; teaching derivations; and an audit trail.
+
+## Confidence-region caution
+
+Traditional canonical confidence circles condition on the estimated canonical axes. Krzanowski (1989) showed that ignoring axis uncertainty can yield incorrect probability content and proposed improved regions; Ringrose and Krzanowski (1991) studied the behavior of confidence regions by simulation. `canonDiscrim` therefore labels its chi-square circles as conditional and provides bootstrap-axis sensitivity through `cda_stability()` and `method="bootstrap-radius"`.
+
+See `STATE_OF_THE_ART.md` and `inst/metadata/reference_verification.csv` for the dated evidence ledger.

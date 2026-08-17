@@ -1,0 +1,23 @@
+---
+title: "Diagnostics and assumptions"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Diagnostics and assumptions}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+Canonical coordinates can be computed outside strict multivariate normality, but classical probability statements are sensitive to covariance and distributional assumptions.
+
+```{r}
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width, data=iris)
+dg <- cda_diagnose(fit)
+dg
+```
+
+The diagnostic layer checks group sizes, `p/n`, rank and condition of the within-group matrix, optional Box's M, optional multivariate-normality tools, and Mahalanobis outlier flags. A significant Box's M result is a sensitivity signal, not an automatic command to discard the analysis. Consider permutation MANOVA, regularized geometry, QDA/RDA, or resistant sensitivity analysis as scientifically appropriate.

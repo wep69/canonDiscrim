@@ -1,0 +1,23 @@
+---
+title: "Generalized CDA for factorial MANOVA terms"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Generalized CDA for factorial MANOVA terms}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+For factorial multivariate linear models, use `cda_term()` rather than collapsing the design into a single grouping factor.
+
+```{r eval=FALSE}
+mod <- lm(cbind(y1,y2,y3,y4) ~ genotype * environment + block, data=dat)
+gen <- cda_term(mod, term="genotype", type="II")
+ge  <- cda_term(mod, term="genotype:environment", type="II")
+```
+
+The adapter uses `candisc::candisc()` so each model term can be interpreted in its own hypothesis-error space. This preserves the semantics of factorial MANOVA and avoids an invalid one-factor reconstruction.

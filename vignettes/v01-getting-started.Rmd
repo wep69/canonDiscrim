@@ -1,0 +1,48 @@
+---
+title: "Getting started with canonDiscrim"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with canonDiscrim}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 5)
+library(canonDiscrim)
+```
+
+# Purpose
+
+`canonDiscrim` separates three related tasks: multivariate omnibus inference, canonical interpretation of group separation, and predictive discrimination. The default `cda()` workflow estimates descriptive canonical geometry; classification is added explicitly with `cda_classify()`.
+
+# Minimal workflow
+
+```{r}
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+fit
+cda_dimensions(fit)
+cda_centroids(fit)
+```
+
+# A canonical map with treatment/group confidence circles
+
+```{r fig.width=7, fig.height=6}
+plot(fit, confidence = "chi-square", show_groups = TRUE)
+```
+
+The shared letters are based on direct overlap of the displayed confidence circles. This is a descriptive grouping of the plotted confidence regions, not a multiple-comparison significance test.
+
+```{r}
+cda_confidence_groups(fit)
+```
+
+# Diagnostics and inference
+
+```{r}
+cda_diagnose(fit)
+cda_test_dimensions(fit, method = "bartlett")
+```
+
+For questionable parametric assumptions, use a design-compatible permutation scheme. For axis and centroid stability, use `cda_stability()`.
