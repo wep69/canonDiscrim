@@ -19,3 +19,15 @@ Fits one-way ANOVA models for each quantitative variable. These summaries are
 complementary to, not replacements for, the multivariate analysis. Multiplicity
 adjustment is provided for the omnibus p-values.
 }
+\examples{
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+cda_univariate(fit)
+
+# Variables sorted by F statistic
+u <- cda_univariate(fit)
+u[order(u$F, decreasing = TRUE), ]
+
+# Number of significant univariate tests
+sum(u$p_value < 0.05)
+}

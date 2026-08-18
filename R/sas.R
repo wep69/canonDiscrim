@@ -17,6 +17,22 @@
 #' @param tolerance Maximum absolute difference for a PASS result.
 #' @return A `cda_sas_comparison` object.
 #' @export
+#' @examples
+#'#' \dontrun{
+#'#'   fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'#'              data = iris)
+#'#'   compare_sas_candisc(fit)
+#'#' }
+#'#'
+#'#' # SAS parity comparison
+#'#' \dontrun{
+#'#'   compare_sas_candisc(fit)
+#'#' }
+#'#'
+#'#' # Sign reversal of canonical vectors is not a mismatch
+#'#' \dontrun{
+#'#'   compare_sas_candisc(fit)
+#'#' }
 compare_sas_candisc <- function(fit, sas_out=NULL, sas_outstat=NULL, tolerance=1e-6) {
   stopifnot(inherits(fit,"cda_fit"))
   results <- data.frame(quantity=character(),dimension=character(),max_abs_difference=numeric(),status=character())

@@ -17,3 +17,15 @@ A data frame.
 \description{
 Extract canonical scores
 }
+\examples{
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+s <- cda_scores(fit)
+head(s)
+
+# Scores by group
+aggregate(s, list(Group = fit$group), mean)
+
+# Dimensions of the score matrix
+dim(s)
+}

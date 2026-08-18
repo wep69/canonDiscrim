@@ -24,3 +24,21 @@ complement, rather than replace, the canonical solution by showing how group
 separation behaves across other low-dimensional projections of the original
 multivariate space.
 }
+\examples{
+#' \dontrun{
+#'   fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'              data = iris)
+#'   cda_tour(fit)
+#' }
+#'
+#' # Tour with specific dimensions
+#' \dontrun{
+#'   cda_tour(fit, dims = c(1, 2))
+#' }
+#'
+#' # Tour for stability assessment
+#' \dontrun{
+#'   set.seed(42)
+#'   cda_tour(fit, type = "stability")
+#' }
+}

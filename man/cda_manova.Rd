@@ -33,3 +33,15 @@ Computes the classical one-way MANOVA table from the variables used in \code{cda
 For multi-factor multivariate linear models use \code{cda_term()} together with the
 original \code{mlm} object.
 }
+\examples{
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' cda_manova(fit)
+#'
+#' # Extract Wilks' lambda
+#' m <- cda_manova(fit)
+#' m$wilks_lambda
+#'
+#' # All test statistics
+#' m[, c("statistic", "approx", "df1", "df2", "p_value")]
+}

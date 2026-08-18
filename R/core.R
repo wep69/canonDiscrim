@@ -31,6 +31,20 @@
 #'
 #' @return An object of class `cda_fit`.
 #' @export
+#' @examples
+#'#' # Classical CDA on iris
+#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'#'            data = iris)
+#'#' print(fit)
+#'#'
+#'#' # Matrix interface
+#'#' fit2 <- cda(y = iris[, 1:4], group = iris$Species)
+#'#' print(fit2)
+#'#'
+#'#' # Ridge fallback for ill-conditioned data
+#'#' fit3 <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'#'             data = iris, method = "ridge")
+#'#' print(fit3)
 cda <- function(formula = NULL, data = NULL, y = NULL, group = NULL,
                 variables = NULL,
                 method = c("auto", "classical", "ridge", "shrinkage", "resistant", "sparse"),
@@ -339,6 +353,17 @@ coef.cda_fit <- function(object, type = c("raw", "pooled", "total"), ...) {
 #' @param fit A `cda_fit` object.
 #' @return A data frame of canonical roots and derived quantities.
 #' @export
+#' @examples
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' d <- cda_dimensions(fit)
+#' print(d)
+#'
+#' # Eigenvalues and canonical correlations
+#' d[, c("eigenvalue", "canonical_correlation", "proportion")]
+#'
+#' # Cumulative discrimination
+#' sum(d$proportion)
 cda_dimensions <- function(fit) {
   stopifnot(inherits(fit, "cda_fit")); fit$canonical$dimensions
 }
@@ -352,6 +377,17 @@ cda_eigen <- function(fit) cda_dimensions(fit)
 #' @param include_group Include the grouping factor.
 #' @return A data frame.
 #' @export
+#' @examples
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' s <- cda_scores(fit)
+#' head(s)
+#'
+#' # Scores by group
+#' aggregate(s, list(Group = fit$group), mean)
+#'
+#' # Dimensions of the score matrix
+#' dim(s)
 cda_scores <- function(fit, include_group = TRUE) {
   stopifnot(inherits(fit, "cda_fit"))
   out <- as.data.frame(fit$canonical$scores)
@@ -363,6 +399,19 @@ cda_scores <- function(fit, include_group = TRUE) {
 #' @param fit A `cda_fit` object.
 #' @return A data frame of group centroids.
 #' @export
+#' @examples
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' cda_centroids(fit)
+#'
+#' # Centroids in the first canonical dimension
+#' cda_centroids(fit)[, 1, drop = FALSE]
+#'
+#' # Verify: centroids equal group means of scores
+#' s <- cda_scores(fit)
+#' s_num <- s[, grep("^Can", names(s)), drop = FALSE]
+#' do.call(rbind, lapply(levels(fit$group), function(g)
+#'   colMeans(s_num[fit$group == g, , drop = FALSE])))
 cda_centroids <- function(fit) {
   stopifnot(inherits(fit, "cda_fit"))
   data.frame(group = rownames(fit$canonical$centroids), fit$canonical$centroids,
@@ -374,6 +423,17 @@ cda_centroids <- function(fit) {
 #' @param type One of `"total"`, `"pooled"`, or `"between"`.
 #' @return A matrix.
 #' @export
+#' @examples
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' cda_structure(fit)
+#'
+#' # Structure correlations for the first dimension
+#' str1 <- cda_structure(fit)[, 1]
+#' sort(abs(str1), decreasing = TRUE)
+#'
+#' # Variables with highest absolute structure
+#' which.max(abs(str1))
 cda_structure <- function(fit, type = c("total", "pooled", "between")) {
   stopifnot(inherits(fit, "cda_fit")); type <- match.arg(type)
   fit$canonical$structures[[type]]
@@ -383,13 +443,35 @@ cda_structure <- function(fit, type = c("total", "pooled", "between")) {
 #' @param fit A `cda_fit` object.
 #' @return A named list.
 #' @export
+#' @examples
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' M <- cda_matrices(fit)
+#' names(M)
+#'
+#' # Total SSCP equals between plus within
+#' all.equal(M$T, M$E + M$H, check.attributes = FALSE)
+#'
+#' # Within-group matrix dimensions
+#' dim(M$E)
 cda_matrices <- function(fit) { stopifnot(inherits(fit, "cda_fit")); fit$matrices }
 
 #' Add canonical scores to the analysis data
 #' @param fit A `cda_fit` object.
 #' @return A data frame containing predictors, group, and canonical coordinates.
 #' @export
+#' @examples
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' aug <- augment_cda(fit)
+#' head(aug)
+#'
+#' # Augmented data includes scores and group
+#' names(aug)
+#'
+#' # Number of augmented rows equals original
+#' nrow(aug) == nrow(iris)
 augment_cda <- function(fit) {
   stopifnot(inherits(fit, "cda_fit"))
-  cbind(as.data.frame(fit$X), .group = fit$group, as.data.frame(fit$canonical$scores), check.names = FALSE)
+  data.frame(as.data.frame(fit$X), .group = fit$group, as.data.frame(fit$canonical$scores), check.names = FALSE)
 }

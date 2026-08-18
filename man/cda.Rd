@@ -73,3 +73,18 @@ quantitative variables. The native classical solution solves the generalized
 eigenproblem for the between-group and within-group SSCP matrices. Optional
 ridge, shrinkage, resistant, and sparse-direction routes are available.
 }
+\examples{
+#' # Classical CDA on iris
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' print(fit)
+#'
+#' # Matrix interface
+#' fit2 <- cda(y = iris[, 1:4], group = iris$Species)
+#' print(fit2)
+#'
+#' # Ridge fallback for ill-conditioned data
+#' fit3 <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'             data = iris, method = "ridge")
+#' print(fit3)
+}

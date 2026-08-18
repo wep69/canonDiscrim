@@ -25,3 +25,20 @@ detects canonical score columns (\code{Can1}, \code{Can2}, ...) and compares the
 observation-level \verb{OUT=} export is supplied. It also returns imported OUTSTAT
 content for explicit audit rather than guessing undocumented row semantics.
 }
+\examples{
+#' \dontrun{
+#'   fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'              data = iris)
+#'   compare_sas_candisc(fit)
+#' }
+#'
+#' # SAS parity comparison
+#' \dontrun{
+#'   compare_sas_candisc(fit)
+#' }
+#'
+#' # Sign reversal of canonical vectors is not a mismatch
+#' \dontrun{
+#'   compare_sas_candisc(fit)
+#' }
+}

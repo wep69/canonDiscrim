@@ -19,3 +19,18 @@ A \code{ggplot} object.
 \description{
 Plot canonical diagnostic results
 }
+\examples{
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+diag <- cda_diagnose(fit)
+ggplot2::autoplot(diag)
+
+# Diagnostic plot shows group sizes and condition
+p <- ggplot2::autoplot(diag)
+print(p)
+
+# Save high-resolution diagnostic figure
+\dontrun{
+  ggplot2::ggsave("diagnostics.png", plot = p, dpi = 300)
+}
+}

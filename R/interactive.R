@@ -20,6 +20,22 @@
 #' @param source Plotly source identifier; useful for linked Shiny interactions.
 #' @return A `plotly` object.
 #' @export
+#' @examples
+#'#' \dontrun{
+#'#'   fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'#'              data = iris)
+#'#'   plot_interactive(fit, dims = c(1, 2))
+#'#' }
+#'#'
+#'#' # 3D plot needs at least 3 canonical dimensions
+#'#' \dontrun{
+#'#'   plot_interactive(fit, dims = c(1, 2, 3))
+#'#' }
+#'#'
+#'#' # With confidence circles
+#'#' \dontrun{
+#'#'   plot_interactive(fit, dims = c(1, 2), show_circles = TRUE)
+#'#' }
 plot_interactive <- function(fit, dims=c(1,2), confidence=c("chi-square","none","bootstrap-radius"),
                              confidence_level=0.95, sample_size=c("frequency","rows","kish"),
                              show_groups=TRUE, data_ellipsoids=FALSE, ellipse_level=0.68,

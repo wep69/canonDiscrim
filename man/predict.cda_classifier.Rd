@@ -21,3 +21,19 @@ Predicted classes, posterior probabilities, or both.
 \description{
 Predict from a \code{cda_classifier}
 }
+\examples{
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+clf <- cda_classify(fit, method = "lda")
+
+# Predict class for new observations
+pred <- predict(clf, iris[1:3, 1:4])
+pred
+
+# Posterior probabilities
+pred2 <- predict(clf, iris[1:3, 1:4], type = "posterior")
+pred2
+
+# Predicted classes match actual
+table(Truth = iris$Species[1:3], Predicted = pred)
+}

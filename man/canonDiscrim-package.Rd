@@ -11,6 +11,18 @@ interpretation, Fisher discrimination, uncertainty/stability, high-dimensional
 alternatives, treatment confidence-circle visualization, predictive validation,
 teaching, and audit-ready reporting.
 }
+\examples{
+# Fit classical CDA on iris
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+
+# Summarize canonical dimensions
+summary(fit)
+
+# Confidence circles and overlap grouping
+cda_confidence_groups(fit, level = 0.95, method = "chi-square")
+
+}
 \author{
 \strong{Maintainer}: canonDiscrim Development Team \email{maintainer@example.org}
 

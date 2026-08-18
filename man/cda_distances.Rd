@@ -17,3 +17,15 @@ A distance object.
 \description{
 Mahalanobis distances among group centroids
 }
+\examples{
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+D <- cda_distances(fit)
+D
+
+# Symmetry check
+all.equal(unname(D), unname(t(D)))
+
+# Diagonal is zero
+all(diag(D) == 0)
+}

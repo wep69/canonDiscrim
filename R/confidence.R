@@ -25,6 +25,20 @@
 #' @references Krzanowski WJ (1989). On confidence regions in canonical variate
 #' analysis. Biometrika 76(1):107-116. doi:10.1093/biomet/76.1.107.
 #' @export
+#' @examples
+#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'#'            data = iris)
+#'#' cc <- cda_confidence_circles(fit, level = 0.95, method = "chi-square")
+#'#' print(cc)
+#'#'
+#'#' # Bootstrap circles
+#'#' set.seed(42)
+#'#' cc_boot <- cda_confidence_circles(fit, level = 0.95,
+#'#'                                   method = "bootstrap-radius", R = 99)
+#'#' print(cc_boot)
+#'#'
+#'#' # Group radii
+#'#' cc$centers[, c("group", "radius", "n")]
 cda_confidence_circles <- function(fit, dims = c(1, 2), level = 0.95,
                                    method = c("chi-square", "bootstrap-radius"),
                                    sample_size = c("frequency", "rows", "kish"),
@@ -133,6 +147,17 @@ cda_confidence_circles <- function(fit, dims = c(1, 2), level = 0.95,
 #' @param dims,level,method,sample_size Passed to `cda_confidence_circles()`.
 #' @return An object of class `cda_confidence_groups`.
 #' @export
+#' @examples
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' grp <- cda_confidence_groups(fit, level = 0.95, method = "chi-square")
+#' print(grp)
+#'
+#' # Overlap letters
+#' grp$overlap_letters
+#'
+#' # Overlap matrix
+#' grp$overlap_matrix
 cda_confidence_groups <- function(fit, circles = NULL, dims = c(1,2), level = 0.95,
                                   method = c("chi-square", "bootstrap-radius"),
                                   sample_size = c("frequency", "rows", "kish")) {

@@ -20,3 +20,18 @@ circle/grouping, diagnostics, and linked observation-profile views. Clicking an
 observation in the interactive canonical map updates the standardized profile of
 its original quantitative variables.
 }
+\examples{
+#' \dontrun{
+#'   launch_cda_app()
+#' }
+#'
+#' # The Shiny app loads iris by default
+#' \dontrun{
+#'   launch_cda_app()
+#' }
+#'
+#' # Interactive exploration of CDA results
+#' \dontrun{
+#'   launch_cda_app()
+#' }
+}

@@ -10,6 +10,20 @@
 #' @param launch.browser Passed to `shiny::runApp()`.
 #' @return No return value; launches an application.
 #' @export
+#' @examples
+#'#' \dontrun{
+#'#'   launch_cda_app()
+#'#' }
+#'#'
+#'#' # The Shiny app loads iris by default
+#'#' \dontrun{
+#'#'   launch_cda_app()
+#'#' }
+#'#'
+#'#' # Interactive exploration of CDA results
+#'#' \dontrun{
+#'#'   launch_cda_app()
+#'#' }
 launch_cda_app <- function(fit=NULL, launch.browser=TRUE) {
   .stop_if_missing_pkg("shiny","interactive application")
   .stop_if_missing_pkg("plotly","interactive linked canonical application")

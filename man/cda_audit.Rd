@@ -18,3 +18,14 @@ A \code{cda_audit} object.
 Collects routing decisions, diagnostics, capability information, method metadata,
 and reproducibility information into one auditable object.
 }
+\examples{
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' aud <- cda_audit(fit)
+#' print(aud)
+#'
+#' # Audit includes method, warnings, and decisions
+#' aud$method
+#' aud$warnings
+#' aud$decisions
+}

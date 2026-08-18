@@ -15,3 +15,15 @@ A data frame containing predictors, group, and canonical coordinates.
 \description{
 Add canonical scores to the analysis data
 }
+\examples{
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+aug <- augment_cda(fit)
+head(aug)
+
+# Augmented data includes scores and group
+names(aug)
+
+# Number of augmented rows equals original
+nrow(aug) == nrow(iris)
+}

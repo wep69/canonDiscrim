@@ -41,3 +41,16 @@ legacy Wilks-lambda forward selection, and bootstrap-stability ranking. Selectio
 for predictive use must be repeated inside resampling; this function does not
 convert a full-data ranking into unbiased predictive evidence.
 }
+\examples{
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' cda_select(fit, method = "structure")
+#'
+#' # Wilks-based selection
+#' cda_select(fit, method = "wilks")
+#'
+#' # All methods return the same top variable for iris
+#' s1 <- cda_select(fit, method = "structure")
+#' s2 <- cda_select(fit, method = "wilks")
+#' s1$variable[1] == s2$variable[1]
+}

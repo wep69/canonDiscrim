@@ -14,3 +14,13 @@ Returns the package's explicit capability registry. The registry distinguishes
 classical canonical geometry from predictive-only or alternative discriminant
 spaces so that methods are not silently treated as mathematically identical.
 }
+\examples{
+#' caps <- cda_capabilities()
+#' print(caps)
+#'
+#' # Available classification methods
+#' caps$classification
+#'
+#' # Number of supported backends
+#' nrow(caps)
+}

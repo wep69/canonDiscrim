@@ -16,6 +16,18 @@
 #' @param ... Additional backend arguments.
 #' @return A `cda_selection` object.
 #' @export
+#' @examples
+#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'#'            data = iris)
+#'#' cda_select(fit, method = "structure")
+#'#'
+#'#' # Wilks-based selection
+#'#' cda_select(fit, method = "wilks")
+#'#'
+#'#' # All methods return the same top variable for iris
+#'#' s1 <- cda_select(fit, method = "structure")
+#'#' s2 <- cda_select(fit, method = "wilks")
+#'#' s1$variable[1] == s2$variable[1]
 cda_select <- function(fit, method = c("structure", "cat", "stepwise", "stability"),
                        top = NULL, level = 0.20, stability = NULL, R = 499,
                        seed = 1234, ...) {

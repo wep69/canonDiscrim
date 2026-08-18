@@ -36,3 +36,16 @@ and summarizes variability in coefficients, centroids, roots, and subspaces.
 This is particularly important because signs of eigenvectors are arbitrary and
 nearly tied roots can rotate within an essentially equivalent subspace.
 }
+\examples{
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' set.seed(42)
+#' stab <- cda_stability(fit, R = 200)
+#' print(stab)
+#'
+#' # Valid replicates
+#' stab$n_valid
+#'
+#' # Median principal angles
+#' stab$median
+}

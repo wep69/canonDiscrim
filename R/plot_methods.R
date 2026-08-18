@@ -8,6 +8,21 @@
 #' @return A `ggplot` object.
 #' @export
 #' @method autoplot cda_stability
+#' @examples
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' set.seed(42)
+#' stab <- cda_stability(fit, R = 200)
+#' ggplot2::autoplot(stab)
+#'
+#' # Stability plot shows angles and bootstrap estimates
+#' p <- ggplot2::autoplot(stab)
+#' print(p)
+#'
+#' # Save stability figure
+#' \dontrun{
+#'   ggplot2::ggsave("stability.png", plot = p, dpi = 300)
+#' }
 autoplot.cda_stability <- function(object,
                                    type = c("coefficients", "structures", "angles"),
                                    dimension = 1L, top = NULL, ...) {
@@ -57,6 +72,20 @@ plot.cda_stability <- function(x, ...) autoplot.cda_stability(x, ...)
 #' @return A `ggplot` object.
 #' @export
 #' @method autoplot cda_diagnostics
+#' @examples
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' diag <- cda_diagnose(fit)
+#' ggplot2::autoplot(diag)
+#'
+#' # Diagnostic plot shows group sizes and condition
+#' p <- ggplot2::autoplot(diag)
+#' print(p)
+#'
+#' # Save high-resolution diagnostic figure
+#' \dontrun{
+#'   ggplot2::ggsave("diagnostics.png", plot = p, dpi = 300)
+#' }
 autoplot.cda_diagnostics <- function(object, type = c("mahalanobis", "sample"), ...) {
   if (!inherits(object, "cda_diagnostics")) stop("'object' must be a cda_diagnostics object.", call. = FALSE)
   .stop_if_missing_pkg("ggplot2", "diagnostic graphics")

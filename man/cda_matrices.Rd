@@ -15,3 +15,15 @@ A named list.
 \description{
 Extract SSCP and covariance matrices
 }
+\examples{
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+M <- cda_matrices(fit)
+names(M)
+
+# Total SSCP equals between plus within
+all.equal(M$T, M$E + M$H, check.attributes = FALSE)
+
+# Within-group matrix dimensions
+dim(M$E)
+}

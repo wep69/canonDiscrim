@@ -26,3 +26,15 @@ Adapts \code{candisc::candisc()} for a selected term in a multivariate linear mo
 This is the preferred route for factorial MANOVA terms, interactions, and other
 effects beyond a one-way grouping design.
 }
+\examples{
+# cda_term requires an mlm object (multivariate linear model)
+mlm_fit <- lm(cbind(Sepal.Length, Sepal.Width, Petal.Length, Petal.Width) ~
+              Species, data = iris)
+result <- cda_term(mlm_fit, term = "Species")
+
+# Canonical dimensions
+result$canonical$eigenvalues
+
+# Canonical correlations
+result$canonical$cancor
+}

@@ -76,6 +76,22 @@ simulate_cda <- function(scenario=c("balanced","heterocov","overlap","separated"
 #' @param level Confidence-circle level.
 #' @return A structured list with equations, numerical objects, and teaching notes.
 #' @export
+#' @examples
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' \dontrun{
+#'   explain_cda(fit)
+#' }
+#'
+#' # Stages: group means, H and E, whitening, eigenstructure, scores
+#' \dontrun{
+#'   explain_cda(fit)
+#' }
+#'
+#' # Teaching output for classroom use
+#' \dontrun{
+#'   explain_cda(fit)
+#' }
 explain_cda <- function(fit, step=c("all","means","E","H","whitening","eigen","scores","circles"),
                         dims=c(1,2), level=0.95) {
   stopifnot(inherits(fit,"cda_fit")); step <- match.arg(step)

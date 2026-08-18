@@ -51,3 +51,20 @@ circles can be displayed together with treatment/group overlap labels. In three
 dimensions, optional within-group data ellipsoid wireframes and canonical
 structure vectors can be added.
 }
+\examples{
+#' \dontrun{
+#'   fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'              data = iris)
+#'   plot_interactive(fit, dims = c(1, 2))
+#' }
+#'
+#' # 3D plot needs at least 3 canonical dimensions
+#' \dontrun{
+#'   plot_interactive(fit, dims = c(1, 2, 3))
+#' }
+#'
+#' # With confidence circles
+#' \dontrun{
+#'   plot_interactive(fit, dims = c(1, 2), show_circles = TRUE)
+#' }
+}

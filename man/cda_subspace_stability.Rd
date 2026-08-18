@@ -17,3 +17,16 @@ A data frame of principal-angle summaries in degrees.
 \description{
 Summarize subspace stability
 }
+\examples{
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+set.seed(42)
+stab <- cda_stability(fit, R = 200)
+ss <- cda_subspace_stability(stab)
+print(ss)
+
+# Principal angles in degrees
+ss$median
+
+# Smaller angles indicate more stable subspaces
+}

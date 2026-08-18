@@ -17,6 +17,18 @@
 #' @param tol Numerical tolerance.
 #' @return A data frame with sequential tests.
 #' @export
+#' @examples
+#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'#'            data = iris)
+#'#' cda_test_dimensions(fit, method = "bartlett")
+#'#'
+#'#' # Permutation test
+#'#' set.seed(42)
+#'#' cda_test_dimensions(fit, method = "permutation", R = 199)
+#'#'
+#'#' # Both dimensions are significant
+#'#' td <- cda_test_dimensions(fit)
+#'#' all(td$p_value < 0.05)
 cda_test_dimensions <- function(fit, method = c("bartlett", "permutation"),
                                 B = 999, strata = NULL, seed = NULL,
                                 parallel = FALSE, tol = 1e-10) {
@@ -99,6 +111,17 @@ cda_test_dimensions <- function(fit, method = c("bartlett", "permutation"),
 #' @param p_adjust Multiplicity correction.
 #' @return A data frame of pairwise Mahalanobis distances, Hotelling T-squared statistics, and classical p-values when estimable.
 #' @export
+#' @examples
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' cda_pairwise_centroid_tests(fit, p_adjust = "holm")
+#'
+#' # All pairs are significantly different
+#' pt <- cda_pairwise_centroid_tests(fit)
+#' all(pt$p_adjusted < 0.05)
+#'
+#' # Bonferroni correction
+#' cda_pairwise_centroid_tests(fit, p_adjust = "bonferroni")
 cda_pairwise_centroid_tests <- function(fit, p_adjust = "holm") {
   stopifnot(inherits(fit, "cda_fit"))
   lev <- levels(fit$group); p <- ncol(fit$X)

@@ -40,3 +40,16 @@ recomputes the ordered roots. Permutation is recommended when classical
 distributional approximations are questionable and the exchangeability
 scheme matches the design.
 }
+\examples{
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' cda_test_dimensions(fit, method = "bartlett")
+#'
+#' # Permutation test
+#' set.seed(42)
+#' cda_test_dimensions(fit, method = "permutation", R = 199)
+#'
+#' # Both dimensions are significant
+#' td <- cda_test_dimensions(fit)
+#' all(td$p_value < 0.05)
+}

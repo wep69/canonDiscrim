@@ -50,6 +50,21 @@ does not include uncertainty in those axes. \code{method="bootstrap-radius"} use
 aligned bootstrap centroid replicates from \code{cda_stability()} and defines a
 circular radius from the empirical quantile of Euclidean centroid displacement.
 }
+\examples{
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' cc <- cda_confidence_circles(fit, level = 0.95, method = "chi-square")
+#' print(cc)
+#'
+#' # Bootstrap circles
+#' set.seed(42)
+#' cc_boot <- cda_confidence_circles(fit, level = 0.95,
+#'                                   method = "bootstrap-radius", R = 99)
+#' print(cc_boot)
+#'
+#' # Group radii
+#' cc$centers[, c("group", "radius", "n")]
+}
 \references{
 Krzanowski WJ (1989). On confidence regions in canonical variate
 analysis. Biometrika 76(1):107-116. doi:10.1093/biomet/76.1.107.

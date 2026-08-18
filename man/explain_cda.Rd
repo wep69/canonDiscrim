@@ -28,3 +28,20 @@ Returns the matrices and short interpretation prompts needed to teach the
 progression from group means to within/between SSCP matrices, whitening,
 generalized eigenvectors, canonical scores, and chi-square confidence circles.
 }
+\examples{
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+\dontrun{
+  explain_cda(fit)
+}
+
+# Stages: group means, H and E, whitening, eigenstructure, scores
+\dontrun{
+  explain_cda(fit)
+}
+
+# Teaching output for classroom use
+\dontrun{
+  explain_cda(fit)
+}
+}

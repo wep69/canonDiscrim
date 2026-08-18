@@ -13,6 +13,17 @@
 #' @param outlier_quantile Chi-square quantile for a descriptive Mahalanobis flag.
 #' @return An object of class `cda_diagnostics`.
 #' @export
+#' @examples
+#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'#'            data = iris)
+#'#' diag <- cda_diagnose(fit)
+#'#' print(diag)
+#'#'
+#'#' # Condition number of within-group covariance
+#'#' diag$condition_E
+#'#'
+#'#' # Group sample sizes
+#'#' diag$group_sizes
 cda_diagnose <- function(fit, box_m = TRUE, mvn = FALSE, alpha = 0.05,
                          outlier_quantile = 0.975) {
   stopifnot(inherits(fit, "cda_fit"))

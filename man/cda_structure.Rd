@@ -17,3 +17,15 @@ A matrix.
 \description{
 Extract canonical structure correlations
 }
+\examples{
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+cda_structure(fit)
+
+# Structure correlations for the first dimension
+str1 <- cda_structure(fit)[, 1]
+sort(abs(str1), decreasing = TRUE)
+
+# Variables with highest absolute structure
+which.max(abs(str1))
+}

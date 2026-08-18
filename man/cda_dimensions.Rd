@@ -18,3 +18,15 @@ A data frame of canonical roots and derived quantities.
 \description{
 Extract canonical dimensions
 }
+\examples{
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+d <- cda_dimensions(fit)
+print(d)
+
+# Eigenvalues and canonical correlations
+d[, c("eigenvalue", "canonical_correlation", "proportion")]
+
+# Cumulative discrimination
+sum(d$proportion)
+}

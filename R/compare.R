@@ -15,6 +15,17 @@
 #' @param ... Passed to supported adapters where applicable.
 #' @return A `cda_comparison` object.
 #' @export
+#' @examples
+#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'#'            data = iris)
+#'#' cmp <- cda_compare(fit, methods = c("classical", "ridge"))
+#'#' print(cmp)
+#'#'
+#'#' # Comparison includes geometry, stability, and predictive metrics
+#'#' names(cmp)
+#'#'
+#'#' # Number of methods compared
+#'#' nrow(cmp$summary)
 cda_compare <- function(fit,
                         methods = c("classical", "ridge", "shrinkage", "resistant", "sparse", "lda"),
                         validate = TRUE, v = 5L, seed = 1234, ...) {

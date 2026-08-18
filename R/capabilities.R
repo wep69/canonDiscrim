@@ -7,6 +7,15 @@
 #'
 #' @return A data frame.
 #' @export
+#' @examples
+#'#' caps <- cda_capabilities()
+#'#' print(caps)
+#'#'
+#'#' # Available classification methods
+#'#' caps$classification
+#'#'
+#'#' # Number of supported backends
+#'#' nrow(caps)
 cda_capabilities <- function() {
   data.frame(
     method = c("classical", "ridge", "shrinkage_geometry", "resistant_geometry",

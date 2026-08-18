@@ -15,6 +15,18 @@
 #' @param parallel Use `future.apply` when available.
 #' @return An object of class `cda_stability`.
 #' @export
+#' @examples
+#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'#'            data = iris)
+#'#' set.seed(42)
+#'#' stab <- cda_stability(fit, R = 200)
+#'#' print(stab)
+#'#'
+#'#' # Valid replicates
+#'#' stab$n_valid
+#'#'
+#'#' # Median principal angles
+#'#' stab$median
 cda_stability <- function(fit, R = 999, level = 0.95, seed = NULL,
                           method = NULL, parallel = FALSE) {
   stopifnot(inherits(fit, "cda_fit"))
@@ -103,6 +115,18 @@ print.cda_stability <- function(x, ...) {
 #' @param level Confidence level for angle summaries.
 #' @return A data frame of principal-angle summaries in degrees.
 #' @export
+#' @examples
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' set.seed(42)
+#' stab <- cda_stability(fit, R = 200)
+#' ss <- cda_subspace_stability(stab)
+#' print(ss)
+#'
+#' # Principal angles in degrees
+#' ss$median
+#'
+#' # Smaller angles indicate more stable subspaces
 cda_subspace_stability <- function(x, level = x$level %||% 0.95) {
   if (!inherits(x, "cda_stability")) stop("'x' must be a cda_stability object.", call. = FALSE)
   a <- x$principal_angles * 180 / pi

@@ -15,3 +15,17 @@ A data frame of group centroids.
 \description{
 Extract canonical centroids
 }
+\examples{
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+cda_centroids(fit)
+
+# Centroids in the first canonical dimension
+cda_centroids(fit)[, 1, drop = FALSE]
+
+# Verify: centroids equal group means of scores
+s <- cda_scores(fit)
+s_num <- s[, grep("^Can", names(s)), drop = FALSE]
+do.call(rbind, lapply(levels(fit$group), function(g)
+  colMeans(s_num[fit$group == g, , drop = FALSE])))
+}

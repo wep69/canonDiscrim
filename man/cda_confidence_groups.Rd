@@ -33,3 +33,15 @@ share an overlap letter have directly overlapping circles.
 This is a \strong{visual/descriptive grouping rule}, not a multiple-comparison test.
 Use \code{cda_pairwise_centroid_tests()} when formal pairwise inference is required.
 }
+\examples{
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+grp <- cda_confidence_groups(fit, level = 0.95, method = "chi-square")
+print(grp)
+
+# Overlap letters
+grp$overlap_letters
+
+# Overlap matrix
+grp$overlap_matrix
+}

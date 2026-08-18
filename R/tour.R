@@ -12,6 +12,23 @@
 #' @param ... Additional arguments passed to `tourr::animate_xy()`.
 #' @return Invisibly returns a configuration list, or the animation result.
 #' @export
+#' @examples
+#'#' \dontrun{
+#'#'   fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'#'              data = iris)
+#'#'   cda_tour(fit)
+#'#' }
+#'#'
+#'#' # Tour with specific dimensions
+#'#' \dontrun{
+#'#'   cda_tour(fit, dims = c(1, 2))
+#'#' }
+#'#'
+#'#' # Tour for stability assessment
+#'#' \dontrun{
+#'#'   set.seed(42)
+#'#'   cda_tour(fit, type = "stability")
+#'#' }
 cda_tour <- function(fit, type=c("grand","lda_pp"), animate=interactive(), ...) {
   stopifnot(inherits(fit,"cda_fit")); .stop_if_missing_pkg("tourr", "multivariate tours")
   type <- match.arg(type)

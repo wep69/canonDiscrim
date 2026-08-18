@@ -29,3 +29,19 @@ A \code{ggplot} object.
 \description{
 Plot canonical stability results
 }
+\examples{
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+set.seed(42)
+stab <- cda_stability(fit, R = 200)
+ggplot2::autoplot(stab)
+
+# Stability plot shows angles and bootstrap estimates
+p <- ggplot2::autoplot(stab)
+print(p)
+
+# Save stability figure
+\dontrun{
+  ggplot2::ggsave("stability.png", plot = p, dpi = 300)
+}
+}

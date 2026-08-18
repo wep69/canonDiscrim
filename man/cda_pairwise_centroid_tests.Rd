@@ -21,3 +21,15 @@ transformation when it is estimable. The function is intentionally separate from
 circle overlap grouping, because overlap of confidence regions is not itself a
 calibrated multiple-comparison procedure.
 }
+\examples{
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+cda_pairwise_centroid_tests(fit, p_adjust = "holm")
+
+# All pairs are significantly different
+pt <- cda_pairwise_centroid_tests(fit)
+all(pt$p_adjusted < 0.05)
+
+# Bonferroni correction
+cda_pairwise_centroid_tests(fit, p_adjust = "bonferroni")
+}

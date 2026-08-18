@@ -32,3 +32,15 @@ rank and conditioning of the within-group matrix, optional Box's M test,
 optional multivariate-normality summaries, and Mahalanobis outlier flags.
 Diagnostics are reported as evidence, not as automatic pass/fail gates.
 }
+\examples{
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' diag <- cda_diagnose(fit)
+#' print(diag)
+#'
+#' # Condition number of within-group covariance
+#' diag$condition_E
+#'
+#' # Group sample sizes
+#' diag$group_sizes
+}

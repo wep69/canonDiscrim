@@ -15,6 +15,24 @@
 #' @param level Confidence level.
 #' @return Invisibly, the created source path or rendered document path.
 #' @export
+#' @examples
+#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'#'            data = iris)
+#'#' \dontrun{
+#'#'   report <- cda_report(fit, output = "html")
+#'#'   browseURL(report)
+#'#' }
+#'#'
+#'#' # Report file path
+#'#' \dontrun{
+#'#'   report <- cda_report(fit, output = "html")
+#'#'   file.exists(report)
+#'#' }
+#'#'
+#'#' # Report includes MANOVA, diagnostics, and visualization
+#'#' \dontrun{
+#'#'   cda_report(fit, output = "html")
+#'#' }
 cda_report <- function(fit, file="canonDiscrim_report.Rmd",
                        output=c("rmd","html","docx","pdf"),
                        title="Canonical Discriminant Analysis Report", render=FALSE,

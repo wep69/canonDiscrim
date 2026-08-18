@@ -35,3 +35,15 @@ variable-space agreement, and out-of-sample predictive performance where
 available. No automatic winner is chosen solely from accuracy, AIC, or a single
 diagnostic.
 }
+\examples{
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' cmp <- cda_compare(fit, methods = c("classical", "ridge"))
+#' print(cmp)
+#'
+#' # Comparison includes geometry, stability, and predictive metrics
+#' names(cmp)
+#'
+#' # Number of methods compared
+#' nrow(cmp$summary)
+}
