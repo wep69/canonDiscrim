@@ -49,8 +49,11 @@ cda_classify <- function(fit,
     rda = {
       .stop_if_missing_pkg("klaR", "regularized discriminant analysis")
       # klaR::rda uses regularization parameters gamma and lambda and can tune
-      # internally by cross-validation when requested.
-      do.call(klaR::rda, c(list(x = X, grouping = g, prior = pri), dots))
+      # internally by cross-validation when requested. That internal
+      # cross-validation draws random folds and the backend takes no seed, so
+      # the call is wrapped to leave the caller's random stream intact.
+      .com_semente(do.call(klaR::rda,
+                            c(list(x = X, grouping = g, prior = pri), dots)))
     },
     shrinkage = {
       .stop_if_missing_pkg("sda", "shrinkage discriminant analysis")
@@ -63,7 +66,8 @@ cda_classify <- function(fit,
       if (is.null(dots$Q)) dots$Q <- Q
       if (is.null(dots$lambda)) dots$lambda <- 1e-6
       if (is.null(dots$stop)) dots$stop <- -min(ncol(X), max(2L, ceiling(sqrt(ncol(X)))))
-      sp <- do.call(sparseLDA::sda, c(list(x = norm$Xc, y = g), dots))
+      ## sparseLDA::sda() draws random starts and takes no seed.
+      sp <- .com_semente(do.call(sparseLDA::sda, c(list(x = norm$Xc, y = g), dots)))
       attr(sp, "canonDiscrim_normalize") <- norm
       sp
     },
@@ -77,6 +81,18 @@ cda_classify <- function(fit,
       .stop_if_missing_pkg("mclust", "Gaussian-mixture discriminant analysis")
       # In MclustDA, `prior` is a model prior, not a simple class-probability
       # vector. We therefore do not silently forward the class priors above.
+      #
+      # mclust::MclustDA() resolves mclustBIC through the SEARCH PATH rather
+      # than through its own namespace, so calling it with `::` alone fails
+      # with "could not find function mclustBIC". The package therefore has
+      # to be attached for the duration of the call, and detached again on
+      # exit, including on error, so the caller's search path is unchanged.
+      tem_mclust <- "package:mclust" %in% search()
+      if (!tem_mclust) {
+        suppressPackageStartupMessages(attachNamespace("mclust"))
+        on.exit(try(detach("package:mclust", character.only = TRUE),
+                    silent = TRUE), add = TRUE)
+      }
       do.call(mclust::MclustDA, c(list(data = X, class = g), dots))
     }
   )
@@ -165,7 +181,8 @@ predict.cda_classifier <- function(object, newdata, type = c("class", "posterior
 }
 
 .stratified_folds <- function(g, v = 5L, repeats = 1L, seed = NULL) {
-  if (!is.null(seed)) set.seed(seed)
+  ## Wrapped so the caller's random stream survives the call.
+  .com_semente({
   g <- factor(g); n <- length(g); v <- as.integer(v)
   if (v >= n) {
     return(lapply(seq_len(n), function(i) list("repeat" = 1L, fold = i,
@@ -189,6 +206,7 @@ predict.cda_classifier <- function(object, newdata, type = c("class", "posterior
     }
   }
   out
+  }, seed = seed)
 }
 
 .multiclass_metrics <- function(truth, estimate, posterior = NULL, levels_g = levels(truth), eps = 1e-15) {
@@ -268,7 +286,7 @@ cda_validate <- function(fit, method = "lda", v = 5L, repeats = 1L,
                         error = as.character(clf), stringsAsFactors = FALSE)
       return(list(row = row, pred = NULL))
     }
-    pr <- try(predict(clf, as.data.frame(fit$X[te, , drop = FALSE]), type = "all"), silent = TRUE)
+    pr <- try(stats::predict(clf, as.data.frame(fit$X[te, , drop = FALSE]), type = "all"), silent = TRUE)
     if (inherits(pr, "try-error") || is.null(pr$class)) {
       row <- data.frame("repeat" = f[["repeat"]], fold = f$fold, accuracy = NA,
                         balanced_accuracy = NA, macro_f1 = NA, log_loss = NA, brier = NA,
@@ -287,15 +305,30 @@ cda_validate <- function(fit, method = "lda", v = 5L, repeats = 1L,
                        "repeat" = f[["repeat"]], fold = f$fold)
     list(row = row, pred = pred)
   }
-  if (!is.null(seed)) set.seed(seed + 1L)
-  res <- if (isTRUE(parallel) && requireNamespace("future.apply", quietly = TRUE)) {
-    future.apply::future_lapply(seq_along(folds), one_fold, future.seed = TRUE)
-  } else {
-    lapply(seq_along(folds), one_fold)
-  }
+  ## The per-fold fitting is the only random part; wrapping it keeps the
+  ## caller's random stream intact.
+  res <- .com_semente({
+    if (isTRUE(parallel) && requireNamespace("future.apply", quietly = TRUE)) {
+      future.apply::future_lapply(seq_along(folds), one_fold, future.seed = TRUE)
+    } else {
+      lapply(seq_along(folds), one_fold)
+    }
+  }, seed = if (is.null(seed)) NULL else seed + 1L)
   rows <- lapply(res, function(z) z$row)
   preds <- lapply(res, function(z) z$pred)
   fold_metrics <- do.call(rbind, rows)
+  ## A fold that fails leaves NA in the metrics, and mean(..., na.rm = TRUE)
+  ## then divides by fewer folds. When every fold of a metric fails the
+  ## result is NaN, which looks like a number. The failure was already
+  ## recorded in the `error` column; saying so out loud is what stops the
+  ## NaN from being read as evidence.
+  n_falhas <- sum(!is.na(fold_metrics$error))
+  if (n_falhas > 0L) {
+    aviso <- sprintf("%d of %d folds failed and were dropped from the metric means; the causes are in the 'error' column of $folds. Metrics that are NaN had no successful fold at all.", n_falhas, nrow(fold_metrics))
+    warning(aviso, call. = FALSE)
+  } else {
+    aviso <- ""
+  }
   cols <- c("accuracy", "balanced_accuracy", "macro_f1", "log_loss", "brier")
   sm <- data.frame(metric = cols,
                    mean = vapply(cols, function(z) mean(fold_metrics[[z]], na.rm = TRUE), numeric(1)),
@@ -303,8 +336,9 @@ cda_validate <- function(fit, method = "lda", v = 5L, repeats = 1L,
                    row.names = NULL)
   out <- list(call = match.call(), method = method, folds = fold_metrics,
               predictions = do.call(rbind, Filter(Negate(is.null), preds)), summary = sm,
-              seed = seed, v = v, repeats = repeats,
-              note = "All classifier fitting was performed within analysis folds; apparent training accuracy is not reported as validation evidence.")
+              seed = seed, v = v, repeats = repeats, n_failed_folds = n_falhas,
+              note = paste(c("All classifier fitting was performed within analysis folds; apparent training accuracy is not reported as validation evidence.",
+                             aviso), collapse = " "))
   class(out) <- "cda_validation"
   out
 }

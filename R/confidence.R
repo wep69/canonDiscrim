@@ -85,9 +85,14 @@ cda_confidence_circles <- function(fit, dims = c(1, 2), level = 0.95,
     note <- "Bootstrap-radius circle based on aligned refits; it summarizes centroid displacement including axis re-estimation."
   }
   theta <- seq(0, 2*pi, length.out = npoints)
+  ## rad and ni are named vectors, and a named element silently supplies
+  ## row names to data.frame(), which warns once per group on every call.
+  ## unname() on the row-contributing columns removes the noise.
   path <- do.call(rbind, lapply(seq_along(lev), function(i) {
-    data.frame(group = lev[i], x = C[i,1] + rad[i] * cos(theta),
-               y = C[i,2] + rad[i] * sin(theta), radius = rad[i], n = ni[i])
+    data.frame(group = lev[i], x = unname(C[i,1] + rad[i] * cos(theta)),
+               y = unname(C[i,2] + rad[i] * sin(theta)),
+               radius = unname(rad[i]), n = unname(ni[i]),
+               row.names = NULL, check.names = FALSE)
   }))
   centers <- data.frame(group = lev, C, radius = as.numeric(rad), n = as.numeric(ni),
                         row.names = NULL, check.names = FALSE)

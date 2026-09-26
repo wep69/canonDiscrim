@@ -19,3 +19,14 @@
 #'
 #' @keywords internal
 "_PACKAGE"
+
+## Nomes que aparecem dentro de ggplot2::aes() e facet_*() e que, por
+## serem resolvidos na camada, o R CMD check acusa como "no visible
+## binding". Sao variaveis do data frame ggplot monta, nao objetos do
+## pacote, e a declaracao e o que a documentacao do ggplot2 indica.
+utils::globalVariables(c(
+  "x", "y", "group", "group_label", "variable", "value", "dimension",
+  "correlation", "coefficient", "percent", "name", "item", "estimate",
+  "lower", "upper", "median", "sd", "angle_deg", "n_over_p", "md2",
+  "flagged", "group1", "group2", "distance", "value_", "label"
+))

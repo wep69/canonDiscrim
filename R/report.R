@@ -38,8 +38,18 @@ cda_report <- function(fit, file="canonDiscrim_report.Rmd",
                        title="Canonical Discriminant Analysis Report", render=FALSE,
                        confidence=TRUE, level=0.95) {
   stopifnot(inherits(fit,"cda_fit")); output <- match.arg(output)
+  ## The document written here is always R Markdown. Only `render = TRUE`
+  ## turns it into html, docx or pdf. Saying so up front is cheaper than
+  ## handing back a file called "report.pdf" that is R Markdown source and
+  ## fails when opened.
+  if (!isTRUE(render) && !identical(output, "rmd")) {
+    warning(sprintf("output = '%s' with render = FALSE writes R Markdown source; the file is not %s. Use output = 'rmd' for the source, or render = TRUE to produce %s.", output, output, output), call. = FALSE)
+  }
   dir.create(dirname(normalizePath(file,mustWork=FALSE)),recursive=TRUE,showWarnings=FALSE)
   savefile <- paste0(file,".fit.rds"); saveRDS(fit,savefile)
+  ## The serialised fit only exists so the Rmd can render itself. When
+  ## no render happens, leaving it beside the source is detritus.
+  if (!isTRUE(render)) on.exit(unlink(savefile), add = TRUE)
   fmt <- switch(output,html="html_document",docx="word_document",pdf="pdf_document",rmd="html_document")
   txt <- c(
     "---", paste0("title: \"",gsub('"','\\\\"',title),"\""), "output:", paste0("  ",fmt,":"), "    toc: true", "---", "",

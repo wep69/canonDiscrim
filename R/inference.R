@@ -49,11 +49,12 @@ cda_test_dimensions <- function(fit, method = c("bartlett", "permutation"),
       max(1, (p - s) * (G - 1L - s))
     }, numeric(1))
     pv <- stats::pchisq(chi, df = df, lower.tail = FALSE)
-    return(data.frame(dimension = seq_len(r), root = colnames(fit$canonical$coefficients),
-                      wilks_lambda = wilks, statistic = chi, df = df,
-                      p_value = pv, method = "Bartlett chi-square approximation"))
+    return(.harmonizar_testes_dimensao(
+      dimension = seq_len(r), root = colnames(fit$canonical$coefficients),
+      wilks_lambda = wilks, statistic = chi, df = df,
+      eigenvalue = NA_real_, valid_permutations = NA_integer_,
+      p_value = pv, method = "Bartlett chi-square approximation"))
   }
-  if (!is.null(seed)) set.seed(seed)
   if (!is.null(strata) && length(strata) != n) stop("'strata' must have length n.", call. = FALSE)
   obs <- vals
   null <- matrix(NA_real_, B, r)
@@ -79,11 +80,15 @@ cda_test_dimensions <- function(fit, method = c("bartlett", "permutation"),
     out[seq_len(min(r, length(vv)))] <- vv[seq_len(min(r, length(vv)))]
     out
   }
-  reps <- if (isTRUE(parallel) && requireNamespace("future.apply", quietly = TRUE)) {
-    future.apply::future_lapply(seq_len(B), one_permutation, future.seed = TRUE)
-  } else {
-    lapply(seq_len(B), one_permutation)
-  }
+  ## The permutation loop is the only random part; wrapping it keeps the
+  ## caller's random stream intact.
+  reps <- .com_semente({
+    if (isTRUE(parallel) && requireNamespace("future.apply", quietly = TRUE)) {
+      future.apply::future_lapply(seq_len(B), one_permutation, future.seed = TRUE)
+    } else {
+      lapply(seq_len(B), one_permutation)
+    }
+  }, seed = seed)
   null <- do.call(rbind, reps)
   good <- rowSums(is.finite(null)) > 0
   if (!any(good)) stop("No valid permutation replicate was obtained.", call. = FALSE)
@@ -92,10 +97,28 @@ cda_test_dimensions <- function(fit, method = c("bartlett", "permutation"),
     if (!length(z)) return(NA_real_)
     (1 + sum(z >= obs[k])) / (1 + length(z))
   }, numeric(1))
-  data.frame(dimension = seq_len(r), root = colnames(fit$canonical$coefficients),
-             eigenvalue = obs, p_value = pv,
-             valid_permutations = vapply(seq_len(r), function(k) sum(is.finite(null[, k])), integer(1)),
-             method = if (is.null(strata)) "unrestricted permutation" else "stratified permutation")
+  .harmonizar_testes_dimensao(
+    dimension = seq_len(r), root = colnames(fit$canonical$coefficients),
+    wilks_lambda = NA_real_, statistic = NA_real_, df = NA_real_,
+    eigenvalue = obs, p_value = pv,
+    valid_permutations = vapply(seq_len(r), function(k) sum(is.finite(null[, k])), integer(1)),
+    method = if (is.null(strata)) "unrestricted permutation" else "stratified permutation")
+}
+
+# Both routes of cda_test_dimensions() return the SAME set of columns, with
+# NA where a quantity does not apply to the route. A route-dependent column set
+# is a silent trap: code that reads the statistic or the degrees of freedom
+# from the Bartlett path gets NULL from the permutation path, with no error,
+# and a table that quietly loses its contents.
+.harmonizar_testes_dimensao <- function(dimension, root, wilks_lambda,
+                                         statistic, df, eigenvalue,
+                                         valid_permutations, p_value, method) {
+  data.frame(dimension = dimension, root = root,
+             wilks_lambda = wilks_lambda, statistic = statistic, df = df,
+             eigenvalue = eigenvalue,
+             valid_permutations = valid_permutations,
+             p_value = p_value, method = method,
+             stringsAsFactors = FALSE)
 }
 
 #' Pairwise centroid separation tests

@@ -131,7 +131,7 @@ autoplot.cda_fit <- function(object, type = c("scores", "centroids", "structure"
     d1 <- as.integer(dims[1])
     if (!is.finite(d1) || d1 < 1L || d1 > ncol(object$canonical$scores))
       stop("Requested canonical dimension is unavailable.", call.=FALSE)
-    A <- coef(object, type=coefficient_type)[, d1]
+    A <- stats::coef(object, type=coefficient_type)[, d1]
     S <- cda_structure(object, structure_type)[, d1]
     dd <- data.frame(variable=names(A) %||% rownames(object$canonical$coefficients),
                      coefficient=as.numeric(A), structure=as.numeric(S))
@@ -160,7 +160,7 @@ autoplot.cda_fit <- function(object, type = c("scores", "centroids", "structure"
   }
 
   if (type == "coefficients") {
-    A <- coef(object, type=coefficient_type)[, dims, drop=FALSE]
+    A <- stats::coef(object, type=coefficient_type)[, dims, drop=FALSE]
     d <- data.frame(variable=rownames(A), x=A[,1], y=A[,2], row.names=NULL)
     return(ggplot2::ggplot(d, ggplot2::aes(x=x, y=y, label=variable)) +
       ggplot2::geom_hline(yintercept=0, linewidth=0.3) + ggplot2::geom_vline(xintercept=0, linewidth=0.3) +

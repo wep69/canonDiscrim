@@ -33,7 +33,6 @@ cda_stability <- function(fit, R = 999, level = 0.95, seed = NULL,
   if (identical(fit$data_info$geometry_type, "sparse_discriminant")) {
     stop("Use method-specific resampling for sparseLDA geometry; classical Procrustes stability is not currently defined for this adapter.", call. = FALSE)
   }
-  if (!is.null(seed)) set.seed(seed)
   X <- fit$X; g <- fit$group; lev <- levels(g)
   Aref <- fit$canonical$coefficients
   k <- ncol(Aref); p <- nrow(Aref)
@@ -56,9 +55,15 @@ cda_stability <- function(fit, R = 999, level = 0.95, seed = NULL,
     list(coef = Bal, centroid = Cal, structure = Sal,
          eigen = fb$canonical$dimensions$eigenvalue[seq_len(k)], angles = ang)
   }
-  if (parallel && requireNamespace("future.apply", quietly = TRUE)) {
-    reps <- future.apply::future_lapply(seq_len(R), one, future.seed = TRUE)
-  } else reps <- lapply(seq_len(R), one)
+  ## The resampling is the only random part, and it is wrapped so that the
+  ## caller's random stream is left exactly as it was found. A bare
+  ## set.seed() here would make a fixed `seed` return identical replicates
+  ## and make the caller's own set.seed() irrelevant.
+  reps <- .com_semente({
+    if (parallel && requireNamespace("future.apply", quietly = TRUE)) {
+      future.apply::future_lapply(seq_len(R), one, future.seed = TRUE)
+    } else lapply(seq_len(R), one)
+  }, seed = seed)
   reps <- Filter(Negate(is.null), reps)
   if (!length(reps)) stop("All bootstrap refits failed.", call. = FALSE)
   nr <- length(reps)

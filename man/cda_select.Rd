@@ -22,7 +22,7 @@ cda_select(
 
 \item{top}{Optional number of top-ranked variables to retain.}
 
-\item{level}{Entry level for legacy stepwise Wilks selection.}
+\item{level}{Entry level for the Wilks' lambda criterion of stepwise selection.}
 
 \item{stability}{Optional \code{cda_stability} object.}
 
@@ -37,20 +37,20 @@ A \code{cda_selection} object.
 }
 \description{
 Provides interpretation-oriented structure ranking, shrinkage CAT-score ranking,
-legacy Wilks-lambda forward selection, and bootstrap-stability ranking. Selection
-for predictive use must be repeated inside resampling; this function does not
-convert a full-data ranking into unbiased predictive evidence.
+greedy forward selection on Wilks' lambda, and bootstrap-stability ranking.
+Selection for predictive use must be repeated inside resampling; this function
+does not convert a full-data ranking into unbiased predictive evidence.
 }
 \examples{
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' cda_select(fit, method = "structure")
-#'
-#' # Wilks-based selection
-#' cda_select(fit, method = "wilks")
-#'
-#' # All methods return the same top variable for iris
-#' s1 <- cda_select(fit, method = "structure")
-#' s2 <- cda_select(fit, method = "wilks")
-#' s1$variable[1] == s2$variable[1]
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+cda_select(fit, method = "structure")
+
+# Greedy forward selection on Wilks' lambda
+cda_select(fit, method = "stepwise")
+
+# Every method ranks Petal.Length first for iris
+s1 <- cda_select(fit, method = "structure")
+s2 <- cda_select(fit, method = "stepwise")
+s1$variable[1] == s2$variable[1]
 }

@@ -34,14 +34,25 @@ For multi-factor multivariate linear models use \code{cda_term()} together with 
 original \code{mlm} object.
 }
 \examples{
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' cda_manova(fit)
-#'
-#' # Extract Wilks' lambda
-#' m <- cda_manova(fit)
-#' m$wilks_lambda
-#'
-#' # All test statistics
-#' m[, c("statistic", "approx", "df1", "df2", "p_value")]
+fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+           data = iris)
+
+# The classical route returns a summary.manova object
+m <- cda_manova(fit, test = "Wilks")
+class(m)
+
+# Wilks' lambda is the statistic column
+m$stats[1, "Wilks"]
+
+# The row is the response variable, and the test row carries it
+rownames(m$stats)
+m$stats[1, c("Wilks", "approx F", "num Df", "den Df", "Pr(>F)")]
+m$Eigenvalues[1, ]
+
+# The resampling route returns a MANOVA.RM object instead
+if (requireNamespace("MANOVA.RM", quietly = TRUE)) {
+  set.seed(42)
+  mr <- cda_manova(fit, method = "resampling", iter = 199, seed = 42)
+  mr$p
+}
 }

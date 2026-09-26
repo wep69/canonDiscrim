@@ -18,6 +18,8 @@
 #' @param show_vectors Add canonical structure vectors in 3D.
 #' @param vector_scale Optional 3D vector multiplier.
 #' @param source Plotly source identifier; useful for linked Shiny interactions.
+#' @param seed Reproducibility seed for the `bootstrap-radius` circles.
+#' @param R Number of bootstrap replicates when `confidence = "bootstrap-radius"`.
 #' @return A `plotly` object.
 #' @export
 #' @examples
@@ -39,7 +41,8 @@
 plot_interactive <- function(fit, dims=c(1,2), confidence=c("chi-square","none","bootstrap-radius"),
                              confidence_level=0.95, sample_size=c("frequency","rows","kish"),
                              show_groups=TRUE, data_ellipsoids=FALSE, ellipse_level=0.68,
-                             show_vectors=FALSE, vector_scale=NULL, source="canonical") {
+                             show_vectors=FALSE, vector_scale=NULL, source="canonical",
+                             seed=NULL, R=999) {
   stopifnot(inherits(fit,"cda_fit")); .stop_if_missing_pkg("plotly", "interactive graphics")
   confidence <- match.arg(confidence); sample_size <- match.arg(sample_size); dims <- as.integer(dims)
   if (!(length(dims) %in% c(2L,3L)) || any(dims < 1L) || any(dims > ncol(fit$canonical$scores)))
@@ -90,7 +93,11 @@ plot_interactive <- function(fit, dims=c(1,2), confidence=c("chi-square","none",
                        key=~id, source=source,
                        text=~paste0("Observation: ",id,"<br>Group: ",group), hoverinfo="text")
   if (confidence != "none") {
-    cc <- cda_confidence_circles(fit,dims=dims,level=confidence_level,method=confidence,sample_size=sample_size)
+    ## seed and R are forwarded so the bootstrap-radius circles are
+    ## reproducible. Without them, the same call twice drew different
+    ## circles, because cda_stability() took the caller's random stream.
+    cc <- cda_confidence_circles(fit,dims=dims,level=confidence_level,method=confidence,
+                                 sample_size=sample_size,R=R,seed=seed)
     cg <- cda_confidence_groups(fit,circles=cc)
     for (lv in unique(cc$path$group)) {
       z <- cc$path[cc$path$group==lv,,drop=FALSE]

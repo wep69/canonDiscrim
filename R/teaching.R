@@ -29,7 +29,11 @@
 simulate_cda <- function(scenario=c("balanced","heterocov","overlap","separated","collinear","highdim",
                                     "outliers","heavy_tail","irrelevant","sparse","unbalanced","multimodal"),
                          n_per_group=30, groups=3, p=5, separation=1.5, seed=1234) {
-  scenario <- match.arg(scenario); set.seed(seed)
+  scenario <- match.arg(scenario)
+  ## The generator is the only random part, and it is wrapped so a caller's
+  ## random stream survives simulate_cda(). The promise is evaluated in this
+  ## frame, so the reassignments of p and n_per_group below still take effect.
+  .com_semente({
   if (scenario=="highdim" && missing(p)) p <- max(40, groups*15)
   if (scenario=="unbalanced" && length(n_per_group)==1L)
     n_per_group <- pmax(8L, round(n_per_group * seq(0.55, 1.45, length.out=groups)))
@@ -61,6 +65,7 @@ simulate_cda <- function(scenario=c("balanced","heterocov","overlap","separated"
   dat <- do.call(rbind,out); rownames(dat)<-NULL; names(dat)[-1] <- paste0("x",seq_len(p))
   attr(dat,"simulation") <- list(scenario=scenario,n_per_group=n_per_group,groups=groups,p=p,separation=separation,seed=seed)
   dat
+  }, seed = seed)
 }
 
 #' Explain a canonical discriminant solution step by step
@@ -104,7 +109,7 @@ explain_cda <- function(fit, step=c("all","means","E","H","whitening","eigen","s
     H=list(value=fit$matrices$H, equation="H = sum_g n_g (xbar_g - xbar)(xbar_g - xbar)'", note="Hypothesis/between-group SSCP measures mean separation."),
     whitening=list(value=W, equation="S_p^(-1/2)", note="Whitening converts the pooled within-group covariance to the identity scale."),
     eigen=list(value=fit$canonical$dimensions, equation="H a_k = lambda_k E a_k", note="Canonical directions maximize between- relative to within-group variation."),
-    scores=list(value=head(cda_scores(fit),10), equation="z_k = X a_k", note="Observations and centroids are projected into canonical coordinates."),
+    scores=list(value=utils::head(cda_scores(fit),10), equation="z_k = X a_k", note="Observations and centroids are projected into canonical coordinates."),
     circles=list(value=if(ncol(fit$canonical$scores)>=max(dims)) cda_confidence_circles(fit,dims=dims,level=level) else NULL,
                  equation="r_i = sqrt(chi^2_(1-alpha,d) / n_i)",
                  note="The classical chi-square circle is conditional on the estimated canonical axes; use bootstrap stability to assess axis uncertainty."))

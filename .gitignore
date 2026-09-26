@@ -14,3 +14,6 @@ _meta/
 .Rcheck/
 src/*.o
 src/*.dll
+
+# CI do GitHub Actions: fora deste repositorio
+.github/

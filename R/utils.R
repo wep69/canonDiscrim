@@ -232,3 +232,189 @@
   rbind(audit, data.frame(step = step, decision = decision, reason = reason,
                           severity = severity, stringsAsFactors = FALSE))
 }
+
+# ---------------------------------------------------------------------------
+# Reproducible seeding that does not disturb the caller.
+#
+# Every exported function that takes `seed` routes its random part through
+# this helper. The reason is a concrete one: a bare set.seed() inside the
+# function leaves the global generator in a state the caller did not ask
+# for, and that state is determined by the function's own seed rather than
+# by the caller's set.seed(). The practical damage is a Monte Carlo loop
+# that passes a fixed `seed` returns N identical replicates, with a
+# standard deviation of zero and perfect coverage, and none of those
+# numbers looks wrong.
+#
+# The state is saved and restored, including on error, and the helper
+# works whether or not .Random.seed existed on entry.
+# ---------------------------------------------------------------------------
+.com_semente <- function(expr, seed = NULL) {
+  tinha <- exists(".Random.seed", envir = globalenv(), inherits = FALSE)
+  antes <- if (tinha) get(".Random.seed", envir = globalenv()) else NULL
+  if (!is.null(seed)) set.seed(seed)
+  on.exit({
+    if (tinha) {
+      assign(".Random.seed", antes, envir = globalenv())
+    } else if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
+      rm(".Random.seed", envir = globalenv())
+    }
+  }, add = TRUE)
+  force(expr)
+}
+
+# ---------------------------------------------------------------------------
+# Capture output a backend writes straight to stdout.
+#
+# Some engines print progress with cat() rather than through message(), so
+# message = FALSE and warning = FALSE do not touch it and the caller's
+# document fills with text that is not a result. The level guard matters:
+# if the expression closes the sink itself, a naive sink() in on.exit emits
+# "no sink to remove" and replaces a quiet call with a new warning.
+# ---------------------------------------------------------------------------
+.com_silencioso <- function(expr) {
+  tmp <- tempfile()
+  n0 <- sink.number()
+  on.exit({
+    while (sink.number() > n0) sink()
+    unlink(tmp)
+  }, add = TRUE)
+  sink(tmp)
+  suppressWarnings(suppressMessages(force(expr)))
+}
+
+# ---------------------------------------------------------------------------
+# Greedy forward selection on Wilks' lambda.
+#
+# This replaces klaR::greedy.wilks, which fails as soon as the candidate
+# pool holds more than a handful of variables: it builds an intermediate
+# model by calling formula() on a character vector longer than one, which
+# is an error in current R. The criterion is the same one, computed here
+# from the package's own between/within matrices.
+#
+# At each step the candidate that most reduces Wilks' lambda is taken. It
+# is retained while the test that the dimension it adds is zero stays
+# significant at `level`; the first variable is always retained, because
+# otherwise the procedure can never start. Selection stops when no
+# remaining candidate improves the model.
+# ---------------------------------------------------------------------------
+
+## Between/within SSCP for a column subset, plus Wilks' lambda and the
+## canonical roots of that subset, and the Bartlett test that the LAST
+## of those roots is zero.
+##
+## The Bartlett form is the one cda_test_dimensions() already uses for the
+## full model, so the stepwise criterion and the dimension test agree by
+## construction instead of by coincidence. The canonical roots come from
+## the same whitening the package uses, so the lambda reported here is
+## the same quantity cda_test_dimensions() reports.
+.wilks_moments <- function(X, group, idx) {
+  k <- length(idx)
+  if (k < 1L) return(list(lambda = 1, roots = numeric(0), p_last = 1))
+  gN <- length(levels(group))
+  n  <- length(group)
+  E <- matrix(0, k, k); H <- matrix(0, k, k)
+  medias <- matrix(NA_real_, gN, k)
+  for (i in seq_len(gN)) {
+    linhas <- group == levels(group)[i]
+    m <- colMeans(X[linhas, idx, drop = FALSE])
+    medias[i, ] <- m
+    C <- sweep(X[linhas, idx, drop = FALSE], 2, m, "-")
+    E <- E + crossprod(C)
+  }
+  centro <- colMeans(medias)
+  for (i in seq_len(gN)) {
+    d <- matrix(medias[i, ] - centro, ncol = 1)
+    H <- H + sum(group == levels(group)[i]) * (d %*% t(d))
+  }
+  E <- E + diag(1e-12, k)
+
+  ee <- eigen((E + t(E)) / 2, symmetric = TRUE)
+  keep <- ee$values > 1e-10 * max(ee$values)
+  if (!any(keep)) return(list(lambda = 1, roots = numeric(0), p_last = 1))
+  V <- ee$vectors[, keep, drop = FALSE]
+  dv <- ee$values[keep]
+  Einv <- V %*% diag(1 / sqrt(dv), nrow = length(dv)) %*% t(V)
+  M <- Einv %*% H %*% Einv
+  M <- (M + t(M)) / 2
+  roots <- pmax(eigen(M, symmetric = TRUE)$values, 0)
+  roots <- roots[roots > 1e-10 * max(roots, 1e-300)]
+  r <- length(roots)
+  if (r == 0L) return(list(lambda = 1, roots = roots, p_last = 1))
+  lambda <- prod(1 / (1 + roots))
+
+  ## Bartlett test that the last root is zero, with the same cfac and df
+  ## construction cda_test_dimensions() uses.
+  cfac <- n - 1 - (k + gN) / 2
+  s <- r - 1L
+  df <- max(1, (k - s) * (gN - 1L - s))
+  lambda_reduzido <- if (r == 1L) 1 else prod(1 / (1 + roots[-r]))
+  chi <- -cfac * log(lambda / lambda_reduzido)
+  list(lambda = lambda, roots = roots,
+       p_last = stats::pchisq(chi, df = df, lower.tail = FALSE))
+}
+
+## Ranking over all candidates, retained variables first, in selection
+## order. The score is one minus Wilks' lambda of the model AS IT STOOD
+## when the variable entered, so the column is monotone along the
+## selection order and reads as the criterion's own progress. Variables
+## that were tried and rejected carry the score of the trial, which is
+## why they sort below the retained ones.
+.wilks_greedy <- function(X, group, level = 0.2) {
+  X <- as.matrix(X); storage.mode(X) <- "double"
+  nms <- colnames(X)
+  p <- ncol(X)
+  escolhidas <- integer(0)
+  restantes <- seq_len(p)
+  trilha <- list()
+
+  for (passo in seq_len(p)) {
+    if (!length(restantes)) break
+    lambdas <- vapply(restantes,
+                      function(j) .wilks_moments(X, group, c(escolhidas, j))$lambda,
+                      numeric(1))
+    melhor <- restantes[which.min(lambdas)]
+    ## a candidate that no longer improves the model ends the search
+    if (length(escolhidas) &&
+        min(lambdas) >= .wilks_moments(X, group, escolhidas)$lambda - 1e-12) {
+      trilha[[length(trilha) + 1L]] <- data.frame(
+        step = passo, variable = nms[melhor], wilks_lambda = min(lambdas),
+        p_value = NA_real_, added = FALSE, stringsAsFactors = FALSE)
+      break
+    }
+    novo <- c(escolhidas, melhor)
+    mom <- .wilks_moments(X, group, novo)
+    adiciona <- is.na(mom$p_last) || mom$p_last < level
+    trilha[[length(trilha) + 1L]] <- data.frame(
+      step = passo, variable = nms[melhor],
+      wilks_lambda = mom$lambda,
+      p_value = mom$p_last, added = adiciona, stringsAsFactors = FALSE)
+    if (!adiciona && length(escolhidas)) break
+    escolhidas <- novo
+    restantes <- setdiff(restantes, melhor)
+  }
+
+  trilha <- do.call(rbind, trilha[lengths(trilha) > 0])
+  if (is.null(trilha)) {
+    return(data.frame(variable = nms, score = rep(0, p),
+                      stringsAsFactors = FALSE))
+  }
+  ## Score = 1 - lambda of the model at the moment of the trial, so the
+  ## retained block is strictly decreasing and the rejected one follows.
+  ## The score is indexed BY NAME: values repeat across steps, so
+  ## setdiff() on the values would scramble the mapping. A variable the
+  ## search never reached, which happens when it stops early, falls back
+  ## to its univariate score so the ranking covers every candidate.
+  score_por_nome <- stats::setNames(1 - trilha$wilks_lambda, trilha$variable)
+  var_ord <- c(trilha$variable[trilha$added],
+               setdiff(nms, trilha$variable[trilha$added]))
+  score_ord <- vapply(var_ord, function(v) {
+    vv <- score_por_nome[intersect(names(score_por_nome), v)]
+    if (length(vv) == 0L) {
+      ## never tried: its univariate separation, the same quantity the
+      ## first step would have scored
+      return(1 - .wilks_moments(X, group, match(v, nms))$lambda)
+    }
+    max(vv, na.rm = TRUE)
+  }, numeric(1))
+  data.frame(variable = var_ord, score = score_ord, stringsAsFactors = FALSE)
+}

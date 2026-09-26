@@ -15,7 +15,9 @@ plot_interactive(
   ellipse_level = 0.68,
   show_vectors = FALSE,
   vector_scale = NULL,
-  source = "canonical"
+  source = "canonical",
+  seed = NULL,
+  R = 999
 )
 }
 \arguments{
@@ -40,6 +42,10 @@ plot_interactive(
 \item{vector_scale}{Optional 3D vector multiplier.}
 
 \item{source}{Plotly source identifier; useful for linked Shiny interactions.}
+
+\item{seed}{Reproducibility seed for the \code{bootstrap-radius} circles.}
+
+\item{R}{Number of bootstrap replicates when \code{confidence = "bootstrap-radius"}.}
 }
 \value{
 A \code{plotly} object.

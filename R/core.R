@@ -177,7 +177,12 @@ cda <- function(formula = NULL, data = NULL, y = NULL, group = NULL,
   Q <- min(nlevels(g) - 1L, ncol(Xn))
   if (!is.null(n_dims)) Q <- min(Q, as.integer(n_dims))
   if (is.null(sparse_stop)) sparse_stop <- -min(ncol(Xn), max(2L, ceiling(sqrt(ncol(Xn)))))
-  sp <- sparseLDA::sda(Xn, g, lambda = sparse_lambda, stop = sparse_stop, Q = Q, trace = FALSE)
+  ## sparseLDA::sda() draws random starts internally and takes no seed, so
+  ## the call is wrapped: the caller's random stream is restored, and the
+  ## caller's own set.seed() is what governs reproducibility here.
+  sp <- .com_semente(
+    sparseLDA::sda(Xn, g, lambda = sparse_lambda, stop = sparse_stop,
+                   Q = Q, trace = FALSE))
   beta <- as.matrix(sp$beta)
   if (ncol(beta) > Q) beta <- beta[, seq_len(Q), drop = FALSE]
   colnames(beta) <- paste0("SCan", seq_len(ncol(beta)))
@@ -222,7 +227,9 @@ cda <- function(formula = NULL, data = NULL, y = NULL, group = NULL,
   ns <- as.numeric(table(g)); names(ns) <- lev
   for (i in seq_along(lev)) {
     Xi <- X[g == lev[i], , drop = FALSE]
-    rb <- try(MASS::cov.rob(Xi, method = "mve"), silent = TRUE)
+    ## MASS::cov.rob(method = "mve") starts from a random subsample and
+    ## takes no seed; wrapping keeps the caller's random stream intact.
+    rb <- try(.com_semente(MASS::cov.rob(Xi, method = "mve")), silent = TRUE)
     if (inherits(rb, "try-error")) {
       centers[i, ] <- apply(Xi, 2, stats::median)
       covs[[i]] <- stats::cov(Xi)

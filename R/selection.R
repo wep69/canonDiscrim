@@ -2,14 +2,14 @@
 #'
 #' @description
 #' Provides interpretation-oriented structure ranking, shrinkage CAT-score ranking,
-#' legacy Wilks-lambda forward selection, and bootstrap-stability ranking. Selection
-#' for predictive use must be repeated inside resampling; this function does not
-#' convert a full-data ranking into unbiased predictive evidence.
+#' greedy forward selection on Wilks' lambda, and bootstrap-stability ranking.
+#' Selection for predictive use must be repeated inside resampling; this function
+#' does not convert a full-data ranking into unbiased predictive evidence.
 #'
 #' @param fit A `cda_fit` object.
 #' @param method `"structure"`, `"cat"`, `"stepwise"`, or `"stability"`.
 #' @param top Optional number of top-ranked variables to retain.
-#' @param level Entry level for legacy stepwise Wilks selection.
+#' @param level Entry level for the Wilks' lambda criterion of stepwise selection.
 #' @param stability Optional `cda_stability` object.
 #' @param R Bootstrap replicates when stability ranking is requested.
 #' @param seed Reproducibility seed.
@@ -17,17 +17,17 @@
 #' @return A `cda_selection` object.
 #' @export
 #' @examples
-#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'#'            data = iris)
-#'#' cda_select(fit, method = "structure")
-#'#'
-#'#' # Wilks-based selection
-#'#' cda_select(fit, method = "wilks")
-#'#'
-#'#' # All methods return the same top variable for iris
-#'#' s1 <- cda_select(fit, method = "structure")
-#'#' s2 <- cda_select(fit, method = "wilks")
-#'#' s1$variable[1] == s2$variable[1]
+#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
+#'            data = iris)
+#' cda_select(fit, method = "structure")
+#'
+#' # Greedy forward selection on Wilks' lambda
+#' cda_select(fit, method = "stepwise")
+#'
+#' # Every method ranks Petal.Length first for iris
+#' s1 <- cda_select(fit, method = "structure")
+#' s2 <- cda_select(fit, method = "stepwise")
+#' s1$variable[1] == s2$variable[1]
 cda_select <- function(fit, method = c("structure", "cat", "stepwise", "stability"),
                        top = NULL, level = 0.20, stability = NULL, R = 499,
                        seed = 1234, ...) {
@@ -41,19 +41,27 @@ cda_select <- function(fit, method = c("structure", "cat", "stepwise", "stabilit
     },
     cat = {
       .stop_if_missing_pkg("sda", "CAT-score feature ranking")
-      rr <- do.call(sda::sda.ranking, c(list(Xtrain = fit$X, L = fit$group), list(...)))
+      ## sda::sda.ranking() writes its progress with cat() to stdout, not
+      ## through message(), so message = FALSE and warning = FALSE do not
+      ## suppress it. The sink has a level guard, because a nested sink
+      ## already closed inside the call would otherwise make the on.exit
+      ## cleanup warn "no sink to remove".
+      rr <- .com_silencioso(
+        do.call(sda::sda.ranking, c(list(Xtrain = fit$X, L = fit$group), list(...))))
       rr <- as.matrix(rr)
       if (!"score" %in% colnames(rr)) stop("Could not identify CAT summary scores in sda::sda.ranking() output.", call. = FALSE)
       idx <- if ("idx" %in% colnames(rr)) as.integer(rr[,"idx"]) else seq_len(nrow(rr))
       data.frame(variable = vars[idx], score = as.numeric(rr[,"score"]), criterion = "CAT_score")
     },
     stepwise = {
-      .stop_if_missing_pkg("klaR", "legacy Wilks-lambda stepwise selection")
-      gw <- do.call(klaR::greedy.wilks, c(list(X = as.data.frame(fit$X), grouping = fit$group,
-                                             niveau = level), list(...)))
-      sel <- all.vars(gw$formula)[-1]
-      if (!length(sel)) sel <- vars
-      data.frame(variable = vars, score = as.numeric(vars %in% sel), criterion = "legacy_stepwise_selected")
+      ## Greedy forward selection on Wilks' lambda, computed from this
+      ## package's own matrices. klaR::greedy.wilks used to back this
+      ## branch, but it fails on candidate pools larger than a handful of
+      ## variables because it builds an intermediate model by calling
+      ## formula() on a character vector longer than one.
+      rk <- .wilks_greedy(fit$X, fit$group, level = level)
+      rk$criterion <- "wilks_greedy_forward"
+      rk
     },
     stability = {
       if (is.null(stability)) stability <- cda_stability(fit, R = R, seed = seed)
@@ -67,7 +75,7 @@ cda_select <- function(fit, method = c("structure", "cat", "stepwise", "stabilit
   ranking <- ranking[order(ranking$score, decreasing = TRUE, na.last = TRUE), , drop = FALSE]
   ranking$rank <- seq_len(nrow(ranking))
   if (is.null(top)) top <- nrow(ranking)
-  selected <- head(ranking$variable, max(1L, min(as.integer(top), nrow(ranking))))
+  selected <- utils::head(ranking$variable, max(1L, min(as.integer(top), nrow(ranking))))
   out <- list(method = method, ranking = ranking, selected = selected,
               note = if (method == "stepwise")
                 "Stepwise Wilks selection is provided for SAS-like legacy compatibility and is not the default recommendation."

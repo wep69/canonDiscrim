@@ -28,7 +28,8 @@ launch_cda_app <- function(fit=NULL, launch.browser=TRUE) {
   .stop_if_missing_pkg("shiny","interactive application")
   .stop_if_missing_pkg("plotly","interactive linked canonical application")
   if (is.null(fit)) {
-    fit <- cda(Species~Sepal.Length+Sepal.Width+Petal.Length+Petal.Width,data=iris)
+    fit <- cda(Species~Sepal.Length+Sepal.Width+Petal.Length+Petal.Width,
+               data=datasets::iris)
     demo_note <- "Built-in iris demonstration."
   } else {
     if (!inherits(fit,"cda_fit")) stop("'fit' must be a cda_fit object.", call.=FALSE)
@@ -66,7 +67,7 @@ launch_cda_app <- function(fit=NULL, launch.browser=TRUE) {
       output$profile <- shiny::renderPlot({
         i <- selected_row()
         d <- data.frame(variable=colnames(fitr()$X), z=as.numeric(Xscaled[i,]))
-        ggplot2::ggplot(d,ggplot2::aes(x=reorder(variable,z),y=z)) +
+        ggplot2::ggplot(d,ggplot2::aes(x=stats::reorder(variable,z),y=z)) +
           ggplot2::geom_hline(yintercept=0,linewidth=.35) +
           ggplot2::geom_col() + ggplot2::coord_flip() +
           ggplot2::labs(x=NULL,y="Standardized value",title=paste("Observation",i,"profile")) +
