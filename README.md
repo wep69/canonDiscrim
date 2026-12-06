@@ -4,6 +4,110 @@
 analysis, post-MANOVA interpretation, Fisher discrimination, modern regularized
 alternatives, stability analysis, and scientific visualization.
 
+## Installation
+
+`canonDiscrim` is distributed as source code on GitHub
+([`wep69/canonDiscrim`](https://github.com/wep69/canonDiscrim)) and requires
+**R >= 4.2.0**. The package is pure R: the only hard dependency is `ggplot2`;
+alternative backends, interactive graphics, the Shiny app and the vignettes are
+optional `Suggests` packages.
+
+Install [`remotes`](https://remotes.r-lib.org/) once:
+
+```r
+install.packages("remotes")
+```
+
+### Without vignettes (minimal, fastest)
+
+```r
+remotes::install_github("wep69/canonDiscrim")
+```
+
+This is the default behavior: `build_vignettes = FALSE`, so only the hard
+dependencies (including `ggplot2`) are installed and no vignette is built. Use it
+when you need the API, the static graphics and the examples. In this mode
+`browseVignettes("canonDiscrim")` lists nothing; the vignette sources remain
+available in the repository.
+
+### With vignettes (full)
+
+```r
+remotes::install_github(
+  "wep69/canonDiscrim",
+  dependencies = TRUE,      # installs Suggests: backends + knitr/rmarkdown
+  build_vignettes = TRUE,   # builds the 22 vignettes at install time
+  upgrade = "never"         # keeps your current library untouched
+)
+```
+
+- `dependencies = TRUE` installs the optional packages exercised by the vignettes
+  and examples (`MASS`, `candisc`, `car`, `rrcov`, `klaR`, `mclust`, `plotly`,
+  `shiny`, ...). The default, `dependencies = NA`, installs only `Depends`,
+  `Imports` and `LinkingTo`.
+- `build_vignettes = TRUE` removes `--no-build-vignettes` from the build options.
+- Vignettes are `rmarkdown::html_vignette` documents, so they also need
+  **Pandoc**: check with `rmarkdown::pandoc_available()`. RStudio bundles Pandoc;
+  otherwise install it from <https://pandoc.org/installing.html>.
+- The full route downloads and compiles considerably more code and takes several
+  minutes. On Windows, CRAN binaries avoid the need for Rtools.
+
+After either route:
+
+```r
+library(canonDiscrim)
+packageVersion("canonDiscrim")
+vignette("v01-getting-started", package = "canonDiscrim")  # only if built
+```
+
+`devtools::install_github()` accepts the same arguments if you already use
+devtools.
+
+### Dependencies only
+
+`install_github()` resolves dependencies automatically, so a separate step is
+optional. In a local clone you can prepare the library before installing the
+package:
+
+```r
+remotes::install_deps(".", dependencies = TRUE)  # run inside the clone
+```
+
+The offline route (dependency bundle plus `R CMD INSTALL`) is described in
+[`OFFLINE_INSTALL.md`](OFFLINE_INSTALL.md).
+
+### Updating
+
+```r
+# update the package from the main branch
+remotes::install_github("wep69/canonDiscrim", upgrade = "never")
+
+# force a fresh download/install even if the version number did not change
+remotes::install_github("wep69/canonDiscrim", force = TRUE, upgrade = "never")
+
+# update outdated CRAN dependencies first
+remotes::update_packages()
+```
+
+Pin a branch or commit when reproducibility matters:
+
+```r
+remotes::install_github("wep69/canonDiscrim@main")
+remotes::install_github("wep69/canonDiscrim@<commit-sha>")
+```
+
+To uninstall: `remove.packages("canonDiscrim")`.
+
+### If installation fails
+
+- `HTTP 403` from GitHub means rate limiting: set a token with
+  `Sys.setenv(GITHUB_PAT = "<token>")` or pass `auth_token` to
+  `install_github()`.
+- `pandoc not found` with `build_vignettes = TRUE`: install Pandoc or use the
+  minimal install.
+- Missing `ggplot2`: install the runtime dependency with
+  `install.packages("ggplot2")`; `install_github()` normally does this.
+
 ## Validation candidate 0.9.0
 
 The consolidated Windows 11 validation procedure is in `inst/metadata/phase09/09F/VALIDACAO_LOCAL_09F.md`. Run `tools/run_validation_09F.py` in a fresh output directory. Runtime and scientific gates remain open; this is not a certified release.
@@ -43,11 +147,17 @@ R's BLAS/LAPACK-backed matrix algebra.
 
 ## Development status
 
-Version 0.1.1 is the phase-01 internal checkpoint. Scientific risks remain open; see `inst/metadata/phase01/` and `LOCAL_VALIDATION.md`. Do not interpret the version number as runtime certification.
+Version 0.9.0 is the current validation candidate. It was checked locally on
+Windows 11 with R 4.6.1: `R CMD check` returned 0 errors and 0 warnings (5 NOTEs).
+On win-builder, R-release 4.6.2 and R-oldrelease 4.5.3 both returned 0 errors,
+0 warnings and 4 NOTEs, with installation, tests, examples, vignettes and manuals
+passing.
 
-This archive is a **source snapshot**, not a CRAN-ready release. R was not available
-in the construction environment, so runtime checks must be executed locally. See
-`LOCAL_VALIDATION.md`.
+This is **not** a certified release and it is not on CRAN. The scientific gates
+still open (visual inspection, live comparison with `car`/`emmeans`, confirmatory
+power, bootstrap coverage, Shiny audit, and authorship/editorial review) are
+tracked in the phase 10A records. Do not interpret the version number as runtime
+certification.
 
 ## Bundled agronomic example
 
