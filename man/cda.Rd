@@ -21,7 +21,8 @@ cda(
   sparse_lambda = 1e-06,
   na_action = c("omit", "fail"),
   tol = 1e-10,
-  ...
+  ...,
+  condition_max = 1e6
 )
 }
 \arguments{
@@ -45,14 +46,15 @@ classical fit for cross-backend validation.}
 \item{prior}{Classification prior metadata: \code{"sample"}, \code{"equal"}, or a
 numeric vector. Priors do not change the default descriptive CDA geometry.}
 
-\item{weights}{Optional non-negative analytic weights.}
+\item{weights}{Optional non-negative analytic weights on original input rows.}
 
-\item{frequency}{Optional frequency weights. Frequency weights affect the
+\item{frequency}{Optional non-negative integer replication counts on original input rows. Frequency weights affect the
 nominal degrees of freedom and confidence-circle sample sizes.}
 
-\item{n_dims}{Maximum number of retained discriminant dimensions.}
+\item{n_dims}{Maximum number of retained discriminant dimensions (positive integer).}
 
-\item{lambda}{Regularization amount for ridge/shrinkage fallback.}
+\item{lambda}{Fixed convex intensity in [0,1], or NULL for automatic numerical conditioning with a heuristic floor.}
+\item{condition_max}{Condition target in target-whitened units, between 1 and 1/tol.}
 
 \item{sparse_stop}{\code{sparseLDA::sda()} stop parameter when \code{method="sparse"}.}
 
@@ -73,18 +75,30 @@ quantitative variables. The native classical solution solves the generalized
 eigenproblem for the between-group and within-group SSCP matrices. Optional
 ridge, shrinkage, resistant, and sparse-direction routes are available.
 }
+\details{
+Weights and frequencies refer to original input rows, before missing-data omission.
+Frequencies are exact replication counts. Zero-case-mass rows are removed and their
+original indices are recorded; a group with zero total mass is rejected. Analytic
+weights determine descriptive case mass, not an automatic inferential sample size.
+The nominal scatter divisor counts positive-mass frequency replicates. Classical and
+ridge and native diagonal shrinkage fits support these descriptive moments; weighted sparse, resistant,
+and reference candisc routes are not yet supported. Structural correlations between
+groups weight group means by case mass, including two-group fits. Classical Bartlett
+inference with frequency counts assumes that the counted units really are independent
+replicates; analytic weights do not authorize classical inference. Other weighted
+secondary routes may be explicitly refused until their own validation is complete.
+}
 \examples{
-#' # Classical CDA on iris
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' print(fit)
-#'
-#' # Matrix interface
-#' fit2 <- cda(y = iris[, 1:4], group = iris$Species)
-#' print(fit2)
-#'
-#' # Ridge fallback for ill-conditioned data
-#' fit3 <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'             data = iris, method = "ridge")
-#' print(fit3)
+# Case cda-01: Classical formula interface
+f <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,data=iris)
+summary(f)
+
+# Case cda-02: One retained direction in a matrix interface
+t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+cda_dimensions(t)
+
+# Case cda-03: Regularize exact collinearity
+X <- cbind(iris[,1:4],duplicate=iris$Petal.Length)
+f <- cda(y=X,group=iris$Species,method="ridge",lambda=.2)
+cda_regularization(f)
 }

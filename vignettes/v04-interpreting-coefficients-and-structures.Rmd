@@ -1,6 +1,7 @@
 ---
 title: "Interpreting canonical coefficients and structures"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{Interpreting canonical coefficients and structures}
   %\VignetteEngine{knitr::rmarkdown}
@@ -23,3 +24,72 @@ plot(fit, type="structure")
 ```
 
 Interpret variable importance from a combination of scientific meaning, standardized coefficients, structure correlations, and bootstrap stability. Avoid declaring a variable important from one coefficient alone.
+
+## From coefficients to signed DRCs
+
+Thomas (1992, Appendix A and B) and Thomas and Zumbo (1996, equations 17–23) distinguish the signed projection contribution from the component-length ratio. The parallel DRC sums to one per axis; Total DRC does not. A small signed contribution and large component length suggest a possible suppressor, not a causal finding. Scale and normalize consistently. In a stabilized fit, observed total scatter and fitted scatter define distinct quantities.
+
+```{r phase09-drc, eval=FALSE}
+cda_coefficients(fit,c("pooled_observed","total"))
+cda_drc(fit)
+cda_suppression(fit)
+cda_drc_subset(fit,c("Petal.Length","Petal.Width"))
+```
+
+For a deletion question use `cda_discrimination_loss()`. For the equal allocation of shared discriminant information use `cda_shapley()`. Neither answers exactly the same question as the DRC. See the integrative tutorial for a full comparison.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 10: Four views of the same canonical axis
+
+![Four views of the same canonical axis. Conceptual diagram; not measured data. These quantities answer different questions. Do not average them or label all as percent contribution.](figures/infographics/09C_10.svg)
+
+Related API: `cda_coefficients()`, `cda_structure_table()`, `cda_potency()`, `cda_drc()`.
+
+### Infographic 11: Consistent normalization makes DRCs interpretable
+
+![Consistent normalization makes DRCs interpretable. Conceptual diagram; not measured data. Mixing total standardization with within normalization does not generally give the required product identity.](figures/infographics/09C_11.svg)
+
+Related API: `cda_coefficients()`, `cda_structure_table()`, `cda_drc()`.
+
+### Infographic 12: Parallel DRC: a signed projection
+
+![Parallel DRC: a signed projection. Independent Python reference; not R output. Keep negative components. A small Parallel DRC can hide suppression and does not prove redundancy.](figures/infographics/09C_12.svg)
+
+Related API: `cda_drc()`.
+
+### Infographic 13: Total DRC: component length, not a share
+
+![Total DRC: component length, not a share. Conceptual diagram; not measured data. Total DRC is nonnegative, can exceed one and need not sum to one. It is not a second percentage allocation.](figures/infographics/09C_13.svg)
+
+Related API: `cda_drc()`, `cda_drc_subset()`.
+
+### Infographic 14: Detect possible suppressor variables
+
+![Detect possible suppressor variables. Conceptual diagram; not measured data. This is a diagnostic flag, not a formal test or causal claim. Do not automatically delete a flagged variable.](figures/infographics/09C_14.svg)
+
+Related API: `cda_suppression()`, `cda_drc()`, `cda_discrimination_loss()`.
+
+### Infographic 15: Singh and Mahalanobis decomposition
+
+![Singh and Mahalanobis decomposition. Conceptual diagram; not measured data. The biotools-style absolute normalization and the signed decomposition have different interpretations.](figures/infographics/09C_15.svg)
+
+Related API: `cda_mahalanobis()`, `cda_singh()`.
+
+### Infographic 16: Variable deletion loss
+
+![Variable deletion loss. Conceptual diagram; not measured data. Regularization is held fixed in the subset geometry. Loss is not a p-value and is not an additive allocation.](figures/infographics/09C_16.svg)
+
+Related API: `cda_discrimination_loss()`.
+
+## Scientific context and sources
+
+The original DRC papers distinguish signed projection contributions from component lengths and clarify scaling consistency. [@thomas1992; @thomaszumbo1996].
+
+## References
+
+::: {#refs}
+:::

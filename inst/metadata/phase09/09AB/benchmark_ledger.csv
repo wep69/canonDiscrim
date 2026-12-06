@@ -1,0 +1,13 @@
+comparison,target,scope,status,source
+statsmodels MANOVA,Four omnibus statistics,Seven classical scenarios,independent_Python_passed,tools/reference_09A.py
+scikit-learn LDA,Standardized coefficient subspace,Seven classical scenarios,independent_Python_passed,tools/reference_09A.py
+stats::summary.manova,Four omnibus statistics,Four classical scenarios,R_pending,tools/validate_09A.R
+MASS::lda,Coefficient subspace,Four classical scenarios,R_pending,tools/validate_09A.R
+candisc::candisc,Squared canonical correlations,Four classical scenarios,R_pending,tools/validate_09A.R
+biotools::singh,Absolute normalized Singh fractions,Four classical scenarios,R_pending,tools/validate_09A.R
+heplots,Effect-size scaling and H/E rank,Definition comparison only,R_render_pending,https://cran.r-project.org/web/packages/heplots/refman/heplots.html
+car and emmeans,Type II/III hypotheses and adjusted means,Complex agricultural workflows,R_pending,prior phase validators
+SAS PROC CANDISC,Roots and normalized score geometry,External SAS unavailable,not_executed,compare_sas_candisc
+Bootstrap coverage,Rank-one DRC percentile intervals,8 and 20 blocks,open_undercoverage,07D5E08A coverage_summary.csv
+Nonseparable covariance,Convergence and null calibration,Small dense pilot,open_calibration,07D234 and 07D5E08A
+Predictive rules,Nested leakage and nonlinear XOR,Independent pilot 08BCD,R_pending,tools/validate_08BCD.R

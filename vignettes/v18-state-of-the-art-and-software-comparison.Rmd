@@ -1,6 +1,7 @@
 ---
 title: "State of the art, software ecosystem, and package rationale"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{State of the art, software ecosystem, and package rationale}
   %\VignetteEngine{knitr::rmarkdown}
@@ -37,3 +38,47 @@ No absolute novelty claim is made. The package contribution is the dated combina
 Traditional canonical confidence circles condition on the estimated canonical axes. Krzanowski (1989) showed that ignoring axis uncertainty can yield incorrect probability content and proposed improved regions; Ringrose and Krzanowski (1991) studied the behavior of confidence regions by simulation. `canonDiscrim` therefore labels its chi-square circles as conditional and provides bootstrap-axis sensitivity through `cda_stability()` and `method="bootstrap-radius"`.
 
 See `STATE_OF_THE_ART.md` and `inst/metadata/reference_verification.csv` for the dated evidence ledger.
+
+## Benchmark status and external definitions
+
+The current checkpoint distinguishes documentation review, independent numerical validation and package runtime comparison. The base `stats::summary.manova` documentation defines the four omnibus statistics; `candisc` exposes squared canonical correlations; `MASS::lda` uses a pooled discriminant coordinate system, and `biotools::singh` supplies a divergence importance measure. The new native DRC and Shapley tools answer additional descriptive questions, not a universal importance ranking.
+
+Independent Python references in `tools/reference_09A.py` compare seven scenarios against statsmodels and scikit-learn. `tools/validate_09A.R` is the direct R comparison script and must still be executed. See the benchmark ledger for missing comparisons. No priority or superiority claim follows from this integration.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 05: Four MANOVA summaries, one spectrum
+
+![Four MANOVA summaries, one spectrum. Conceptual diagram; not measured data. Use the complete spectrum for global criteria. Classical significance is not automatically valid for regularized geometries.](figures/infographics/09C_05.svg)
+
+Related API: `cda_manova()`, `cda_test_dimensions()`, `cda_spectral()`.
+
+### Infographic 17: Shapley: average marginal discrimination
+
+![Shapley: average marginal discrimination. Conceptual diagram; not measured data. The allocation depends on the game. It is not causal importance and may differ across criteria.](figures/infographics/09C_17.svg)
+
+Related API: `cda_shapley()`.
+
+### Infographic 22: Compare rankings without conflating estimands
+
+![Compare rankings without conflating estimands. Conceptual diagram; not measured data. Do not treat identical estimands (e.g. Shapley and general dominance) as independent evidence.](figures/infographics/09C_22.svg)
+
+Related API: `cda_importance()`, `cda_importance_compare()`, `cda_importance_agreement()`.
+
+### Infographic 39: Nested validation: keep evaluation untouched
+
+![Nested validation: keep evaluation untouched. Independent Python reference; not R output. The no-signal reference demonstrates selection bias. This is a simulated example, not a universal accuracy gain.](figures/infographics/09C_39.svg)
+
+Related API: `cda_nested_validate()`.
+
+## Scientific context and sources
+
+Canonical confidence-region literature and software comparators establish context, not a novelty or equivalence claim. [@krzanowski1989confidence; @ringrose1996; @friendlyfox2026candisc; @friedman1989; @mai2012].
+
+## References
+
+::: {#refs}
+:::

@@ -1,6 +1,7 @@
 ---
 title: "Diagnostics and assumptions"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{Diagnostics and assumptions}
   %\VignetteEngine{knitr::rmarkdown}
@@ -21,3 +22,36 @@ dg
 ```
 
 The diagnostic layer checks group sizes, `p/n`, rank and condition of the within-group matrix, optional Box's M, optional multivariate-normality tools, and Mahalanobis outlier flags. A significant Box's M result is a sensitivity signal, not an automatic command to discard the analysis. Consider permutation MANOVA, regularized geometry, QDA/RDA, or resistant sensitivity analysis as scientifically appropriate.
+
+## A diagnostic is not an exclusion rule
+
+Investigate missingness and units before fitting; examine conditioning, multivariate outliers, covariance heterogeneity and model residuals. A small eigenvalue of the residual correlation matrix may amplify discriminant coefficients. Negative DRC values need interpretation, not clipping. An outlier may represent a valid biological response.
+
+```{r phase09-diagnostics, eval=FALSE}
+cda_matrix_diagnostics(fit)
+cda_suppression(fit)
+r <- cda(y=iris[,1:4],group=iris$Species,method="shrinkage",lambda=.2)
+cda_regularization(r,precision=TRUE)
+```
+
+Compare observed and fitted contributions in a sensitivity analysis. Do not select an analysis solely because its p-value is smaller.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 07: Check the error metric before interpretation
+
+![Check the error metric before interpretation. Conceptual diagram; not measured data. Do not silently drop traits, substitute a pseudoinverse or claim classical p-values for a changed metric.](figures/infographics/09C_07.svg)
+
+Related API: `cda_diagnose()`, `cda_matrix_diagnostics()`, `cda_regularization()`.
+
+## Scientific context and sources
+
+Minimum covariance determinant estimation is relevant background for resistant scatter; it is not proof that every native method implements MCD. [@rousseeuw1999].
+
+## References
+
+::: {#refs}
+:::

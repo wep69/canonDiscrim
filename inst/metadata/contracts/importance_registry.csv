@@ -1,0 +1,28 @@
+method_id,family,scope,estimand,unit,signed,conservation,implementation_status,target_phase
+raw_coef,algebraic,axis,a_jk,coefficient in original units,yes,none,implemented_R_not_executed,03A
+pooled_coef,algebraic,axis,a_jk times within SD; observed versus fitted metric explicitly identified,dimensionless,yes,none,implemented_R_not_executed,03A
+total_coef,algebraic,axis,a_jk times total SD,dimensionless,yes,none,implemented_R_not_executed,03A
+structure_total,structural,axis,correlation in observed T metric,correlation,yes,none,implemented_R_not_executed,03B
+structure_within,structural,axis,correlation in observed E metric,correlation,yes,none,implemented_R_not_executed,03B
+structure_between,structural,axis,correlation in observed H metric,correlation,yes,none,implemented_R_not_executed,03B
+structure_squared,structural,axis,squared structure correlation with named metric,squared_correlation,no,none,implemented_R_not_executed,03B
+normalized_square,structural,axis,squared coefficient or correlation divided by sum of squares with base explicit,fraction,no,unit_sum_if_positive,implemented_R_not_executed,03C
+power,structural,subspace,weighted mean of squared structural correlations with full or retained root weighting declared,squared_correlation,no,none,implemented_R_not_executed,03C
+parallel_drc,algebraic,axis,signed scatter projection ratio; observed and fitted metrics distinguished,signed_fraction,yes,axis_sum_one,implemented_R_not_executed,03D
+total_drc,algebraic,axis,absolute coefficient times observed variable SD divided by observed score SD; fitted extension separately labeled,dimensionless_magnitude,no,none,source_confirmed_R_pending,03D
+singh,geometric,pairwise_or_global,signed sum across equal centroid pairs; absolute of signed sum variant matches biotools source convention,signed_fraction or fraction,variant_specific,signed sum preserves distance; absolute sum separately normalized,implemented_R_not_executed,03E
+mahalanobis_signed,geometric,pairwise,delta_j times (S inverse delta)_j,squared_distance,yes,sum_to_distance_squared,implemented_R_not_executed,03E
+wilks_partial,incremental,global,"log Wilks reduced minus log Wilks full with identical sample; fixed H/E principal submatrices, no retuning",log_ratio,no,none,implemented_R_not_executed,03F
+pillai_loss,incremental,global,"full Pillai trace minus reduced Pillai trace; fixed H/E principal submatrices, no retuning",trace_difference,no,none,implemented_R_not_executed,03F
+hotelling_lawley_loss,incremental,global,"full trace minus reduced trace; fixed H/E principal submatrices, no retuning",trace_difference,no,none,implemented_R_not_executed,03F
+roy_loss,incremental,global,"full largest root minus reduced largest root; fixed H/E principal submatrices, no retuning",root_difference,no,none,implemented_R_not_executed,03F
+cat,predictive_or_structural,backend_specific,backend CAT score with explicit shrinkage and class aggregation,backend_score,pending,none,adapter_partial,03G
+shapley,shared,global,average marginal contribution for declared subset value,value_unit,yes,efficiency,implemented_candidate_R_pending,04A
+dominance,shared,global,marginal value comparisons across subsets,value_unit,yes,none,implemented_candidate_R_pending,04C
+commonality,shared,global,partition by subset inclusion-exclusion with declared value,value_unit,yes,method_specific,implemented_candidate_R_pending,04D
+permutation_loss,predictive,global,held-out permuted minus baseline loss,loss_difference,yes,none,planned,08D
+leave_one_out_variable,predictive,global,held-out reduced refit minus full refit loss,loss_difference,yes,none,planned,08D
+selection_frequency,selection,global,valid replicates selecting variable divided by eligible valid replicates,probability,no,none,planned,05F
+subspace_participation,geometric,subspace,diagonal participation of declared metric projection in declared coordinate basis,fraction,no,method_specific,implemented_candidate_R_pending,04E
+total_drc_candidate,algebraic,axis,legacy identifier retained for reading old tables only; not emitted,dimensionless_magnitude,no,none,retired_legacy,03D
+weighted_parallel_drc,algebraic,subspace,"root-weighted signed parallel DRC, declared weighting",signed_fraction,yes,retained_sum_one_or_global_retained_share,implemented_R_not_executed,03D

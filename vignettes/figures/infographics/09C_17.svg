@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc"><title id="title">17. Shapley: average marginal discrimination</title><desc id="desc">The allocation depends on the game. It is not causal importance and may differ across criteria. Define a game: Choose a single discrimination criterion and fitted geometry. Evaluate subsets: Measure each trait&#x27;s increment across all subset contexts. Allocate value: Average increments with Shapley weights; totals recover the full game value.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#465E70"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="177" rx="0" fill="#13344B" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="14" height="177" rx="0" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="start">ADVANCED ATTRIBUTION</text>
+<text x="1375" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="end">canonDiscrim  /  17 of 40</text>
+<text x="65" y="101" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">Shapley: average marginal discrimination</text>
+<text x="66" y="211" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#465E70" text-anchor="start">CONCEPTUAL DIAGRAM  •  follow the scientific workflow</text>
+<rect x="66" y="242" width="664" height="420" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<text x="86" y="272" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#465E70" text-anchor="start">SCHEMATIC • not measured data</text>
+<rect x="752" y="242" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="242" width="6" height="128" rx="2" fill="#166D9C" stroke="none" stroke-width="1"/>
+<text x="769" y="269" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Define a game</text>
+<text x="769" y="297" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Choose a single discrimination criterion and fitted</text>
+<text x="769" y="320" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">geometry.</text>
+<rect x="752" y="382" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="382" width="6" height="128" rx="2" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="769" y="409" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Evaluate subsets</text>
+<text x="769" y="437" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Measure each trait&#x27;s increment across all subset contexts.</text>
+<rect x="752" y="522" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="522" width="6" height="128" rx="2" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="769" y="549" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Allocate value</text>
+<text x="769" y="577" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Average increments with Shapley weights; totals recover</text>
+<text x="769" y="600" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">the full game value.</text>
+<line x1="396" y1="356" x2="230" y2="410" stroke="#166D9C" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="396" y1="356" x2="561" y2="410" stroke="#127C78" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="230" y1="462" x2="396" y2="527" stroke="#127C78" stroke-width="3" marker-end="url(#arr)"/>
+<line x1="561" y1="462" x2="396" y2="527" stroke="#166D9C" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="325" y="305" width="142" height="50" rx="9" fill="#E8F1F4" stroke="#B6C9D2" stroke-width="1"/>
+<text x="396" y="338" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#13344B" text-anchor="middle">∅</text>
+<rect x="159" y="411" width="142" height="50" rx="9" fill="#E8F1F4" stroke="#B6C9D2" stroke-width="1"/>
+<text x="230" y="444" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#13344B" text-anchor="middle">{A}</text>
+<rect x="490" y="411" width="142" height="50" rx="9" fill="#E8F1F4" stroke="#B6C9D2" stroke-width="1"/>
+<text x="561" y="444" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#13344B" text-anchor="middle">{B}</text>
+<rect x="325" y="528" width="142" height="50" rx="9" fill="#E8F1F4" stroke="#B6C9D2" stroke-width="1"/>
+<text x="396" y="561" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#13344B" text-anchor="middle">{A, B}</text>
+<text x="86" y="626" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#465E70" text-anchor="start">Both addition orders enter the Shapley average.</text>
+<rect x="66" y="690" width="1308" height="121" rx="10" fill="#E7F0F3" stroke="none" stroke-width="1"/>
+<text x="88" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#13344B" text-anchor="start">INTERPRETATION CHECK</text>
+<text x="88" y="752" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">The allocation depends on the game. It is not causal importance and may differ across criteria.</text>
+<text x="66" y="845" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">R entry point: cda_shapley()</text>
+<text x="66" y="875" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#465E70" text-anchor="start">Basis: v21; phase 04ABC</text>
+</svg>

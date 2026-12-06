@@ -18,60 +18,84 @@
 #'   classical fit for cross-backend validation.
 #' @param prior Classification prior metadata: `"sample"`, `"equal"`, or a
 #'   numeric vector. Priors do not change the default descriptive CDA geometry.
-#' @param weights Optional non-negative analytic weights.
-#' @param frequency Optional frequency weights. Frequency weights affect the
+#' @param weights Optional non-negative analytic weights on original input rows.
+#' @param frequency Optional non-negative integer replication counts on original input rows. Frequency weights affect the
 #'   nominal degrees of freedom and confidence-circle sample sizes.
 #' @param n_dims Maximum number of retained discriminant dimensions.
-#' @param lambda Regularization amount for ridge/shrinkage fallback.
+#' @param lambda Fixed convex regularization intensity in [0,1]; NULL uses numerical conditioning with a heuristic floor.
+#' @param condition_max Numerical target condition number for automatic regularization; in target-whitened units, not prediction-risk tuning.
 #' @param sparse_stop `sparseLDA::sda()` stop parameter when `method="sparse"`.
 #' @param sparse_lambda L2 penalty passed to `sparseLDA::sda()`.
 #' @param na_action Missing-value policy, `"omit"` or `"fail"`.
 #' @param tol Numerical rank tolerance.
 #' @param ... Reserved for extensions.
 #'
+#' @details Weights and frequencies refer to original rows. Frequencies represent
+#' independent replication counts, not precision or survey weights. Zero-case-mass
+#' rows are removed and recorded. Analytic weights define descriptive mass and do
+#' not authorize classical inference. Between-group structure weights group means
+#' by group mass. Native ridge and diagonal shrinkage support descriptive case weights. Sparse, resistant and candisc reference
+#' routes are not supported in this phase.
 #' @return An object of class `cda_fit`.
 #' @export
 #' @examples
-#'#' # Classical CDA on iris
-#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'#'            data = iris)
-#'#' print(fit)
-#'#'
-#'#' # Matrix interface
-#'#' fit2 <- cda(y = iris[, 1:4], group = iris$Species)
-#'#' print(fit2)
-#'#'
-#'#' # Ridge fallback for ill-conditioned data
-#'#' fit3 <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'#'             data = iris, method = "ridge")
-#'#' print(fit3)
+#' # Case cda-01: Classical formula interface
+#' f <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,data=iris)
+#' summary(f)
+#'
+#' # Case cda-02: One retained direction in a matrix interface
+#' t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+#' cda_dimensions(t)
+#'
+#' # Case cda-03: Regularize exact collinearity
+#' X <- cbind(iris[,1:4],duplicate=iris$Petal.Length)
+#' f <- cda(y=X,group=iris$Species,method="ridge",lambda=.2)
+#' cda_regularization(f)
 cda <- function(formula = NULL, data = NULL, y = NULL, group = NULL,
                 variables = NULL,
                 method = c("auto", "classical", "ridge", "shrinkage", "resistant", "sparse"),
                 engine = c("native", "candisc"), prior = "sample", weights = NULL,
                 frequency = NULL, n_dims = NULL, lambda = NULL,
                 sparse_stop = NULL, sparse_lambda = 1e-6,
-                na_action = c("omit", "fail"), tol = 1e-10, ...) {
+                na_action = c("omit", "fail"), tol = 1e-10, ..., condition_max = 1e6) {
   method <- match.arg(method)
   engine <- match.arg(engine)
   na_action <- match.arg(na_action)
+  .sscp_tol(tol); .validate_n_dims(n_dims)
+  if (!is.null(lambda) && (!is.numeric(lambda) || length(lambda)!=1L || !is.finite(lambda) || lambda<0 || lambda>1)) stop("Invalid lambda; use a finite number in [0, 1].", call.=FALSE)
   prep <- if (!is.null(formula)) .prepare_formula_data(formula, data, na_action) else
     .prepare_xy_data(y = y, group = group, variables = variables, data = data, na_action = na_action)
-  X <- prep$X; g <- prep$group
-  .validate_input(X, g)
-  n <- nrow(X); p <- ncol(X); G <- nlevels(g)
+  .validate_weight_vector(weights, prep$original_n)
+  .validate_weight_vector(frequency, prep$original_n, TRUE)
   if (!is.null(weights)) weights <- weights[prep$rows]
   if (!is.null(frequency)) frequency <- frequency[prep$rows]
-  wr <- .resolve_case_weights(n, weights, frequency)
+  X <- prep$X; g <- prep$group
+  wr <- .resolve_case_weights(nrow(X), weights, frequency)
+  positive <- wr$case > 0
+  if (any(tapply(wr$case, g, sum) == 0)) stop("Group has zero total case weight.", call. = FALSE)
+  omitted_zero <- prep$rows[!positive]
+  if (!all(positive)) {
+    X <- X[positive, , drop = FALSE]; g <- droplevels(g[positive])
+    prep$rows <- prep$rows[positive]
+    for (nm in c("case", "analytic", "frequency")) wr[[nm]] <- wr[[nm]][positive]
+  }
+  wr$rows_zero_mass <- omitted_zero
+  wr$n_for_df <- sum(wr$frequency)
+  .validate_input(X, g, wr$frequency)
+  n <- nrow(X); p <- ncol(X); G <- nlevels(g)
+  weighted <- wr$has_analytic_weights || any(wr$frequency != 1)
+  if (weighted && (method %in% c("sparse", "resistant") || engine == "candisc"))
+    stop("Requested backend does not yet support analytic weights or non-unit frequencies.", call. = FALSE)
   mom <- .group_moments(X, g, wr$case, wr$n_for_df)
   audit <- data.frame(step = character(), decision = character(), reason = character(), severity = character(), stringsAsFactors = FALSE)
   audit <- .audit_add(audit, "input", "accepted", sprintf("n=%d, p=%d, groups=%d", n, p, G))
+  if (length(omitted_zero)) audit <- .audit_add(audit, "weights", "zero-mass rows excluded", paste(length(omitted_zero), "rows"))
   rankE <- .matrix_rank(mom$E, tol)
   condE <- .condition_number(mom$E, tol)
 
   chosen <- method
   if (method == "auto") {
-    if (rankE < p || !is.finite(condE) || condE > 1e8) {
+    if (rankE < p || !is.finite(condE) || condE > min(1e8, 1/(10*tol))) {
       chosen <- "ridge"
       audit <- .audit_add(audit, "routing", "ridge", "Classical within-group SSCP is singular or severely ill-conditioned.", "warning")
     } else {
@@ -91,13 +115,9 @@ cda <- function(formula = NULL, data = NULL, y = NULL, group = NULL,
   E_used <- mom$E
   reg <- NULL
   if (chosen %in% c("ridge", "shrinkage")) {
-    Xw <- X
-    for (lv in levels(g)) {
-      idx <- g == lv
-      Xw[idx, ] <- sweep(X[idx, , drop = FALSE], 2, mom$means[lv, ], "-")
-    }
     S <- mom$E / mom$df_within
-    reg <- .regularize_cov(S, method = chosen, lambda = lambda, X_within = Xw)
+    reg <- .regularize_cov(S, method = chosen, lambda = lambda,
+                           condition_max = condition_max, tol = tol)
     E_used <- reg$S * mom$df_within
     audit <- .audit_add(audit, "regularization", chosen,
                         sprintf("Regularized pooled covariance via %s; lambda=%s", reg$engine, format(reg$lambda, digits = 4)), "warning")
@@ -108,29 +128,19 @@ cda <- function(formula = NULL, data = NULL, y = NULL, group = NULL,
   ge <- .generalized_cda(E_used, mom$H, mom$df_within, n_dims = n_dims, tol = tol)
   centered <- sweep(X, 2, mom$overall, "-")
   scores <- centered %*% ge$coefficients
-  centroids <- rowsum(scores * wr$case, g) / as.numeric(rowsum(matrix(wr$case), g))
-  rownames(centroids) <- levels(g)
-  structures <- .compute_structure(X, scores, g)
-  cancor <- sqrt(ge$values / (1 + ge$values))
-  prop <- ge$values / sum(ge$values)
-  dims <- data.frame(dimension = seq_along(ge$values),
-                     name = colnames(ge$coefficients),
-                     eigenvalue = ge$values,
-                     canonical_correlation = cancor,
-                     squared_correlation = cancor^2,
-                     proportion = prop,
-                     cumulative = cumsum(prop),
-                     stringsAsFactors = FALSE)
-  counts <- as.numeric(table(g)); names(counts) <- levels(g)
+  centroids <- sweep(mom$means, 2, mom$overall, "-") %*% ge$coefficients
+  structures <- .compute_structure(X, scores, g, wr$case)
+  dims <- .canonical_dimension_table(ge)
+  counts <- mom$group_weight
   pri <- .normalize_prior(prior, levels(g), counts)
   raw_coef <- ge$coefficients
   pooled_sd <- sqrt(diag(E_used / mom$df_within))
-  total_sd <- apply(X, 2, stats::sd)
+  total_sd <- sqrt(diag(mom$T) / (wr$n_for_df - 1))
   coef_pooled <- raw_coef * pooled_sd
   coef_total <- raw_coef * total_sd
   out <- list(
     call = match.call(), formula = formula, terms = prep$terms,
-    data_info = list(n = n, p = p, groups = G, rows_used = prep$rows,
+    data_info = list(n = n, n_frequency = wr$n_for_df, p = p, groups = G, rows_used = prep$rows,
                      variable_names = colnames(X), group_levels = levels(g),
                      weights = wr, method_requested = method, method_used = chosen,
                      engine = engine, geometry_type = "canonical"),
@@ -140,7 +150,7 @@ cda <- function(formula = NULL, data = NULL, y = NULL, group = NULL,
                     raw_pooled_covariance = mom$E / mom$df_within,
                     df_within = mom$df_within),
     means = list(overall = mom$overall, groups = mom$means),
-    canonical = list(dimensions = dims, coefficients = raw_coef,
+    canonical = list(dimensions = dims, spectrum = ge$spectrum, coefficients = raw_coef,
                      coefficients_pooled = coef_pooled,
                      coefficients_total = coef_total,
                      structures = structures, scores = scores,
@@ -148,7 +158,7 @@ cda <- function(formula = NULL, data = NULL, y = NULL, group = NULL,
     diagnostics = list(rank_E = rankE, condition_E = condE),
     regularization = reg, audit = audit,
     backend_model = NULL, preprocessing = NULL,
-    algorithm_version = "cda-native-0.1"
+    algorithm_version = "cda-native-0.2D"
   )
   if (engine == "candisc") {
     if (chosen != "classical") stop("engine='candisc' is currently available only for classical one-way CDA.", call. = FALSE)
@@ -166,6 +176,7 @@ cda <- function(formula = NULL, data = NULL, y = NULL, group = NULL,
                             "A separate candisc solution was attached for cross-backend validation; native coordinates remain the package's standardized output.")
   }
   class(out) <- "cda_fit"
+  out$sscp <- .build_sscp(out, moments = mom)
   out
 }
 
@@ -216,6 +227,7 @@ cda <- function(formula = NULL, data = NULL, y = NULL, group = NULL,
               audit = audit, backend_model = sp, preprocessing = norm,
               algorithm_version = "sparseLDA-adapter-0.1")
   class(out) <- "cda_fit"
+  out$sscp <- .build_sscp(out, moments = mom)
   out
 }
 
@@ -248,6 +260,7 @@ cda <- function(formula = NULL, data = NULL, y = NULL, group = NULL,
   }
   dimnames(H) <- list(colnames(X), colnames(X)); dimnames(Sp) <- dimnames(H)
   E <- Sp * dfw
+  E_estimated <- E
   if (.matrix_rank(E, tol) < p) {
     rg <- .regularize_cov(Sp, "ridge", lambda = 0.05)
     Sp <- rg$S; E <- Sp * dfw
@@ -258,10 +271,7 @@ cda <- function(formula = NULL, data = NULL, y = NULL, group = NULL,
   centroids <- do.call(rbind, lapply(lev, function(z) colMeans(scores[g == z, , drop = FALSE])))
   rownames(centroids) <- lev
   structures <- .compute_structure(X, scores, g)
-  vals <- ge$values; cancor <- sqrt(vals / (1 + vals)); prop <- vals / sum(vals)
-  dims <- data.frame(dimension = seq_along(vals), name = colnames(ge$coefficients), eigenvalue = vals,
-                     canonical_correlation = cancor, squared_correlation = cancor^2,
-                     proportion = prop, cumulative = cumsum(prop))
+  dims <- .canonical_dimension_table(ge)
   counts <- as.numeric(table(g)); names(counts) <- lev
   audit <- .audit_add(audit, "resistant geometry", "MASS::cov.rob", "Robust group location/covariance sensitivity analysis; classical inferential p-values should not be reused.", "warning")
   out <- list(call = call, formula = NULL, terms = prep$terms,
@@ -275,14 +285,15 @@ cda <- function(formula = NULL, data = NULL, y = NULL, group = NULL,
                               pooled_covariance = Sp, raw_pooled_covariance = Sp,
                               df_within = dfw),
               means = list(overall = overall, groups = centers),
-              canonical = list(dimensions = dims, coefficients = ge$coefficients,
+              canonical = list(dimensions = dims, spectrum = ge$spectrum, coefficients = ge$coefficients,
                                coefficients_pooled = ge$coefficients * sqrt(diag(Sp)),
                                coefficients_total = ge$coefficients * apply(X, 2, stats::sd),
                                structures = structures, scores = scores, centroids = centroids),
               diagnostics = list(rank_E = .matrix_rank(E), condition_E = .condition_number(E)),
               regularization = NULL, audit = audit, backend_model = NULL, preprocessing = NULL,
-              algorithm_version = "resistant-cda-0.1")
+              algorithm_version = "resistant-cda-0.2B")
   class(out) <- "cda_fit"
+  out$sscp <- .build_sscp(out, estimated_error = E_estimated)
   out
 }
 
@@ -358,21 +369,40 @@ coef.cda_fit <- function(object, type = c("raw", "pooled", "total"), ...) {
 
 #' Extract canonical dimensions
 #' @param fit A `cda_fit` object.
-#' @return A data frame of canonical roots and derived quantities.
+#' @return A data frame of retained roots and derived quantities. In new H/E fits,
+#' proportion and cumulative use the full numerical spectrum; proportion_retained
+#' and cumulative_retained use only retained roots. Legacy objects retain old semantics.
 #' @export
 #' @examples
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' d <- cda_dimensions(fit)
-#' print(d)
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+#' m <- lm(cbind(Sepal.Length,Sepal.Width) ~ Species + Petal.Length,data=iris)
+#' h <- cda_term(m,"Species",reference=FALSE)
 #'
-#' # Eigenvalues and canonical correlations
-#' d[, c("eigenvalue", "canonical_correlation", "proportion")]
+#' # Case cda_dimensions-01: Full one-way canonical spectrum retained
+#' cda_dimensions(f)
 #'
-#' # Cumulative discrimination
-#' sum(d$proportion)
+#' # Case cda_dimensions-02: One retained axis; proportion uses full spectrum
+#' cda_dimensions(t)
+#'
+#' # Case cda_dimensions-03: Conditional multivariate hypothesis
+#' cda_dimensions(h)
+#'
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+#' m <- lm(cbind(Sepal.Length,Sepal.Width) ~ Species + Petal.Length,data=iris)
+#' h <- cda_term(m,"Species",reference=FALSE)
+#'
+#' # Case cda_eigen-01: Full one-way canonical spectrum retained
+#' cda_eigen(f)
+#'
+#' # Case cda_eigen-02: One retained axis; proportion uses full spectrum
+#' cda_eigen(t)
+#'
+#' # Case cda_eigen-03: Conditional multivariate hypothesis
+#' cda_eigen(h)
 cda_dimensions <- function(fit) {
-  stopifnot(inherits(fit, "cda_fit")); fit$canonical$dimensions
+  stopifnot(inherits(fit, c("cda_fit","cda_term_fit"))); if (is.null(fit$canonical$dimensions)) stop("Refit legacy term object.",call.=FALSE); fit$canonical$dimensions
 }
 
 #' @rdname cda_dimensions
@@ -385,20 +415,23 @@ cda_eigen <- function(fit) cda_dimensions(fit)
 #' @return A data frame.
 #' @export
 #' @examples
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' s <- cda_scores(fit)
-#' head(s)
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+#' m <- lm(cbind(Sepal.Length,Sepal.Width) ~ Species + Petal.Length,data=iris)
+#' h <- cda_term(m,"Species",reference=FALSE)
 #'
-#' # Scores by group
-#' aggregate(s, list(Group = fit$group), mean)
+#' # Case cda_scores-01: Scores and group labels
+#' head(cda_scores(f))
 #'
-#' # Dimensions of the score matrix
-#' dim(s)
+#' # Case cda_scores-02: One-axis numeric scores without labels
+#' head(cda_scores(t,include_group=FALSE))
+#'
+#' # Case cda_scores-03: Scores of a conditional hypothesis
+#' head(cda_scores(h))
 cda_scores <- function(fit, include_group = TRUE) {
-  stopifnot(inherits(fit, "cda_fit"))
+  stopifnot(inherits(fit, c("cda_fit","cda_term_fit")))
   out <- as.data.frame(fit$canonical$scores)
-  if (include_group) out$.group <- fit$group
+  if (include_group && inherits(fit,"cda_fit")) out$.group <- fit$group
   out
 }
 
@@ -407,18 +440,19 @@ cda_scores <- function(fit, include_group = TRUE) {
 #' @return A data frame of group centroids.
 #' @export
 #' @examples
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' cda_centroids(fit)
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+#' d <- cda_example_data("agro")
+#' a <- cda(treatment ~ .,data=d)
 #'
-#' # Centroids in the first canonical dimension
-#' cda_centroids(fit)[, 1, drop = FALSE]
+#' # Case cda_centroids-01: Two-dimensional group centroids
+#' cda_centroids(f)
 #'
-#' # Verify: centroids equal group means of scores
-#' s <- cda_scores(fit)
-#' s_num <- s[, grep("^Can", names(s)), drop = FALSE]
-#' do.call(rbind, lapply(levels(fit$group), function(g)
-#'   colMeans(s_num[fit$group == g, , drop = FALSE])))
+#' # Case cda_centroids-02: One-dimensional projection
+#' cda_centroids(t)
+#'
+#' # Case cda_centroids-03: Simulated treatment centroids
+#' cda_centroids(a)
 cda_centroids <- function(fit) {
   stopifnot(inherits(fit, "cda_fit"))
   data.frame(group = rownames(fit$canonical$centroids), fit$canonical$centroids,
@@ -426,24 +460,34 @@ cda_centroids <- function(fit) {
 }
 
 #' Extract canonical structure correlations
-#' @param fit A `cda_fit` object.
+#' @param fit A `cda_fit` or native `cda_term_fit` object.
+#' @details For term fits total uses global T, pooled uses residual E, and
+#' between uses selected H, not raw group means.
 #' @param type One of `"total"`, `"pooled"`, or `"between"`.
 #' @return A matrix.
 #' @export
 #' @examples
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' cda_structure(fit)
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' r <- cda(y=iris[,1:4],group=iris$Species,method="ridge",lambda=.2)
+#' m <- lm(cbind(Sepal.Length,Sepal.Width) ~ Species + Petal.Length,data=iris)
+#' h <- cda_term(m,"Species",reference=FALSE)
 #'
-#' # Structure correlations for the first dimension
-#' str1 <- cda_structure(fit)[, 1]
-#' sort(abs(str1), decreasing = TRUE)
+#' # Case cda_structure-01: Total association
+#' cda_structure(f,"total")
 #'
-#' # Variables with highest absolute structure
-#' which.max(abs(str1))
+#' # Case cda_structure-02: Within-group association in regularized fit
+#' cda_structure(r,"pooled")
+#'
+#' # Case cda_structure-03: Selected hypothesis association
+#' cda_structure(h,"between")
 cda_structure <- function(fit, type = c("total", "pooled", "between")) {
-  stopifnot(inherits(fit, "cda_fit")); type <- match.arg(type)
-  fit$canonical$structures[[type]]
+  type <- match.arg(type)
+  if (inherits(fit,"cda_term_fit")) {
+    g <- .importance_geometry(fit)
+    m <- switch(type,total="total",pooled="within",between="between")
+    return(.importance_components(g$mats[[m]],g$A)$correlation)
+  }
+  stopifnot(inherits(fit,"cda_fit")); fit$canonical$structures[[type]]
 }
 
 #' Extract SSCP and covariance matrices
@@ -451,33 +495,40 @@ cda_structure <- function(fit, type = c("total", "pooled", "between")) {
 #' @return A named list.
 #' @export
 #' @examples
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' M <- cda_matrices(fit)
-#' names(M)
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' r <- cda(y=iris[,1:4],group=iris$Species,method="ridge",lambda=.2)
+#' m <- lm(cbind(Sepal.Length,Sepal.Width) ~ Species + Petal.Length,data=iris)
+#' h <- cda_term(m,"Species",reference=FALSE)
 #'
-#' # Total SSCP equals between plus within
-#' all.equal(M$T, M$E + M$H, check.attributes = FALSE)
+#' # Case cda_matrices-01: Observed one-way decomposition
+#' M <- cda_matrices(f)
+#' all.equal(M$T,M$H+M$E)
 #'
-#' # Within-group matrix dimensions
-#' dim(M$E)
-cda_matrices <- function(fit) { stopifnot(inherits(fit, "cda_fit")); fit$matrices }
+#' # Case cda_matrices-02: Fitted residual scatter in ridge
+#' cda_matrices(r)$E_used
+#'
+#' # Case cda_matrices-03: Selected effect H, not global model H
+#' cda_matrices(h)$H
+cda_matrices <- function(fit) { stopifnot(inherits(fit, c("cda_fit","cda_term_fit"))); if (is.null(fit$matrices)) stop("Refit legacy term object.",call.=FALSE); fit$matrices }
 
 #' Add canonical scores to the analysis data
 #' @param fit A `cda_fit` object.
 #' @return A data frame containing predictors, group, and canonical coordinates.
 #' @export
 #' @examples
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' aug <- augment_cda(fit)
-#' head(aug)
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+#' d <- cda_example_data("agro")
+#' a <- cda(treatment ~ .,data=d)
 #'
-#' # Augmented data includes scores and group
-#' names(aug)
+#' # Case augment_cda-01: Attach all retained canonical coordinates
+#' head(augment_cda(f))
 #'
-#' # Number of augmented rows equals original
-#' nrow(aug) == nrow(iris)
+#' # Case augment_cda-02: Attach only the retained first axis
+#' names(augment_cda(t))
+#'
+#' # Case augment_cda-03: Simulated treatment observations with coordinates
+#' head(augment_cda(a))
 augment_cda <- function(fit) {
   stopifnot(inherits(fit, "cda_fit"))
   data.frame(as.data.frame(fit$X), .group = fit$group, as.data.frame(fit$canonical$scores), check.names = FALSE)

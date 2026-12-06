@@ -1,0 +1,179 @@
+{
+  "scope": "Independent numerical reference only; not R runtime or calibration study",
+  "passed": 43,
+  "total": 43,
+  "checks": [
+    {
+      "name": "Iris means",
+      "passed": true
+    },
+    {
+      "name": "Iris mean covariance",
+      "passed": true
+    },
+    {
+      "name": "joint pairwise contrasts equal overall H",
+      "passed": true
+    },
+    {
+      "name": "contrast row scaling invariant",
+      "passed": true
+    },
+    {
+      "name": "contrast row basis invariant",
+      "passed": true
+    },
+    {
+      "name": "single contrast direct formula",
+      "passed": true
+    },
+    {
+      "name": "actual dose polynomial orthogonal",
+      "passed": true
+    },
+    {
+      "name": "polynomials zero sum",
+      "passed": true
+    },
+    {
+      "name": "linear polynomial proportional to centered actual dose",
+      "passed": true
+    },
+    {
+      "name": "joint polynomial hypothesis",
+      "passed": true
+    },
+    {
+      "name": "Iris Pillai expected",
+      "passed": true
+    },
+    {
+      "name": "Iris F matches rounded documented result",
+      "passed": true
+    },
+    {
+      "name": "Iris df",
+      "passed": true
+    },
+    {
+      "name": "Iris p positive",
+      "passed": true
+    },
+    {
+      "name": "RCBD equal-block means",
+      "passed": true
+    },
+    {
+      "name": "RCBD cell covariance multiplier",
+      "passed": true
+    },
+    {
+      "name": "RCBD marginal covariance",
+      "passed": true
+    },
+    {
+      "name": "RCBD marginal means",
+      "passed": true
+    },
+    {
+      "name": "RCBD global contrast",
+      "passed": true
+    },
+    {
+      "name": "adjusted centroid projection",
+      "passed": true
+    },
+    {
+      "name": "balanced centroid average at origin",
+      "passed": true
+    },
+    {
+      "name": "unbalanced marginal differs from raw pooled group mean",
+      "passed": true
+    },
+    {
+      "name": "unbalanced covariance",
+      "passed": true
+    },
+    {
+      "name": "all four statistics invariant to nonsingular response transform",
+      "passed": true
+    },
+    {
+      "name": "Gaussian null congruence invariance",
+      "passed": true
+    },
+    {
+      "name": "permutation preserves block membership",
+      "passed": true
+    },
+    {
+      "name": "permutation preserves block-only residual",
+      "passed": true
+    },
+    {
+      "name": "Gaussian_Wishart finite draws",
+      "passed": true
+    },
+    {
+      "name": "Gaussian_Wishart nonnegative draws",
+      "passed": true
+    },
+    {
+      "name": "Gaussian_Wishart Pillai bound",
+      "passed": true
+    },
+    {
+      "name": "Gaussian_Wishart Pillai p bound",
+      "passed": true
+    },
+    {
+      "name": "Gaussian_Wishart Wilks_neglog p bound",
+      "passed": true
+    },
+    {
+      "name": "Gaussian_Wishart Hotelling-Lawley p bound",
+      "passed": true
+    },
+    {
+      "name": "Gaussian_Wishart Roy p bound",
+      "passed": true
+    },
+    {
+      "name": "RCBD_global_randomization finite draws",
+      "passed": true
+    },
+    {
+      "name": "RCBD_global_randomization nonnegative draws",
+      "passed": true
+    },
+    {
+      "name": "RCBD_global_randomization Pillai bound",
+      "passed": true
+    },
+    {
+      "name": "RCBD_global_randomization Pillai p bound",
+      "passed": true
+    },
+    {
+      "name": "RCBD_global_randomization Wilks_neglog p bound",
+      "passed": true
+    },
+    {
+      "name": "RCBD_global_randomization Hotelling-Lawley p bound",
+      "passed": true
+    },
+    {
+      "name": "RCBD_global_randomization Roy p bound",
+      "passed": true
+    },
+    {
+      "name": "rank-one exact Hotelling F",
+      "passed": true
+    },
+    {
+      "name": "rank-one degrees of freedom",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc"><title id="title">16. Variable deletion loss</title><desc id="desc">Regularization is held fixed in the subset geometry. Loss is not a p-value and is not an additive allocation. Full trait set: Compute the chosen discrimination criterion. Drop one trait: Recompute the criterion from the reduced H/E matrices. Compare: Express the loss in the criterion, with the appropriate Wilks orientation.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#465E70"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="177" rx="0" fill="#13344B" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="14" height="177" rx="0" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="start">VARIABLE ATTRIBUTION</text>
+<text x="1375" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="end">canonDiscrim  /  16 of 40</text>
+<text x="65" y="101" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">Variable deletion loss</text>
+<text x="66" y="211" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#465E70" text-anchor="start">CONCEPTUAL DIAGRAM  •  follow the scientific workflow</text>
+<rect x="66" y="268" width="420" height="329" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="66" y="268" width="8" height="329" rx="4" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="89" y="296" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#705297" text-anchor="start">STEP 1</text>
+<text x="89" y="333" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Full trait set</text>
+<text x="89" y="373" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Compute the chosen</text>
+<text x="89" y="404" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">discrimination criterion.</text>
+<rect x="510" y="268" width="420" height="329" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="510" y="268" width="8" height="329" rx="4" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="533" y="296" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#127C78" text-anchor="start">STEP 2</text>
+<text x="533" y="333" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Drop one trait</text>
+<text x="533" y="373" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Recompute the criterion from</text>
+<text x="533" y="404" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">the reduced H/E matrices.</text>
+<rect x="954" y="268" width="420" height="329" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="954" y="268" width="8" height="329" rx="4" fill="#92600C" stroke="none" stroke-width="1"/>
+<text x="977" y="296" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#92600C" text-anchor="start">STEP 3</text>
+<text x="977" y="333" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Compare</text>
+<text x="977" y="373" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Express the loss in the criterion,</text>
+<text x="977" y="404" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">with the appropriate Wilks</text>
+<text x="977" y="435" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">orientation.</text>
+<line x1="486" y1="429" x2="509" y2="429" stroke="#465E70" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="930" y1="429" x2="953" y2="429" stroke="#465E70" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="66" y="690" width="1308" height="121" rx="10" fill="#E7F0F3" stroke="none" stroke-width="1"/>
+<text x="88" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#13344B" text-anchor="start">INTERPRETATION CHECK</text>
+<text x="88" y="752" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">Regularization is held fixed in the subset geometry. Loss is not a p-value and is not an additive</text>
+<text x="88" y="783" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">allocation.</text>
+<text x="66" y="845" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">R entry point: cda_discrimination_loss()</text>
+<text x="66" y="875" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#465E70" text-anchor="start">Basis: v21</text>
+</svg>

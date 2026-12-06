@@ -1,6 +1,7 @@
 ---
 title: "Canonical-space stability and uncertainty"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{Canonical-space stability and uncertainty}
   %\VignetteEngine{knitr::rmarkdown}
@@ -24,3 +25,49 @@ cda_subspace_stability(st)
 Coefficient, structure, and centroid intervals should be interpreted alongside principal-angle stability. Stable group separation with unstable individual roots is possible when eigenvalues are close.
 
 For plotted group means, `cda_confidence_circles(method="bootstrap-radius")` provides a sensitivity display that includes re-estimation of the canonical axes.
+
+## Axes versus subspaces
+
+An isolated root can be aligned by matching and sign correction. A block of nearly equal roots identifies a subspace, not uniquely ordered individual axes. Rotating such a block for display does not turn the rotated columns into fitted eigenvectors.
+
+```{r phase09-alignment, eval=FALSE}
+f <- cda(y=iris[,1:4],group=iris$Species)
+b <- cda_bootstrap(f,R=499,seed=90)
+a <- cda_bootstrap_align(b)
+z <- cda_bootstrap_importance(a,methods=c("drc","subspace"))
+cda_rank_stability(z,top_k=2)
+```
+
+Check the requested and valid counts for each axis. If ambiguity is frequent, describe the whole subspace rather than selecting a single variable from an unstable direction.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 21: Subspace participation without axis rotation artifacts
+
+![Subspace participation without axis rotation artifacts. Conceptual diagram; not measured data. Invariant to nonsingular basis changes within the selected subspace, not to changing the metric or selected subspace.](figures/infographics/09C_21.svg)
+
+Related API: `cda_subspace_importance()`, `cda_subspace_stability()`.
+
+### Infographic 24: Align axes before comparing coefficients
+
+![Align axes before comparing coefficients. Conceptual diagram; not measured data. Do not rotate distinct roots indiscriminately. Subspace stability can be meaningful when axis-wise inference is not.](figures/infographics/09C_24.svg)
+
+Related API: `cda_bootstrap_align()`, `cda_stability()`, `cda_subspace_stability()`.
+
+### Infographic 27: Rank and selection stability
+
+![Rank and selection stability. Conceptual diagram; not measured data. Selection frequencies are descriptive, not controlled false-positive rates. Rank quantiles are not population-rank intervals.](figures/infographics/09C_27.svg)
+
+Related API: `cda_rank_stability()`, `cda_rank_agreement_bootstrap()`, `cda_stable_selection()`.
+
+## Scientific context and sources
+
+Canonical mean regions must account for uncertainty in the fitted directions. The present regions are not asserted equivalent to the published alternatives. [@krzanowski1989confidence; @ringrose1996].
+
+## References
+
+::: {#refs}
+:::

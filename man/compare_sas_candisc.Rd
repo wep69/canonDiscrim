@@ -26,19 +26,18 @@ observation-level \verb{OUT=} export is supplied. It also returns imported OUTST
 content for explicit audit rather than guessing undocumented row semantics.
 }
 \examples{
-#' \dontrun{
-#'   fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'              data = iris)
-#'   compare_sas_candisc(fit)
-#' }
-#'
-#' # SAS parity comparison
-#' \dontrun{
-#'   compare_sas_candisc(fit)
-#' }
-#'
-#' # Sign reversal of canonical vectors is not a mismatch
-#' \dontrun{
-#'   compare_sas_candisc(fit)
-#' }
+f <- cda(y=iris[,1:4],group=iris$Species)
+
+# Case compare_sas_candisc-01: No imported file; manual mapping status
+compare_sas_candisc(f)$comparison
+
+# Case compare_sas_candisc-02: Synthetic same-score CSV; not external SAS output
+p <- tempfile(fileext=".csv")
+write.csv(cda_scores(f,include_group=FALSE),p,row.names=FALSE)
+compare_sas_candisc(f,sas_out=p)$comparison
+
+# Case compare_sas_candisc-03: Synthetic sign reversal; test sign alignment
+q <- tempfile(fileext=".csv")
+write.csv(-cda_scores(f,include_group=FALSE),q,row.names=FALSE)
+compare_sas_candisc(f,sas_out=q,tolerance=1e-5)$comparison
 }

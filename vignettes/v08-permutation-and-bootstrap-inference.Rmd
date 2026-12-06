@@ -1,6 +1,7 @@
 ---
 title: "Permutation and bootstrap inference"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{Permutation and bootstrap inference}
   %\VignetteEngine{knitr::rmarkdown}
@@ -37,3 +38,47 @@ Bootstrap is used for stability rather than silently replacing every classical t
 st <- cda_stability(fit, R=999, seed=4)
 cda_subspace_stability(st)
 ```
+
+## Bootstrap and randomization answer different questions
+
+Randomization tests depend on the actual assignment mechanism. Permuting group labels globally does not generally test an isolated main effect in a factorial design. Sampling bootstrap targets variability under a specified resampling model. Preserve blocks or experimental units when appropriate.
+
+```{r phase09-bootstrap, eval=FALSE}
+b <- cda_bootstrap(fit,R=499,scheme="stratified",seed=82)
+z <- cda_bootstrap_importance(b,methods=c("drc","loss"))
+head(cda_bootstrap_intervals(z))
+```
+
+The percentile, basic and normal intervals are pointwise and conditional on valid replicates. BCa and simultaneous intervals are not implemented. The block DRC pilot observed undercoverage, so no blanket 95% coverage claim is appropriate.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 23: Resample the experimental unit
+
+![Resample the experimental unit. Conceptual diagram; not measured data. Never resample dependent rows as independent units. Keep failures and all attempted draw counts.](figures/infographics/09C_23.svg)
+
+Related API: `cda_bootstrap()`, `cda_agri_bootstrap()`.
+
+### Infographic 25: A bootstrap distribution is not a guarantee of coverage
+
+![A bootstrap distribution is not a guarantee of coverage. Conceptual diagram; not measured data. No BCa or simultaneous intervals are certified here. Failed draws are not imputed; report the valid fraction.](figures/infographics/09C_25.svg)
+
+Related API: `cda_bootstrap_importance()`, `cda_bootstrap_intervals()`.
+
+### Infographic 26: Coverage pilot: nominal 95% is not observed 95%
+
+![Coverage pilot: nominal 95% is not observed 95%. Independent Python reference; not R output. The pilot found undercoverage. It does not establish universal interval performance; calibration remains open.](figures/infographics/09C_26.svg)
+
+Related API: `cda_bootstrap_intervals()`, `cda_agri_bootstrap_importance()`.
+
+## Scientific context and sources
+
+Bootstrap fundamentals and simulation design motivate reporting failures and assessing interval calibration. [@efron1993; @morris2019].
+
+## References
+
+::: {#refs}
+:::

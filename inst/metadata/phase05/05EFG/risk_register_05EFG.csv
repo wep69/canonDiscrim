@@ -1,0 +1,13 @@
+id,issue,status,next_action
+05BCD-05,Rank stability and selection,implemented_R_pending,Validate complete blocks and sensitivity to missingness
+05BCD-06,Centroid uncertainty regions,approximate_geometry_implemented_R_pending,Simulate coverage and integrate plots in phase 06
+05BCD-08,Raw coefficient magnitude in legacy selection,reference_standardized_R_pending,Validate unit equivariance and complete draw behavior in R
+05EFG-01,Ties at top-k or cumulative cutoffs,inclusive_documented,Verify number selected and disclose cutoff convention
+05EFG-02,Cumulative rules on signed allocations,restricted_nonnegative_draws_R_pending,Audit exclusion fraction and sensitivity
+05EFG-03,Selection frequencies are descriptive,open,Research calibrated error-control procedures before inferential claims
+05EFG-04,Fixed and refitted centroid estimands differ,explicitly_separated_R_pending,Assess conditional coverage and near-tie failures
+05EFG-05,Rank and shape singularity or insufficient valid draws,guarded_R_pending,Execute R edge tests and simulation
+05BCD-02,Pointwise coverage,open,Simulation coverage across designs
+05BCD-03,BCa and simultaneous intervals,not_implemented,Derive design-compatible inference
+05BCD-07,Complex and term-model resampling,open,Design-specific contracts in phase 07
+05BCD-09,Stored fits memory,open,Resource benchmark and batch processing

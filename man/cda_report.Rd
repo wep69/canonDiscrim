@@ -38,22 +38,21 @@ canonical roots, centroids, diagnostics, confidence-circle grouping, and audit
 metadata. Rendering is optional and requires \code{rmarkdown} plus the appropriate
 document toolchain.
 }
+\details{The companion .fit.rds file is retained for subsequent rendering and may contain raw observations. Protect both files. For summary-only HTML use \code{cda_report_bundle}.}
 \examples{
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' \dontrun{
-#'   report <- cda_report(fit, output = "html")
-#'   browseURL(report)
-#' }
-#'
-#' # Report file path
-#' \dontrun{
-#'   report <- cda_report(fit, output = "html")
-#'   file.exists(report)
-#' }
-#'
-#' # Report includes MANOVA, diagnostics, and visualization
-#' \dontrun{
-#'   cda_report(fit, output = "html")
-#' }
+f <- cda(y=iris[,1:4],group=iris$Species)
+d <- cda_example_data("agro")
+a <- cda(treatment ~ .,data=d)
+
+# Case cda_report-01: Write R Markdown and companion data locally
+p <- cda_report(f,file=tempfile(fileext=".Rmd"),output="rmd")
+file.exists(p,paste0(p,".fit.rds"))
+
+# Case cda_report-02: Agricultural report without confidence circles
+cda_report(a,file=tempfile(fileext=".Rmd"),confidence=FALSE,title="Simulated treatment analysis")
+
+# Case cda_report-03: Render HTML manually when Pandoc is available
+\dontrun{
+cda_report(f,file=tempfile(fileext=".Rmd"),output="html",render=TRUE,level=.9)
+}
 }

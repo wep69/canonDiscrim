@@ -1,0 +1,142 @@
+{
+  "scope": "independent Python references, not execution of R",
+  "passed": 27,
+  "total": 27,
+  "checks": [
+    {
+      "phase": "02D",
+      "check": "ridge fixed lambda",
+      "passed": true
+    },
+    {
+      "phase": "02D",
+      "check": "ridge precision",
+      "passed": true
+    },
+    {
+      "phase": "02D",
+      "check": "ridge positive definite",
+      "passed": true
+    },
+    {
+      "phase": "02D",
+      "check": "ridge target condition",
+      "passed": true
+    },
+    {
+      "phase": "02D",
+      "check": "ridge frequency parity",
+      "passed": true
+    },
+    {
+      "phase": "02D",
+      "check": "shrinkage fixed lambda",
+      "passed": true
+    },
+    {
+      "phase": "02D",
+      "check": "shrinkage precision",
+      "passed": true
+    },
+    {
+      "phase": "02D",
+      "check": "shrinkage positive definite",
+      "passed": true
+    },
+    {
+      "phase": "02D",
+      "check": "shrinkage target condition",
+      "passed": true
+    },
+    {
+      "phase": "02D",
+      "check": "shrinkage frequency parity",
+      "passed": true
+    },
+    {
+      "phase": "02E",
+      "check": "iris one-way roots",
+      "passed": true
+    },
+    {
+      "phase": "02E",
+      "check": "global closure",
+      "passed": true
+    },
+    {
+      "phase": "02E",
+      "check": "II nested SSP difference",
+      "passed": true
+    },
+    {
+      "phase": "02E",
+      "check": "II PSD and rank",
+      "passed": true
+    },
+    {
+      "phase": "02E",
+      "check": "II full error not selected total",
+      "passed": true
+    },
+    {
+      "phase": "02E",
+      "check": "III nested SSP difference",
+      "passed": true
+    },
+    {
+      "phase": "02E",
+      "check": "III PSD and rank",
+      "passed": true
+    },
+    {
+      "phase": "02E",
+      "check": "III full error not selected total",
+      "passed": true
+    },
+    {
+      "phase": "02E",
+      "check": "contrast equals III",
+      "passed": true
+    },
+    {
+      "phase": "02E",
+      "check": "contrast row transformation invariance",
+      "passed": true
+    },
+    {
+      "phase": "02E",
+      "check": "term metric normalization",
+      "passed": true
+    },
+    {
+      "phase": "03A",
+      "check": "pooled unit-equivariant magnitude",
+      "passed": true
+    },
+    {
+      "phase": "03A",
+      "check": "total unit-equivariant magnitude",
+      "passed": true
+    },
+    {
+      "phase": "03A",
+      "check": "regularized observed versus fitted scaling differs",
+      "passed": true
+    },
+    {
+      "phase": "03A",
+      "check": "signed estimates retain sign",
+      "passed": true
+    },
+    {
+      "phase": "03A",
+      "check": "raw coefficient magnitudes depend on units",
+      "passed": true
+    },
+    {
+      "phase": "03A",
+      "check": "fitted metric coefficient normalization",
+      "passed": true
+    }
+  ]
+}

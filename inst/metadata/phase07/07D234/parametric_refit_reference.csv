@@ -1,0 +1,11 @@
+scheme,replicate,valid,wald,objective_standardized,reason
+null,1,True,0.9697791428268625,26.96412499546215,
+null,2,False,nan,nan,36-th leading minor of the array is not positive definite
+null,3,True,0.15272585979301212,22.558065097180553,
+null,4,False,nan,nan,36-th leading minor of the array is not positive definite
+null,5,True,4.079847847525592,20.684539056888667,
+full,1,True,5.937999655257057,18.314610049548904,
+full,2,True,23.57625920294829,9.443373399133595,
+full,3,True,13.678783669765567,1.287899996327372,
+full,4,True,38.101682636642956,10.986225680673762,
+full,5,True,12.608418479509773,14.221850463951775,

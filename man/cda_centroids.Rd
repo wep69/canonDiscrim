@@ -16,16 +16,17 @@ A data frame of group centroids.
 Extract canonical centroids
 }
 \examples{
-fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-           data = iris)
-cda_centroids(fit)
+f <- cda(y=iris[,1:4],group=iris$Species)
+t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+d <- cda_example_data("agro")
+a <- cda(treatment ~ .,data=d)
 
-# Centroids in the first canonical dimension
-cda_centroids(fit)[, 1, drop = FALSE]
+# Case cda_centroids-01: Two-dimensional group centroids
+cda_centroids(f)
 
-# Verify: centroids equal group means of scores
-s <- cda_scores(fit)
-s_num <- s[, grep("^Can", names(s)), drop = FALSE]
-do.call(rbind, lapply(levels(fit$group), function(g)
-  colMeans(s_num[fit$group == g, , drop = FALSE])))
+# Case cda_centroids-02: One-dimensional projection
+cda_centroids(t)
+
+# Case cda_centroids-03: Simulated treatment centroids
+cda_centroids(a)
 }

@@ -1,0 +1,231 @@
+{
+  "scope": "independent Python oracle; R not executed",
+  "passed": 56,
+  "total": 56,
+  "checks": [
+    {
+      "check": "log_wilks efficiency",
+      "pass": true
+    },
+    {
+      "check": "log_wilks permutation equivalence",
+      "pass": true
+    },
+    {
+      "check": "log_wilks conditional means",
+      "pass": true
+    },
+    {
+      "check": "log_wilks monotonicity",
+      "pass": true
+    },
+    {
+      "check": "log_wilks MC telescoping",
+      "pass": true
+    },
+    {
+      "check": "log_wilks MC accuracy within six SE",
+      "pass": true
+    },
+    {
+      "check": "pillai efficiency",
+      "pass": true
+    },
+    {
+      "check": "pillai permutation equivalence",
+      "pass": true
+    },
+    {
+      "check": "pillai conditional means",
+      "pass": true
+    },
+    {
+      "check": "pillai monotonicity",
+      "pass": true
+    },
+    {
+      "check": "pillai MC telescoping",
+      "pass": true
+    },
+    {
+      "check": "pillai MC accuracy within six SE",
+      "pass": true
+    },
+    {
+      "check": "hotelling_lawley efficiency",
+      "pass": true
+    },
+    {
+      "check": "hotelling_lawley permutation equivalence",
+      "pass": true
+    },
+    {
+      "check": "hotelling_lawley conditional means",
+      "pass": true
+    },
+    {
+      "check": "hotelling_lawley monotonicity",
+      "pass": true
+    },
+    {
+      "check": "hotelling_lawley MC telescoping",
+      "pass": true
+    },
+    {
+      "check": "hotelling_lawley MC accuracy within six SE",
+      "pass": true
+    },
+    {
+      "check": "roy efficiency",
+      "pass": true
+    },
+    {
+      "check": "roy permutation equivalence",
+      "pass": true
+    },
+    {
+      "check": "roy conditional means",
+      "pass": true
+    },
+    {
+      "check": "roy monotonicity",
+      "pass": true
+    },
+    {
+      "check": "roy MC telescoping",
+      "pass": true
+    },
+    {
+      "check": "roy MC accuracy within six SE",
+      "pass": true
+    },
+    {
+      "check": "unit invariance",
+      "pass": true
+    },
+    {
+      "check": "variable permutation equivariance",
+      "pass": true
+    },
+    {
+      "check": "additive log Wilks",
+      "pass": true
+    },
+    {
+      "check": "dummy variable all criteria",
+      "pass": true
+    },
+    {
+      "check": "additive Hotelling Lawley",
+      "pass": true
+    },
+    {
+      "check": "zero game",
+      "pass": true
+    },
+    {
+      "check": "symmetric variables",
+      "pass": true
+    },
+    {
+      "check": "univariate",
+      "pass": true
+    },
+    {
+      "check": "log_wilks pair 0-1 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "log_wilks pair 0-2 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "log_wilks pair 0-3 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "log_wilks pair 1-2 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "log_wilks pair 1-3 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "log_wilks pair 2-3 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "pillai pair 0-1 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "pillai pair 0-2 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "pillai pair 0-3 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "pillai pair 1-2 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "pillai pair 1-3 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "pillai pair 2-3 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "hotelling_lawley pair 0-1 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "hotelling_lawley pair 0-2 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "hotelling_lawley pair 0-3 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "hotelling_lawley pair 1-2 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "hotelling_lawley pair 1-3 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "hotelling_lawley pair 2-3 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "roy pair 0-1 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "roy pair 0-2 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "roy pair 0-3 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "roy pair 1-2 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "roy pair 1-3 dominance hierarchy",
+      "pass": true
+    },
+    {
+      "check": "roy pair 2-3 dominance hierarchy",
+      "pass": true
+    }
+  ]
+}

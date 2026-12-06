@@ -22,14 +22,16 @@ circle overlap grouping, because overlap of confidence regions is not itself a
 calibrated multiple-comparison procedure.
 }
 \examples{
-fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-           data = iris)
-cda_pairwise_centroid_tests(fit, p_adjust = "holm")
+f <- cda(y=iris[,1:4],group=iris$Species)
+d <- cda_example_data("agro")
+a <- cda(treatment ~ .,data=d)
 
-# All pairs are significantly different
-pt <- cda_pairwise_centroid_tests(fit)
-all(pt$p_adjusted < 0.05)
+# Case cda_pairwise_centroid_tests-01: Holm correction
+cda_pairwise_centroid_tests(f,p_adjust="holm")
 
-# Bonferroni correction
-cda_pairwise_centroid_tests(fit, p_adjust = "bonferroni")
+# Case cda_pairwise_centroid_tests-02: Unadjusted pairwise tests
+cda_pairwise_centroid_tests(f,p_adjust="none")
+
+# Case cda_pairwise_centroid_tests-03: Bonferroni for simulated treatment means
+cda_pairwise_centroid_tests(a,p_adjust="bonferroni")
 }

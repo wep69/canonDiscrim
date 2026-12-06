@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import sys
 import numpy as np
 import pandas as pd
 from sklearn.datasets import load_iris
@@ -127,3 +128,6 @@ res = {
 }
 (root / "inst/metadata/python_reference_validation.json").write_text(json.dumps(res, indent=2))
 print(json.dumps(res, indent=2))
+
+if not status:
+    sys.exit(1)

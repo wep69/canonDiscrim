@@ -7,7 +7,7 @@
 cda_structure(fit, type = c("total", "pooled", "between"))
 }
 \arguments{
-\item{fit}{A \code{cda_fit} object.}
+\item{fit}{A \code{cda_fit} or native \code{cda_term_fit} object.}
 
 \item{type}{One of \code{"total"}, \code{"pooled"}, or \code{"between"}.}
 }
@@ -15,17 +15,20 @@ cda_structure(fit, type = c("total", "pooled", "between"))
 A matrix.
 }
 \description{
-Extract canonical structure correlations
+Extract canonical structure correlations. For native term fits, total uses global T, pooled uses residual E, and between uses selected H, not raw group means.
 }
 \examples{
-fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-           data = iris)
-cda_structure(fit)
+f <- cda(y=iris[,1:4],group=iris$Species)
+r <- cda(y=iris[,1:4],group=iris$Species,method="ridge",lambda=.2)
+m <- lm(cbind(Sepal.Length,Sepal.Width) ~ Species + Petal.Length,data=iris)
+h <- cda_term(m,"Species",reference=FALSE)
 
-# Structure correlations for the first dimension
-str1 <- cda_structure(fit)[, 1]
-sort(abs(str1), decreasing = TRUE)
+# Case cda_structure-01: Total association
+cda_structure(f,"total")
 
-# Variables with highest absolute structure
-which.max(abs(str1))
+# Case cda_structure-02: Within-group association in regularized fit
+cda_structure(r,"pooled")
+
+# Case cda_structure-03: Selected hypothesis association
+cda_structure(h,"between")
 }

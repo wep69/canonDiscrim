@@ -1,0 +1,289 @@
+---
+title: "From foundations to advanced canonical discrimination: integrated tutorial"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{From foundations to advanced canonical discrimination: integrated tutorial}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>",fig.width=7,fig.height=5)
+library(canonDiscrim)
+```
+
+**Development checkpoint:** the examples below are source-reviewed but intentionally not evaluated in this release snapshot. Execute them locally in order. No R output is represented as an executed result.
+
+
+## Learning objectives and roadmap
+
+This tutorial connects the scientific question, model, geometry, attribution, uncertainty, experimental design and prediction in a single workflow. It assumes basic knowledge of matrix algebra, regression and experimental design. Iris is a reproducible entry point; the agricultural and prediction examples later use explicitly simulated observations. None of the simulated treatment effects should be reported as empirical agronomic evidence.
+
+At the end you should be able to distinguish a group-separation axis from a classifier, identify appropriate error scatter, interpret variable importance without conflating measures, assess instability, and prepare auditable output. Read the companion topic vignettes when a method needs deeper treatment.
+
+## 1. Scientific question and unit of analysis
+
+Canonical discriminant analysis (CDA) seeks linear combinations of responses that separate predefined groups or contrasts. The responses are measured on units such as plants, plots, animals or samples. CDA is not principal component analysis: PCA describes overall variability without labels, whereas CDA maximizes between-group variability relative to a designated error metric. It is also not automatically a classifier; classification adds priors, prediction rules and out-of-sample evaluation.
+
+For an experiment, distinguish the response unit from the randomization unit. A plant measured five times contributes one correlated profile, not five independent experimental units. For a DBC (randomized complete block design, RCBD), retain the blocks. For a split plot, specify which factor was randomized at each stratum. This determines what E means.
+
+```{r initial, eval=FALSE}
+X <- iris[,1:4]
+g <- iris$Species
+stopifnot(all(vapply(X,is.numeric,logical(1))), !anyNA(X), !anyNA(g))
+table(g)
+summary(X)
+f <- cda(y=X,group=g,method="classical")
+```
+
+The data are complete and the three species have equal observed group sizes. Do not infer treatment effects from this observational example. In an experimental study, summarize the sampling and randomization protocol before fitting the model.
+
+## 2. The hypothesis and error matrices
+
+For a one-way model, let $Y$ denote the response matrix, $\bar y_k$ the group mean and $\bar y$ the grand mean. Then
+
+$$H=\sum_k n_k(\bar y_k-\bar y)(\bar y_k-\bar y)^\top,\quad E=\sum_k\sum_{i\in k}(y_i-\bar y_k)(y_i-\bar y_k)^\top.$$
+
+The observed total scatter is $T=H+E$. These quantities are SSCP matrices, not covariances unless divided by an appropriate degrees-of-freedom divisor. With independent homoscedastic errors, $S_E=E/(n-g)$ estimates the common within-group covariance. A term in a factorial model has a selected H and full-model E; the total raw scatter generally includes other effects and must not be reconstructed as their sum.
+
+```{r matrices, eval=FALSE}
+s <- cda_sscp(f)
+s$observed[c("H","E","T")]
+cda_matrix_diagnostics(f)
+cda_matrix_plot(f,scale="total_diagonal")
+```
+
+Check symmetry, rank, positive definiteness and closure before interpreting coefficients. Strong collinearity can make E ill-conditioned; the correct response is to investigate rather than silently take a pseudoinverse. Ridge or diagonal shrinkage may be useful, but changes the fitted metric.
+
+## 3. Canonical roots, scores and MANOVA
+
+For a candidate direction $a$, the Rayleigh quotient $a^\top Ha/(a^\top Ea)$ is maximized by the leading generalized eigenvector. Successive directions are orthogonal in the fitted E metric. In a one-way problem there are at most $\min(p,g-1)$ discriminant dimensions. A two-group problem has at most one; a three-group problem such as Iris cannot produce three discriminant roots.
+
+```{r canonical, eval=FALSE}
+cda_dimensions(f)
+cda_spectral(f)$table
+cda_centroids(f)
+cda_test_dimensions(f,method="bartlett")
+cda_manova(f,test="Pillai")
+```
+
+For a root $\lambda_j$, the squared canonical correlation is $\lambda_j/(1+\lambda_j)$. The share of discriminant roots is instead $\lambda_j/\sum_l\lambda_l$. Inspect the spectrum and gaps. A large leading share is not a test of significance. Roots retained for plotting and roots used for global statistics have different roles. Bartlett and omnibus tests require their classical assumptions; do not reuse these p-values for regularized or arbitrary covariance geometries.
+
+The 09A independent Python calculation on Iris obtained Pillai approximately 1.1919, Wilks approximately 0.0234, Hotelling–Lawley approximately 32.4773, and Roy approximately 32.1919. The exact reference CSV accompanies this checkpoint. These numbers are verification targets, not output from the code chunk.
+
+## 4. Which traits matter?
+
+There is no unique mathematical definition of contribution. Different estimands distinguish association with a direction, participation in a fitted score, loss if a variable is deleted, and allocation of joint discrimination across all subsets. They are complementary, not competing estimates of one common percentage.
+
+| Family | Scientific question | Limitation |
+|---|---|---|
+| Raw and standardized coefficients | Which linear combination defines an axis? | Coefficients depend on the other responses and normalization. |
+| Structure correlations | Which traits are associated with a score? | High association is not evidence of unique importance. |
+| Potency | Which associations are large across weighted axes? | Sensitive to spectrum weighting and retained share. |
+| Parallel DRC | What signed fraction of the fitted direction is supplied by a trait? | Suppression may frustrate a simple ordering. |
+| Total DRC | How long is the individual weighted component relative to the score? | Not additive; does not sum to one. |
+| Singh and Mahalanobis | What contributes to pairwise squared centroid distance? | Signed and absolute forms have different denominators. |
+| Deletion loss | What is lost by removing a trait under a fixed geometry? | Does not allocate shared effects. |
+| Shapley and dominance | How much marginal discrimination is allocated over subsets? | Depends on the chosen value function. |
+| Commonality | Which components are unique or shared? | Negative components require careful interpretation. |
+| Subspace participation | Which standardized coordinates span selected directions? | Descriptive, not a causal importance measure. |
+
+```{r contribution, eval=FALSE}
+a <- cda_importance(f,methods=c("coefficients","structure","potency","drc","singh","loss","shapley","commonality","subspace"))
+head(a)
+wide <- cda_importance_compare(a,value="rank")
+wide$columns
+wide$table
+cda_importance_agreement(a,method="spearman")
+```
+
+Use `wide$columns` to identify the axis, metric and method before comparing the rankings. A disagreement may be informative: a trait may be strongly associated with the main axis but add little new discrimination once correlated traits are included. A high Total DRC with near-zero parallel DRC may signal a suppressor. Do not compute an unqualified average of ranks across arbitrary methods, axes and hypotheses. Shapley and general dominance have the same estimand under the same game, so treating them as independent votes double-counts information.
+
+### Parallel and Total DRC
+
+Write $z=Ya$ after centering, and let $T$ be its relevant observed scatter. Thomas (1992) defines the signed projection ratio and component-length ratio, respectively:
+
+$$d_i^{(P)}=\frac{a_i(Ta)_i}{a^\top Ta},\qquad d_i^{(T)}=\frac{|a_i|\sqrt{T_{ii}}}{\sqrt{a^\top Ta}}.$$
+
+The parallel components sum to one. The total ratios need not. When a classical eigenvector is used, E, H and T give the same parallel ratio (for a positive root); for stabilized directions, use the observed total metric to reproduce the original geometric definition, and label fitted-metric extensions separately. Thomas and Zumbo (1996) show how consistent normalization and standardization yield the product representation. The total-normalized standardized coefficient is not the same as a total-scaled coefficient normalized in the within-group space.
+
+```{r drc, eval=FALSE}
+d <- cda_drc(f)
+subset(d,method_id %in% c("parallel_drc","total_drc") & metric_id=="total")
+cda_suppression(f)
+cda_drc_subset(f,c("Petal.Length","Petal.Width"))
+```
+
+### Shared and incremental information
+
+Let $v(S)$ denote the selected discrimination criterion when only variables in $S$ are retained. The exact Shapley value averages $v(S\cup\{i\})-v(S)$ over all predecessor sets with the permutation weights. With fixed principal submatrices the empty game has value zero and the full game value is conserved. For p variables exact enumeration requires $2^p$ coalitions. Approximate Monte Carlo evaluation is useful as p grows; its reported Monte Carlo error concerns numerical integration, not sampling uncertainty.
+
+```{r coalition, eval=FALSE}
+cda_shapley(f,criterion="pillai")
+cda_shapley(f,criterion="pillai",algorithm="mc",n_perm=1999,seed=24)
+cda_dominance(f,criterion="pillai")
+co <- cda_commonality(f,criterion="pillai")
+co$components
+co$variables
+```
+
+The commonality decomposition allocates unique and shared components; overlapping shared components must not be summed as if independent percentages. For non-additive quantities such as Total DRC, cumulative percentage thresholds are inappropriate. Compare results under a second game, such as log Wilks, for sensitivity rather than merging unlike values.
+
+## 5. Sampling uncertainty and axis identifiability
+
+Bootstrap resampling recomputes means, scatter and canonical directions. Sign changes are arbitrary, and near-equal roots can rotate or exchange. The package matches isolated axes in a fixed reference metric and treats near-tied axes as subspaces. Ambiguous matches are excluded from axis-specific summaries, not imputed. This introduces conditionality: report both requested and usable counts and investigate informative failures.
+
+```{r bootstrap, eval=FALSE}
+b <- cda_bootstrap(f,R=499,scheme="stratified",seed=2026)
+b <- cda_bootstrap_align(b)
+head(b$alignment$axes)
+z <- cda_bootstrap_importance(b,methods=c("drc","loss","shapley"))
+ci <- cda_bootstrap_intervals(z,level=.95,method="percentile")
+head(ci)
+cda_rank_stability(z,top_k=2)
+cda_plot_bootstrap_importance(z,columns=1:4)
+```
+
+The default interval gate requires adequate valid and tail counts. Pointwise percentile, basic and normal intervals are not simultaneous bands. A pilot using blocks and a rank-one DRC found coverage of 87% and 89% for nominal 95% intervals at 8 and 20 blocks, respectively (100 independently simulated experiments in each scenario). This is evidence against claiming certified coverage. Report the intervals as provisional estimates of uncertainty until calibration is satisfactory. A large number of bootstrap draws cannot compensate for a small number of independent units or an incorrect resampling law.
+
+Top-k selection probabilities summarize ranking stability, not p-values or false-discovery guarantees. A stable ranking can coexist with biased or undercovered intervals. When signs change frequently, the magnitude alone conceals the direction of the contribution.
+
+## 6. Geometry and visualization
+
+A HE plot shows the hypothesis and error ellipses (or ellipsoids) in a chosen projection. Native plots use common error-df scaling and represent descriptive effect geometry. The evidence-scaled HE plot in `heplots` uses a different inferential scaling; do not interpret the native H/E overlap as a hypothesis test.
+
+```{r graphics, eval=FALSE}
+h <- cda_he_geometry(f,geometry="observed",whiten=TRUE)
+cda_plot_he(h)
+r <- cda_centroid_regions(cda_bootstrap_centroids(b,coordinates="fixed"))
+cda_plot_triplot(cda_score_geometry(f,regions=r))
+cda_plot_importance(a,columns=1:4)
+cda_plot_rank_stability(cda_rank_stability(z,top_k=2),columns=1:4)
+```
+
+A structural arrow is an association rescaled for display, not a percentage. A data ellipse describes the spread of observations; an uncertainty region around a centroid describes estimation uncertainty under a specific model. Fixed-axis and refitted-axis bootstrap regions have different targets. Do not convert ellipse overlap into significance letters.
+
+For publication, choose vector formats where supported and preserve the plot's aspect ratio. An interactive 3D figure requires HTML and optional widget dependencies. Exported figures should include units, definitions of axes, model and resampling method, and uncertainty scope in their captions.
+
+## 7. Agricultural designs
+
+Start by mapping the treatment assignments to experimental units. A randomized complete block model may remove substantial between-block variability from E. The following simulated example contrasts treatments within blocks, not across pseudo-replicates.
+
+```{r agriculture, eval=FALSE}
+set.seed(124)
+d <- expand.grid(block=factor(1:12),dose=factor(c(0,2,5)))
+d$yield <- 8+as.numeric(d$dose)+rnorm(nrow(d))
+d$biomass <- 4+.7*as.numeric(d$dose)+rnorm(nrow(d))
+afit <- cda_agri_design(d,c("yield","biomass"),"dose",design="RCBD",block="block")
+effect <- cda_agri_term(afit,"dose",type="II")
+cda_agri_means(afit,fit=effect)
+cda_agri_trend(afit,"dose",c(`0`=0,`2`=2,`5`=5),degree=1)
+cda_agri_summary(afit,inference="classical",adjust="holm")$effects
+```
+
+Contrasts at actual unequal dose values use equal level weights and polynomial bases evaluated at those doses. A categorical contrast between two treatment means is a different estimand. For split plots, use `cda_agri_splitplot()` and its stratum functions. The whole-plot factor uses whole-plot error; subplot effects and their interaction use subplot error. For repeated complete profiles, transform the repeated-response vector and analyze independent units, without requiring univariate sphericity.
+
+Nonseparable multivariate mixed models use a full covariance for the Wald contrast; a descriptive H/E construction is not a decomposition of that Wald statistic. See the dedicated complex-design vignette for the restrictions and reestimation workflow. Do not use `cda_manova()` on a descriptive pseudo-H/E object to infer mixed-model significance.
+
+## 8. Prediction with high-dimensional or nonlinear data
+
+The descriptive question concerns already observed group differences; the predictive question concerns unseen units. To evaluate the latter, fit transformations and feature screens in training folds only. Inner folds select candidate hyperparameters, outer folds assess the resulting pipeline.
+
+```{r prediction, eval=FALSE}
+v <- cda_nested_validate(X,g,outer=5,inner=3,seed=77,
+  candidates=list(list(method="ridge",lambda=.1),list(method="ridge",lambda=.5),
+                  list(method="qda",lambda=.2),list(method="kernel",bandwidth=.5)))
+v$summary
+v$choices
+```
+
+Use the selected-pipeline track for performance of the predefined selection procedure. Outer-track rankings alone do not validate a subsequently selected winner. If new predictions are for new experimental units, group folds by unit. Temporal and spatial transfer require dedicated validation structures not yet provided automatically.
+
+Ridge, QDA, sparse centroid, resistant centroid and Gaussian kernel are distinct predictive rules. The last three do not produce automatically interpretable canonical DRCs. The reduced-rank ridge route is useful when p is much greater than n, but the low-rank storage advantage is not total memory use. Joint sparse optimization, full resistant covariance and kernel CDA remain separate development goals.
+
+## 9. Reproducible outputs and decision checklist
+
+```{r report, eval=FALSE}
+cda_report_bundle(f,tempfile(),methods=c("drc","loss"),bootstrap=b)
+cda_report_bundle(afit,tempfile(),methods="drc")
+cda_report_bundle(v,tempfile())
+```
+
+The new summary-only report contains an HTML index, complete CSV tables, a section-status ledger, session information and MD5 checksums. It does not export raw observations, scores, individual predictions or serialized fits, but summary labels can still identify sensitive groups. The older R Markdown report now retains its serialized companion fit for later rendering; protect both files.
+
+Before publication ask: Is the denominator appropriate? Are the hypothesis and dimensions explicit? Are contribution measures interpreted separately? Are negative values and unusable replications disclosed? Is the reported uncertainty conditional? Were preprocessing and tuning independent of evaluation data? Are software versions and seeds recorded? Are benchmark results direct R executions or independent numerical references?
+
+
+## Independent reference illustrations
+
+The following illustrations were computed and rendered in Python during phases 06A–06F, not by running the R examples in this vignette. They are reproducible reference targets; see the corresponding phase scripts in `tools/`.
+
+![Iris: parallel and total DRC, leading canonical dimension.](figures/reference/06ABC_01_point_drc.svg)
+
+![Iris: pointwise nominal 95% percentile intervals, 499 bootstrap attempts; coverage not certified.](figures/reference/06ABC_03_bootstrap_forest.svg)
+
+![Iris ridge, observed and fitted H/E in the same projection.](figures/reference/06DEF_01_ridge_he_2d.svg)
+
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 01: CDA starts with the scientific question
+
+![CDA starts with the scientific question. Conceptual diagram; not measured data. Description and prediction are different goals. A good separation plot is not external validation.](figures/infographics/09C_01.svg)
+
+Related API: `cda()`, `cda_dimensions()`, `cda_nested_validate()`.
+
+### Infographic 02: PCA and CDA answer different questions
+
+![PCA and CDA answer different questions. Conceptual diagram; not measured data. A direction with low total variance can still discriminate strongly. Neither method proves causality.](figures/infographics/09C_02.svg)
+
+Related API: `cda()`, `cda_scores()`.
+
+### Infographic 03: From observations to H, E and T
+
+![From observations to H, E and T. Conceptual diagram; not measured data. For a selected factorial term, H + E is not generally the full observed T. SSCP matrices are not covariances.](figures/infographics/09C_03.svg)
+
+Related API: `cda_sscp()`, `cda_matrix_diagnostics()`.
+
+### Infographic 04: Canonical roots and canonical scores
+
+![Canonical roots and canonical scores. Conceptual diagram; not measured data. With g groups and p traits, one-way CDA has at most min(p, g−1) discriminant axes. Iris has at most two.](figures/infographics/09C_04.svg)
+
+Related API: `cda_spectral()`, `cda_dimensions()`, `cda_scores()`.
+
+### Infographic 05: Four MANOVA summaries, one spectrum
+
+![Four MANOVA summaries, one spectrum. Conceptual diagram; not measured data. Use the complete spectrum for global criteria. Classical significance is not automatically valid for regularized geometries.](figures/infographics/09C_05.svg)
+
+Related API: `cda_manova()`, `cda_test_dimensions()`, `cda_spectral()`.
+
+### Infographic 12: Parallel DRC: a signed projection
+
+![Parallel DRC: a signed projection. Independent Python reference; not R output. Keep negative components. A small Parallel DRC can hide suppression and does not prove redundancy.](figures/infographics/09C_12.svg)
+
+Related API: `cda_drc()`.
+
+### Infographic 30: Triplots and centroid regions
+
+![Triplots and centroid regions. Conceptual diagram; not measured data. Three-dimensional displays require three genuine dimensions. Coverage of centroid regions remains unverified.](figures/infographics/09C_30.svg)
+
+Related API: `cda_score_geometry()`, `cda_plot_triplot()`, `cda_bootstrap_centroids()`, `cda_centroid_regions()`.
+
+### Infographic 40: From an auditable analysis to a report
+
+![From an auditable analysis to a report. Conceptual diagram; not measured data. The Shiny interface and R rendering still need runtime validation. A report is not certification of statistical validity.](figures/infographics/09C_40.svg)
+
+Related API: `cda_workbench()`, `cda_report_bundle()`, `cda_audit()`.
+
+## Scientific context and sources
+
+The tutorial draws on linear discrimination, DRCs, geometric displays, confidence regions, attribution and evaluation. Regression dominance and sensitivity-analysis Shapley values are foundations for adaptations, not published validation of the fixed H/E game. [@fisher1936; @thomas1992; @thomaszumbo1996; @friendly2006; @krzanowski1989confidence; @ringrose1996; @owenprieur2017; @budescu1993; @azenbudescu2003; @varmasimon2006; @morris2019].
+
+## References
+
+::: {#refs}
+:::

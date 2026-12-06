@@ -1,0 +1,159 @@
+{
+  "scope": "Independent scipy generalized eigenproblem and NumPy moment reference; no R execution",
+  "passed": 38,
+  "total": 38,
+  "checks": [
+    {
+      "check": "02B iris reference roots",
+      "pass": true
+    },
+    {
+      "check": "02B normalized fitted metric",
+      "pass": true
+    },
+    {
+      "check": "02B generalized residual",
+      "pass": true
+    },
+    {
+      "check": "02B full vs retained share",
+      "pass": true
+    },
+    {
+      "check": "02B full Wilks for retained first axis",
+      "pass": true
+    },
+    {
+      "check": "02B roots positive below absolute 1e-10",
+      "pass": true
+    },
+    {
+      "check": "02B common scale invariance",
+      "pass": true
+    },
+    {
+      "check": "02B scalar root",
+      "pass": true
+    },
+    {
+      "check": "02B exact tie gap",
+      "pass": true
+    },
+    {
+      "check": "02B zero separation",
+      "pass": true
+    },
+    {
+      "check": "02B indefinite error matrix example",
+      "pass": true
+    },
+    {
+      "check": "02B no manufactured third axis",
+      "pass": true
+    },
+    {
+      "check": "02C frequency parity h",
+      "pass": true
+    },
+    {
+      "check": "02C frequency parity e",
+      "pass": true
+    },
+    {
+      "check": "02C frequency parity t",
+      "pass": true
+    },
+    {
+      "check": "02C frequency parity roots",
+      "pass": true
+    },
+    {
+      "check": "02C frequency parity prior",
+      "pass": true
+    },
+    {
+      "check": "02C frequency parity sd_total",
+      "pass": true
+    },
+    {
+      "check": "02C frequency parity df",
+      "pass": true
+    },
+    {
+      "check": "02C frequency parity a",
+      "pass": true
+    },
+    {
+      "check": "02C frequency parity total",
+      "pass": true
+    },
+    {
+      "check": "02C frequency parity pooled",
+      "pass": true
+    },
+    {
+      "check": "02C frequency parity between",
+      "pass": true
+    },
+    {
+      "check": "02C frequency parity cent",
+      "pass": true
+    },
+    {
+      "check": "02C combined analytic and frequency parity h",
+      "pass": true
+    },
+    {
+      "check": "02C combined analytic and frequency parity e",
+      "pass": true
+    },
+    {
+      "check": "02C combined analytic and frequency parity t",
+      "pass": true
+    },
+    {
+      "check": "02C combined analytic and frequency parity roots",
+      "pass": true
+    },
+    {
+      "check": "02C combined analytic and frequency parity prior",
+      "pass": true
+    },
+    {
+      "check": "02C combined analytic and frequency parity sd_total",
+      "pass": true
+    },
+    {
+      "check": "02C combined analytic and frequency parity df",
+      "pass": true
+    },
+    {
+      "check": "02C combined weighted structure total",
+      "pass": true
+    },
+    {
+      "check": "02C combined weighted structure pooled",
+      "pass": true
+    },
+    {
+      "check": "02C combined weighted structure between",
+      "pass": true
+    },
+    {
+      "check": "02C expanded Kish size",
+      "pass": true
+    },
+    {
+      "check": "02C unit analytic weights Kish equals frequency count",
+      "pass": true
+    },
+    {
+      "check": "02C two-group between structure",
+      "pass": true
+    },
+    {
+      "check": "02C full SSCP closure",
+      "pass": true
+    }
+  ]
+}

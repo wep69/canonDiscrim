@@ -38,6 +38,15 @@ simulation batteries. Scenario names encode the intended difficulty rather than
 hiding automatic data transformations.
 }
 \examples{
-dat <- simulate_cda("balanced", n_per_group=20, groups=3, p=4, seed=1)
-fit <- cda(group ~ ., data=dat)
+# Case simulate_cda-01: Balanced three-group data
+d <- simulate_cda("balanced",n_per_group=20,groups=3,p=4,seed=1)
+summary(cda(group ~ .,data=d))
+
+# Case simulate_cda-02: Unequal sample sizes
+d <- simulate_cda("unbalanced",n_per_group=c(12,20,30),p=4,seed=2)
+table(d$group)
+
+# Case simulate_cda-03: More variables than rows
+d <- simulate_cda("highdim",n_per_group=8,p=40,seed=3)
+dim(d)
 }

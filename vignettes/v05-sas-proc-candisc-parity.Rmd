@@ -1,6 +1,7 @@
 ---
 title: "SAS PROC CANDISC parity and migration"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{SAS PROC CANDISC parity and migration}
   %\VignetteEngine{knitr::rmarkdown}
@@ -47,3 +48,50 @@ summary(fit, style="sas")
 ```
 
 This presentation reports canonical roots/correlations, raw and standardized coefficients, structure matrices, centroids, and Mahalanobis distances using CANDISC-oriented terminology while remaining a native R result object.
+
+## Numerical parity checklist
+
+Before comparing output from SAS or `candisc`, match sample inclusion, group mass, normalization, residual degrees of freedom and number of axes. Compare the squared canonical correlations first, then align signs or compare projectors for a tied block. `candisc` percentage fields must not be assumed to have the same denominator as a root share.
+
+```{r phase09-sas, eval=FALSE}
+fit <- cda(y=iris[,1:4],group=iris$Species)
+if(requireNamespace("candisc",quietly=TRUE)) {
+  mod <- lm(as.matrix(iris[,1:4])~Species,data=iris)
+  ref <- candisc::candisc(mod,term="Species")
+  cbind(native=cda_dimensions(fit)$squared_correlation,reference=ref$canrsq[1:2])
+}
+```
+
+The R cross-backend benchmark script records numerical differences and optional-package availability. SAS execution itself is not certified.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 04: Canonical roots and canonical scores
+
+![Canonical roots and canonical scores. Conceptual diagram; not measured data. With g groups and p traits, one-way CDA has at most min(p, g−1) discriminant axes. Iris has at most two.](figures/infographics/09C_04.svg)
+
+Related API: `cda_spectral()`, `cda_dimensions()`, `cda_scores()`.
+
+### Infographic 06: Root share is not canonical correlation
+
+![Root share is not canonical correlation. Conceptual diagram; not measured data. Never compare a percent of root sum with a squared correlation as though they had the same meaning.](figures/infographics/09C_06.svg)
+
+Related API: `cda_dimensions()`, `cda_spectral()`, `compare_sas_candisc()`.
+
+### Infographic 11: Consistent normalization makes DRCs interpretable
+
+![Consistent normalization makes DRCs interpretable. Conceptual diagram; not measured data. Mixing total standardization with within normalization does not generally give the required product identity.](figures/infographics/09C_11.svg)
+
+Related API: `cda_coefficients()`, `cda_structure_table()`, `cda_drc()`.
+
+## Scientific context and sources
+
+The SAS HE literature offers related multivariate displays; it does not certify numerical parity of this package. [@friendly2006].
+
+## References
+
+::: {#refs}
+:::

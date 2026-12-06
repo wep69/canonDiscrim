@@ -18,14 +18,17 @@ A distance object.
 Mahalanobis distances among group centroids
 }
 \examples{
-fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-           data = iris)
-D <- cda_distances(fit)
-D
+f <- cda(y=iris[,1:4],group=iris$Species)
+r <- cda(y=iris[,1:4],group=iris$Species,method="ridge",lambda=.2)
+d <- cda_example_data("agro")
+a <- cda(treatment ~ .,data=d)
 
-# Symmetry check
-all.equal(unname(D), unname(t(D)))
+# Case cda_distances-01: Mahalanobis distances
+cda_distances(f)
 
-# Diagonal is zero
-all(diag(D) == 0)
+# Case cda_distances-02: Squared distance in fitted ridge metric
+cda_distances(r,squared=TRUE)
+
+# Case cda_distances-03: Simulated treatment distances
+cda_distances(a,squared=TRUE)
 }

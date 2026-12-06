@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc"><title id="title">38. High-dimensional and alternative classifiers</title><desc id="desc">Classification performance does not imply classical DRC inference. All preprocessing must be learned on training data. Ridge LDA: Use a reduced-rank SVD to regularize the within metric. Regularized QDA: Allow different fitted covariance matrices across classes. Centroid methods: Sparse or resistant centroid rules; not joint sparse or full resistant covariance. Kernel: Gaussian density-based prediction; not kernel CDA.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#465E70"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="177" rx="0" fill="#13344B" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="14" height="177" rx="0" fill="#92600C" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="start">MODERN PREDICTION</text>
+<text x="1375" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="end">canonDiscrim  /  38 of 40</text>
+<text x="65" y="101" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">High-dimensional and alternative classifiers</text>
+<text x="66" y="211" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#465E70" text-anchor="start">CONCEPTUAL DIAGRAM  •  organize the statistical relationships</text>
+<rect x="66" y="241" width="632" height="195" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="66" y="241" width="8" height="195" rx="4" fill="#92600C" stroke="none" stroke-width="1"/>
+<text x="89" y="269" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#92600C" text-anchor="start">COMPONENT 1</text>
+<text x="89" y="306" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Ridge LDA</text>
+<text x="89" y="346" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Use a reduced-rank SVD to regularize the within</text>
+<text x="89" y="377" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">metric.</text>
+<rect x="742" y="241" width="632" height="195" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="742" y="241" width="8" height="195" rx="4" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="765" y="269" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#127C78" text-anchor="start">COMPONENT 2</text>
+<text x="765" y="306" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Regularized QDA</text>
+<text x="765" y="346" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Allow different fitted covariance matrices across</text>
+<text x="765" y="377" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">classes.</text>
+<rect x="66" y="452" width="632" height="195" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="66" y="452" width="8" height="195" rx="4" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="89" y="480" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#705297" text-anchor="start">COMPONENT 3</text>
+<text x="89" y="517" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Centroid methods</text>
+<text x="89" y="557" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Sparse or resistant centroid rules; not joint sparse</text>
+<text x="89" y="588" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">or full resistant covariance.</text>
+<rect x="742" y="452" width="632" height="195" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="742" y="452" width="8" height="195" rx="4" fill="#166D9C" stroke="none" stroke-width="1"/>
+<text x="765" y="480" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#166D9C" text-anchor="start">COMPONENT 4</text>
+<text x="765" y="517" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Kernel</text>
+<text x="765" y="557" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Gaussian density-based prediction; not kernel</text>
+<text x="765" y="588" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">CDA.</text>
+<rect x="66" y="690" width="1308" height="121" rx="10" fill="#E7F0F3" stroke="none" stroke-width="1"/>
+<text x="88" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#13344B" text-anchor="start">INTERPRETATION CHECK</text>
+<text x="88" y="752" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">Classification performance does not imply classical DRC inference. All preprocessing must be</text>
+<text x="88" y="783" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">learned on training data.</text>
+<text x="66" y="845" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">R entry point: cda_highdim()</text>
+<text x="66" y="875" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#465E70" text-anchor="start">Basis: v10–v14; phase 08A–08C</text>
+</svg>

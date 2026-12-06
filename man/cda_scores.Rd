@@ -7,9 +7,9 @@
 cda_scores(fit, include_group = TRUE)
 }
 \arguments{
-\item{fit}{A \code{cda_fit} object.}
+\item{fit}{A one-way or native term/contrast CDA fit.}
 
-\item{include_group}{Include the grouping factor.}
+\item{include_group}{Include the grouping factor for one-way fits; term scores have no grouping column.}
 }
 \value{
 A data frame.
@@ -18,14 +18,17 @@ A data frame.
 Extract canonical scores
 }
 \examples{
-fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-           data = iris)
-s <- cda_scores(fit)
-head(s)
+f <- cda(y=iris[,1:4],group=iris$Species)
+t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+m <- lm(cbind(Sepal.Length,Sepal.Width) ~ Species + Petal.Length,data=iris)
+h <- cda_term(m,"Species",reference=FALSE)
 
-# Scores by group
-aggregate(s, list(Group = fit$group), mean)
+# Case cda_scores-01: Scores and group labels
+head(cda_scores(f))
 
-# Dimensions of the score matrix
-dim(s)
+# Case cda_scores-02: One-axis numeric scores without labels
+head(cda_scores(t,include_group=FALSE))
+
+# Case cda_scores-03: Scores of a conditional hypothesis
+head(cda_scores(h))
 }

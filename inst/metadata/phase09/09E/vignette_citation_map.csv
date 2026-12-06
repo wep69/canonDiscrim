@@ -1,0 +1,61 @@
+vignette,key,role
+v01-getting-started.Rmd,fisher1936,Historical linear discrimination
+v01-getting-started.Rmd,friendlyfox2026candisc,"Software comparator, version 1.1.1 on retrieved page"
+v02-from-manova-to-canonical-space.Rmd,fisher1936,Historical linear discrimination
+v02-from-manova-to-canonical-space.Rmd,friendlyfox2026candisc,"Software comparator, version 1.1.1 on retrieved page"
+v03-understanding-H-and-E.Rmd,friendly2006,H/E visualization
+v04-interpreting-coefficients-and-structures.Rmd,thomas1992,Original DRC definitions; also supplied full text
+v04-interpreting-coefficients-and-structures.Rmd,thomaszumbo1996,Coherent total and within scaling; also supplied full text
+v05-sas-proc-candisc-parity.Rmd,friendly2006,H/E visualization
+v06-generalized-cda-for-factorial-manova.Rmd,friendlyfox2026candisc,"Software comparator, version 1.1.1 on retrieved page"
+v06-generalized-cda-for-factorial-manova.Rmd,friendly2006,H/E visualization
+v07-diagnostics-and-assumptions.Rmd,rousseeuw1999,Context for resistant scatter; not claim of native MCD
+v08-permutation-and-bootstrap-inference.Rmd,efron1993,"Bootstrap fundamentals, not calibration of CDA intervals"
+v08-permutation-and-bootstrap-inference.Rmd,morris2019,ADEMP simulation protocol
+v09-canonical-stability.Rmd,krzanowski1989confidence,Uncertainty of canonical axes
+v09-canonical-stability.Rmd,ringrose1996,Alternative theoretical and bootstrap regions; not equivalence to package
+v10-fisher-lda-and-classification.Rmd,fisher1936,Historical linear discrimination
+v10-fisher-lda-and-classification.Rmd,varmasimon2006,Nested validation and leakage
+v11-regularized-and-high-dimensional-da.Rmd,friedman1989,Regularization context; not exact implementation equivalence
+v11-regularized-and-high-dimensional-da.Rmd,zuberstrimmer2009,Correlation-aware ranking context
+v12-sparse-discriminant-analysis.Rmd,wittentibshirani2011,Penalized directions; joint sparse optimization remains pending
+v12-sparse-discriminant-analysis.Rmd,mai2012,Sparse DA context; not implemented equivalence
+v13-outliers-and-resistant-analysis.Rmd,rousseeuw1999,Context for resistant scatter; not claim of native MCD
+v14-model-based-discriminant-analysis.Rmd,friedman1989,Regularization context; not exact implementation equivalence
+v15-static-graphics.Rmd,friendly2006,H/E visualization
+v15-static-graphics.Rmd,friendly2010,Repeated-measures transformations and HE plots
+v16-interactive-graphics-and-tours.Rmd,friendlyfox2026candisc,"Software comparator, version 1.1.1 on retrieved page"
+v16-interactive-graphics-and-tours.Rmd,friendly2006,H/E visualization
+v17-agronomic-case-study.Rmd,singh1981,Pairwise divergence; no DOI asserted
+v17-agronomic-case-study.Rmd,psusplitplot,Randomization strata and denominators
+v18-state-of-the-art-and-software-comparison.Rmd,krzanowski1989confidence,Uncertainty of canonical axes
+v18-state-of-the-art-and-software-comparison.Rmd,ringrose1996,Alternative theoretical and bootstrap regions; not equivalence to package
+v18-state-of-the-art-and-software-comparison.Rmd,friendlyfox2026candisc,"Software comparator, version 1.1.1 on retrieved page"
+v18-state-of-the-art-and-software-comparison.Rmd,friedman1989,Regularization context; not exact implementation equivalence
+v18-state-of-the-art-and-software-comparison.Rmd,mai2012,Sparse DA context; not implemented equivalence
+v19-validation-and-reproducibility.Rmd,morris2019,ADEMP simulation protocol
+v19-validation-and-reproducibility.Rmd,varmasimon2006,Nested validation and leakage
+v20-foundations-to-advanced-tutorial.Rmd,fisher1936,Historical linear discrimination
+v20-foundations-to-advanced-tutorial.Rmd,thomas1992,Original DRC definitions; also supplied full text
+v20-foundations-to-advanced-tutorial.Rmd,thomaszumbo1996,Coherent total and within scaling; also supplied full text
+v20-foundations-to-advanced-tutorial.Rmd,friendly2006,H/E visualization
+v20-foundations-to-advanced-tutorial.Rmd,krzanowski1989confidence,Uncertainty of canonical axes
+v20-foundations-to-advanced-tutorial.Rmd,ringrose1996,Alternative theoretical and bootstrap regions; not equivalence to package
+v20-foundations-to-advanced-tutorial.Rmd,owenprieur2017,Conceptual attribution; fixed H/E game is package adaptation
+v20-foundations-to-advanced-tutorial.Rmd,budescu1993,Regression dominance; not direct CDA validation
+v20-foundations-to-advanced-tutorial.Rmd,azenbudescu2003,Dominance definitions; package adaptation
+v20-foundations-to-advanced-tutorial.Rmd,varmasimon2006,Nested validation and leakage
+v20-foundations-to-advanced-tutorial.Rmd,morris2019,ADEMP simulation protocol
+v21-multimethod-attribution-bootstrap.Rmd,singh1981,Pairwise divergence; no DOI asserted
+v21-multimethod-attribution-bootstrap.Rmd,thomas1992,Original DRC definitions; also supplied full text
+v21-multimethod-attribution-bootstrap.Rmd,thomaszumbo1996,Coherent total and within scaling; also supplied full text
+v21-multimethod-attribution-bootstrap.Rmd,owenprieur2017,Conceptual attribution; fixed H/E game is package adaptation
+v21-multimethod-attribution-bootstrap.Rmd,budescu1993,Regression dominance; not direct CDA validation
+v21-multimethod-attribution-bootstrap.Rmd,azenbudescu2003,Dominance definitions; package adaptation
+v21-multimethod-attribution-bootstrap.Rmd,efron1993,"Bootstrap fundamentals, not calibration of CDA intervals"
+v21-multimethod-attribution-bootstrap.Rmd,morris2019,ADEMP simulation protocol
+v22-complex-agricultural-designs.Rmd,psusplitplot,Randomization strata and denominators
+v22-complex-agricultural-designs.Rmd,friendly2010,Repeated-measures transformations and HE plots
+v22-complex-agricultural-designs.Rmd,pinheirobates2000,Mixed-model background; not nonseparable covariance validation
+v22-complex-agricultural-designs.Rmd,nlmecar1,Continuous AR(1) reference
+v22-complex-agricultural-designs.Rmd,morris2019,ADEMP simulation protocol

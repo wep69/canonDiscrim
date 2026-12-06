@@ -23,21 +23,21 @@
 #' @return A `plotly` object.
 #' @export
 #' @examples
-#'#' \dontrun{
-#'#'   fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'#'              data = iris)
-#'#'   plot_interactive(fit, dims = c(1, 2))
-#'#' }
-#'#'
-#'#' # 3D plot needs at least 3 canonical dimensions
-#'#' \dontrun{
-#'#'   plot_interactive(fit, dims = c(1, 2, 3))
-#'#' }
-#'#'
-#'#' # With confidence circles
-#'#' \dontrun{
-#'#'   plot_interactive(fit, dims = c(1, 2), show_circles = TRUE)
-#'#' }
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' set.seed(26)
+#' g <- factor(rep(LETTERS[1:4],each=20))
+#' Y <- matrix(rnorm(240),80,3)+rbind(c(0,0,0),c(4,0,0),c(0,3,0),c(0,0,2))[as.integer(g),]
+#' colnames(Y) <- c("height","biomass","yield")
+#' f3 <- cda(y=Y,group=g)
+#'
+#' # Case plot_interactive-01: 2D score plot without intervals
+#' if (requireNamespace("plotly",quietly=TRUE)) plot_interactive(f,confidence="none")
+#'
+#' # Case plot_interactive-02: 2D conditional confidence circles
+#' if (requireNamespace("plotly",quietly=TRUE)) plot_interactive(f,confidence="chi-square",confidence_level=.9)
+#'
+#' # Case plot_interactive-03: True three-axis simulated data with descriptive ellipsoids
+#' if (requireNamespace("plotly",quietly=TRUE)) plot_interactive(f3,dims=1:3,data_ellipsoids=TRUE,show_vectors=TRUE)
 plot_interactive <- function(fit, dims=c(1,2), confidence=c("chi-square","none","bootstrap-radius"),
                              confidence_level=0.95, sample_size=c("frequency","rows","kish"),
                              show_groups=TRUE, data_ellipsoids=FALSE, ellipse_level=0.68,

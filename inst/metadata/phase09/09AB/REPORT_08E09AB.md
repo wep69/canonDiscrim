@@ -1,0 +1,19 @@
+# canonDiscrim 0.8.0.9002 | 08E, 09A e 09B
+
+Base: pacote 0.7.0.9004 da fase 08BCD; SHA-256 conferido antes da extração. O checkpoint 0.8.0 é interno e não é uma certificação de lançamento. A versão 0.8.0.9002 incorpora 09A e 09B.
+
+## 08E: relatórios e integração didática
+
+Nova API `cda_report_bundle()`: rotas CDA nativa, delineamentos agrícolas e validação preditiva aninhada; exporta HTML sem ativos externos, CSVs completos, metadados, registro de falhas, sessionInfo e MD5. Limite de linhas no HTML não trunca CSVs. Sem dados brutos, escores ou predições individuais por padrão. Não executa inferência agrícola automaticamente. Rótulos e resultados resumidos podem ser sensíveis. O diretório de saída deve ser novo. Proteção contra sobrescrita e staging; não constitui protocolo de publicação concorrente. A antiga função `cda_report()` foi corrigida: o Rmd dependia do RDS auxiliar que era removido quando não se renderizava. Agora o RDS permanece, com mensagem de privacidade; contém potencialmente dados originais. Atualização de documentação e testes antigos para refletir o contrato corrigido.
+
+## 09A: benchmark científico independente
+
+Sete cenários: Iris, Iris reescalado, dois grupos desbalanceados, quatro grupos, três grupos desbalanceados, correlação residual 0,98 e sinal fraco. Os seis cenários além de Iris incluem uma transformação de Iris e cinco conjuntos simulados. Semente 20261205. Comparação das quatro estatísticas MANOVA com statsmodels (28 comparações), e de subespaços com scikit-learn (7 comparações). Além disso, foram verificadas conservação SSCP, normalização, equação espectral, DRC paralelo, limite de magnitude Total DRC, conservação Shapley e equivalência de enumeração e permutações. 70/70 verificações independentes. Maior diferença absoluta entre estatísticas: aproximadamente 1,85e-11; maior distância Frobenius entre projetores: aproximadamente 5,24e-14. Valores Iris: Pillai 1,191898825; Wilks 0,023438631; Hotelling-Lawley 32,477320241; Roy 32,191929198. As comparações são de referenciais Python, não do executável R. O tempo do eigensolver é uma observação exploratória, sem benchmark total de memória/tempo do pacote. O script `validate_09A.R` compara R nativo, stats, MASS, candisc, biotools e identidades de DRC e Shapley; não foi executado. `benchmark_ledger.csv` identifica as comparações realmente realizadas e as pendentes. Fontes em `sources.md`.
+
+## 09B: vinhetas científicas em inglês
+
+19 vinhetas legadas ampliadas, três novas: v20 integradora (fundamentos, contribuição, bootstrap, HE, experimentação e predição), v21 contribuições multimétodo e v22 delineamentos complexos. Nove SVGs das fases 06ABC e 06DEF foram reutilizados, com proveniência explícita. 22 fontes Rmd e 22 prévias HTML individuais com recursos incorporados e MathML; um índice local. As prévias são leitura de código-fonte, não saída de knitr/R. Exemplos novos com eval=FALSE até execução local. Não há reivindicação de execução, correção de cobertura ou validação completa dos exemplos. `vignette_inventory.csv` mapeia chamadas identificadas por inspeção textual; não é auditoria do requisito de três exemplos por função (fase 09D). O conteúdo integra os dois artigos de Thomas de 1992 e Thomas & Zumbo de 1996 e referências verificadas nas fases anteriores.
+
+## Limitações e próximos gates
+
+R e Rscript não estão instalados. Mantêm-se pendências de subcobertura dos ICs bootstrap de DRC em blocos, calibração de covariâncias não separáveis, alternativas esparsas conjuntas e resistentes multivariadas, kernel CDA, validação Shiny, renderização R e `R CMD check`. O mantenedor no DESCRIPTION continua provisório; não publicar antes de confirmação. As prévias HTML não constituem vinhetas executadas. Próximas etapas propostas: 09C infográficos científicos, 09D auditoria de funções e exemplos/documentação, 09E referências e material de publicação, mantendo 09F validação Windows.

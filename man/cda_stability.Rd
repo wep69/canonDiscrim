@@ -22,7 +22,7 @@ cda_stability(
 
 \item{seed}{Optional seed.}
 
-\item{method}{Refit method; by default the method used in \code{fit}.}
+\item{method}{NULL or classical. Alternative refit contracts are deferred to phase 05.}
 
 \item{parallel}{Use \code{future.apply} when available.}
 }
@@ -31,21 +31,23 @@ An object of class \code{cda_stability}.
 }
 \description{
 Resamples observations within groups, refits the selected canonical method,
-aligns bootstrap directions to the reference solution by orthogonal Procrustes,
+matches isolated bootstrap directions in a fixed reference metric,
 and summarizes variability in coefficients, centroids, roots, and subspaces.
 This is particularly important because signs of eigenvectors are arbitrary and
-nearly tied roots can rotate within an essentially equivalent subspace.
+nearly tied roots are not individually identifiable. The legacy summaries are descriptive quantiles conditional on matching, not calibrated confidence intervals. Principal angles use the fixed reference residual metric. Use \code{cda_bootstrap_intervals} for attribution uncertainty.
 }
 \examples{
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' set.seed(42)
-#' stab <- cda_stability(fit, R = 200)
-#' print(stab)
-#'
-#' # Valid replicates
-#' stab$n_valid
-#'
-#' # Median principal angles
-#' stab$median
+f <- cda(y=iris[,1:4],group=iris$Species)
+t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+d <- cda_example_data("agro")
+a <- cda(treatment ~ .,data=d)
+
+# Case cda_stability-01: Descriptive aligned coefficient quantiles
+cda_stability(f,R=12,seed=42)$coefficients
+
+# Case cda_stability-02: Retain only one direction
+cda_stability(t,R=12,seed=42)$principal_angles
+
+# Case cda_stability-03: Simulated agricultural data; alternative level
+cda_stability(a,R=12,level=.8,seed=43)$centroids
 }

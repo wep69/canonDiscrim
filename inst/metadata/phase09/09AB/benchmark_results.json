@@ -1,0 +1,295 @@
+{
+  "scope": "Independent Python numerical reference, no R or canonDiscrim executed",
+  "seed": 20261205,
+  "passed": 70,
+  "total": 70,
+  "checks": [
+    {
+      "check": "iris: SSCP closure",
+      "passed": true
+    },
+    {
+      "check": "iris: normalization",
+      "passed": true
+    },
+    {
+      "check": "iris: eigen residual",
+      "passed": true
+    },
+    {
+      "check": "iris: statsmodels MANOVA",
+      "passed": true
+    },
+    {
+      "check": "iris: sklearn LDA subspace",
+      "passed": true
+    },
+    {
+      "check": "iris: parallel DRC conservation",
+      "passed": true
+    },
+    {
+      "check": "iris: total DRC bound",
+      "passed": true
+    },
+    {
+      "check": "iris: Shapley conservation",
+      "passed": true
+    },
+    {
+      "check": "iris: permutation equivalence",
+      "passed": true
+    },
+    {
+      "check": "iris: monotonic marginal attribution",
+      "passed": true
+    },
+    {
+      "check": "iris_rescaled: SSCP closure",
+      "passed": true
+    },
+    {
+      "check": "iris_rescaled: normalization",
+      "passed": true
+    },
+    {
+      "check": "iris_rescaled: eigen residual",
+      "passed": true
+    },
+    {
+      "check": "iris_rescaled: statsmodels MANOVA",
+      "passed": true
+    },
+    {
+      "check": "iris_rescaled: sklearn LDA subspace",
+      "passed": true
+    },
+    {
+      "check": "iris_rescaled: parallel DRC conservation",
+      "passed": true
+    },
+    {
+      "check": "iris_rescaled: total DRC bound",
+      "passed": true
+    },
+    {
+      "check": "iris_rescaled: Shapley conservation",
+      "passed": true
+    },
+    {
+      "check": "iris_rescaled: permutation equivalence",
+      "passed": true
+    },
+    {
+      "check": "iris_rescaled: monotonic marginal attribution",
+      "passed": true
+    },
+    {
+      "check": "two_groups: SSCP closure",
+      "passed": true
+    },
+    {
+      "check": "two_groups: normalization",
+      "passed": true
+    },
+    {
+      "check": "two_groups: eigen residual",
+      "passed": true
+    },
+    {
+      "check": "two_groups: statsmodels MANOVA",
+      "passed": true
+    },
+    {
+      "check": "two_groups: sklearn LDA subspace",
+      "passed": true
+    },
+    {
+      "check": "two_groups: parallel DRC conservation",
+      "passed": true
+    },
+    {
+      "check": "two_groups: total DRC bound",
+      "passed": true
+    },
+    {
+      "check": "two_groups: Shapley conservation",
+      "passed": true
+    },
+    {
+      "check": "two_groups: permutation equivalence",
+      "passed": true
+    },
+    {
+      "check": "two_groups: monotonic marginal attribution",
+      "passed": true
+    },
+    {
+      "check": "four_groups: SSCP closure",
+      "passed": true
+    },
+    {
+      "check": "four_groups: normalization",
+      "passed": true
+    },
+    {
+      "check": "four_groups: eigen residual",
+      "passed": true
+    },
+    {
+      "check": "four_groups: statsmodels MANOVA",
+      "passed": true
+    },
+    {
+      "check": "four_groups: sklearn LDA subspace",
+      "passed": true
+    },
+    {
+      "check": "four_groups: parallel DRC conservation",
+      "passed": true
+    },
+    {
+      "check": "four_groups: total DRC bound",
+      "passed": true
+    },
+    {
+      "check": "four_groups: Shapley conservation",
+      "passed": true
+    },
+    {
+      "check": "four_groups: permutation equivalence",
+      "passed": true
+    },
+    {
+      "check": "four_groups: monotonic marginal attribution",
+      "passed": true
+    },
+    {
+      "check": "unbalanced: SSCP closure",
+      "passed": true
+    },
+    {
+      "check": "unbalanced: normalization",
+      "passed": true
+    },
+    {
+      "check": "unbalanced: eigen residual",
+      "passed": true
+    },
+    {
+      "check": "unbalanced: statsmodels MANOVA",
+      "passed": true
+    },
+    {
+      "check": "unbalanced: sklearn LDA subspace",
+      "passed": true
+    },
+    {
+      "check": "unbalanced: parallel DRC conservation",
+      "passed": true
+    },
+    {
+      "check": "unbalanced: total DRC bound",
+      "passed": true
+    },
+    {
+      "check": "unbalanced: Shapley conservation",
+      "passed": true
+    },
+    {
+      "check": "unbalanced: permutation equivalence",
+      "passed": true
+    },
+    {
+      "check": "unbalanced: monotonic marginal attribution",
+      "passed": true
+    },
+    {
+      "check": "correlated: SSCP closure",
+      "passed": true
+    },
+    {
+      "check": "correlated: normalization",
+      "passed": true
+    },
+    {
+      "check": "correlated: eigen residual",
+      "passed": true
+    },
+    {
+      "check": "correlated: statsmodels MANOVA",
+      "passed": true
+    },
+    {
+      "check": "correlated: sklearn LDA subspace",
+      "passed": true
+    },
+    {
+      "check": "correlated: parallel DRC conservation",
+      "passed": true
+    },
+    {
+      "check": "correlated: total DRC bound",
+      "passed": true
+    },
+    {
+      "check": "correlated: Shapley conservation",
+      "passed": true
+    },
+    {
+      "check": "correlated: permutation equivalence",
+      "passed": true
+    },
+    {
+      "check": "correlated: monotonic marginal attribution",
+      "passed": true
+    },
+    {
+      "check": "weak_signal: SSCP closure",
+      "passed": true
+    },
+    {
+      "check": "weak_signal: normalization",
+      "passed": true
+    },
+    {
+      "check": "weak_signal: eigen residual",
+      "passed": true
+    },
+    {
+      "check": "weak_signal: statsmodels MANOVA",
+      "passed": true
+    },
+    {
+      "check": "weak_signal: sklearn LDA subspace",
+      "passed": true
+    },
+    {
+      "check": "weak_signal: parallel DRC conservation",
+      "passed": true
+    },
+    {
+      "check": "weak_signal: total DRC bound",
+      "passed": true
+    },
+    {
+      "check": "weak_signal: Shapley conservation",
+      "passed": true
+    },
+    {
+      "check": "weak_signal: permutation equivalence",
+      "passed": true
+    },
+    {
+      "check": "weak_signal: monotonic marginal attribution",
+      "passed": true
+    }
+  ],
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "statsmodels": "0.14.6"
+  }
+}

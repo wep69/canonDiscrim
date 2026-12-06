@@ -1,6 +1,7 @@
 ---
 title: "Understanding H, E, and whitening"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{Understanding H, E, and whitening}
   %\VignetteEngine{knitr::rmarkdown}
@@ -28,3 +29,49 @@ A^\mathsf{T} S_p A = I.
 \]
 
 That within-standardized scale is also the basis for the classical chi-square confidence circle for a group mean in retained canonical dimensions.
+
+## Observed and fitted matrices
+
+Observed E is a residual sum-of-products matrix; fitted E may be regularized. H refers to a chosen hypothesis, not necessarily the total variation explained by a model. A term fit retains the global total scatter separately. Use a common scaling convention before comparing heatmaps.
+
+```{r phase09-he, eval=FALSE}
+r <- cda(y=iris[,1:4],group=iris$Species,method="ridge",lambda=.2)
+cda_sscp(r)$observed
+cda_regularization(r)
+cda_matrix_plot(r,geometry="fitted")
+cda_plot_he(cda_he_geometry(r,geometry="fitted",whiten=TRUE))
+```
+
+The native HE ellipses depict H and E divided by the residual degrees of freedom. They are effect geometry, not tests of ellipse intersection.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 03: From observations to H, E and T
+
+![From observations to H, E and T. Conceptual diagram; not measured data. For a selected factorial term, H + E is not generally the full observed T. SSCP matrices are not covariances.](figures/infographics/09C_03.svg)
+
+Related API: `cda_sscp()`, `cda_matrix_diagnostics()`.
+
+### Infographic 08: Observed and fitted scatter must remain distinct
+
+![Observed and fitted scatter must remain distinct. Conceptual diagram; not measured data. A ridge or shrinkage fit changes the geometry. Conditioning-based tuning is not a predictive optimum.](figures/infographics/09C_08.svg)
+
+Related API: `cda_sscp()`, `cda_regularization()`, `cda_he_geometry()`.
+
+### Infographic 29: HE plots: effect geometry versus inference
+
+![HE plots: effect geometry versus inference. Conceptual diagram; not measured data. Native HE plots are descriptive; crossing the error boundary is not an automatically calibrated significance test.](figures/infographics/09C_29.svg)
+
+Related API: `cda_he_geometry()`, `cda_plot_he()`, `cda_plot_he3d()`, `cda_heplot()`.
+
+## Scientific context and sources
+
+Hypothesis-error displays provide a geometric interpretation of response covariation. [@friendly2006].
+
+## References
+
+::: {#refs}
+:::

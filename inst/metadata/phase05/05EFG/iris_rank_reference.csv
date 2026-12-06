@@ -1,0 +1,5 @@
+variable,method,point_estimate,point_rank,R,prob_top2,median_rank,rank_q025,rank_q975
+Sepal.Length,pillai_loss,0.0019850056636918634,4,499,0.026052104208416832,4.0,2,4
+Sepal.Width,pillai_loss,0.0804833611983713,1,499,0.8537074148296593,1.0,1,3
+Petal.Length,pillai_loss,0.029462789263764444,3,499,0.17835671342685372,3.0,2,4
+Petal.Width,pillai_loss,0.05940952112731823,2,499,0.9418837675350702,2.0,1,3

@@ -1,0 +1,22 @@
+{
+  "scope": "static documentation, call-name and delimiter checks only; R not executed",
+  "total": 1728,
+  "passed": 1728,
+  "failed": [],
+  "cases": 313,
+  "functions": 104,
+  "help_topics": 103,
+  "modes": {
+    "automatic": 264,
+    "conditional_dependency": 27,
+    "manual": 19,
+    "extended": 3
+  },
+  "manual_only_topics": [
+    "cda_commonality",
+    "cda_drc_subset",
+    "cda_importance_agreement",
+    "cda_subspace_importance",
+    "cda_suppression"
+  ]
+}

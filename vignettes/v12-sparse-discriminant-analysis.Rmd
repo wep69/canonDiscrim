@@ -1,6 +1,7 @@
 ---
 title: "Sparse discriminant analysis"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{Sparse discriminant analysis}
   %\VignetteEngine{knitr::rmarkdown}
@@ -21,3 +22,37 @@ coef(sp, type="raw")
 ```
 
 The sparse adapter uses `sparseLDA` and labels its geometry as sparse discriminant rather than pretending that its roots have the exact classical `E^{-1}H` inference. For feature ranking, compare sparse selection with CAT scores and bootstrap stability.
+
+## Sparse prediction is not sparse canonical inference
+
+The native sparse-centroid rule shrinks standardized class centroid differences. This does not solve a joint sparsity-constrained generalized eigenproblem. Predictive coefficients and zeroed centroid coordinates should not be interpreted as DRCs.
+
+```{r phase09-sparse, eval=FALSE}
+v <- cda_nested_validate(iris[,1:4],iris$Species,
+  candidates=list(list(method="sparse_centroid",threshold=.1),
+                  list(method="sparse_centroid",threshold=.4),
+                  list(method="ridge",lambda=.2)),outer=3,inner=2)
+v$summary
+```
+
+A comparison with a penalized discriminant method requires matched splits, tuning budgets and evaluation metrics.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 38: High-dimensional and alternative classifiers
+
+![High-dimensional and alternative classifiers. Conceptual diagram; not measured data. Classification performance does not imply classical DRC inference. All preprocessing must be learned on training data.](figures/infographics/09C_38.svg)
+
+Related API: `cda_highdim()`, `cda_predictive_fit()`, `cda_predictive_predict()`.
+
+## Scientific context and sources
+
+Penalized discriminant directions and direct sparse DA are distinct from marginal screening or centroid thresholding. [@wittentibshirani2011; @mai2012].
+
+## References
+
+::: {#refs}
+:::

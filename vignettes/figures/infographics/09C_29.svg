@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc"><title id="title">29. HE plots: effect geometry versus inference</title><desc id="desc">Native HE plots are descriptive; crossing the error boundary is not an automatically calibrated significance test. E ellipse: Error scatter divided by residual degrees of freedom on the common effect-size scale. H ellipse: Hypothesis scatter divided by the same divisor. Projection: Both shapes share coordinates, metric and scale.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#465E70"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="177" rx="0" fill="#13344B" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="14" height="177" rx="0" fill="#166D9C" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="start">SCIENTIFIC GRAPHICS</text>
+<text x="1375" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="end">canonDiscrim  /  29 of 40</text>
+<text x="65" y="101" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">HE plots: effect geometry versus inference</text>
+<text x="66" y="211" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#465E70" text-anchor="start">CONCEPTUAL DIAGRAM  •  compare interpretations</text>
+<rect x="66" y="242" width="664" height="420" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<text x="86" y="272" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#465E70" text-anchor="start">SCHEMATIC • not measured data</text>
+<rect x="752" y="242" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="242" width="6" height="128" rx="2" fill="#166D9C" stroke="none" stroke-width="1"/>
+<text x="769" y="269" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">E ellipse</text>
+<text x="769" y="297" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Error scatter divided by residual degrees of freedom on</text>
+<text x="769" y="320" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">the common effect-size scale.</text>
+<rect x="752" y="382" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="382" width="6" height="128" rx="2" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="769" y="409" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">H ellipse</text>
+<text x="769" y="437" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Hypothesis scatter divided by the same divisor.</text>
+<rect x="752" y="522" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="522" width="6" height="128" rx="2" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="769" y="549" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Projection</text>
+<text x="769" y="577" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Both shapes share coordinates, metric and scale.</text>
+<line x1="103" y1="467" x2="693" y2="467" stroke="#B6C9D2" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="398" y1="627" x2="398" y2="311" stroke="#B6C9D2" stroke-width="2" marker-end="url(#arr)"/>
+<ellipse cx="398" cy="467" rx="142" ry="83" transform="rotate(-18 398 467)" fill="none" stroke="#166D9C" stroke-width="4"/>
+<ellipse cx="398" cy="467" rx="242" ry="57" transform="rotate(-28 398 467)" fill="none" stroke="#127C78" stroke-width="4"/>
+<line x1="389" y1="467" x2="407" y2="467" stroke="#13344B" stroke-width="4"/>
+<line x1="398" y1="458" x2="398" y2="476" stroke="#13344B" stroke-width="4"/>
+<text x="505" y="527" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#166D9C" text-anchor="start">E: error</text>
+<text x="545" y="340" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#127C78" text-anchor="start">H: hypothesis</text>
+<text x="90" y="640" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#13344B" text-anchor="start">Same origin, axes and effect-size scale.</text>
+<rect x="66" y="690" width="1308" height="121" rx="10" fill="#E7F0F3" stroke="none" stroke-width="1"/>
+<text x="88" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#13344B" text-anchor="start">INTERPRETATION CHECK</text>
+<text x="88" y="752" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">Native HE plots are descriptive; crossing the error boundary is not an automatically calibrated</text>
+<text x="88" y="783" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">significance test.</text>
+<text x="66" y="845" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">R entry point: cda_he_geometry()</text>
+<text x="66" y="875" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#465E70" text-anchor="start">Basis: heplots comparison ledger; v03, v15</text>
+</svg>

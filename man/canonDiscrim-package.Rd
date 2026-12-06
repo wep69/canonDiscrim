@@ -24,11 +24,11 @@ cda_confidence_groups(fit, level = 0.95, method = "chi-square")
 
 }
 \author{
-\strong{Maintainer}: canonDiscrim Development Team \email{maintainer@example.org}
+\strong{Maintainer}: canonDiscrim Development Team \email{walterufpb@yahoo.com.br}
 
 Authors:
 \itemize{
-  \item canonDiscrim Development Team \email{maintainer@example.org}
+  \item canonDiscrim Development Team \email{walterufpb@yahoo.com.br}
 }
 
 }

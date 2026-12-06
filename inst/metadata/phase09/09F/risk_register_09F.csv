@@ -1,0 +1,71 @@
+id,description,status,verification
+V06-01,R graphics runtime and device compatibility,open,Windows testthat and visual inspection of rendered R files
+V06-02,Pointwise bootstrap coverage and selective missingness,open,Simulation coverage; do not infer significance from plot alone
+V06-03,Raw SSCP incomparable across variable units,mitigated,Default common diagonal scaling; raw warning
+V06-04,Observed T confused with selected or fitted H plus E,mitigated,Separate labels and matrix checks
+V06-05,Large multi-method panel labels and typography,open,Render selected panels and assess readability
+V06-06,BCa and simultaneous intervals not implemented,open,Retain phase 05 limitations
+V06-07,Heatmaps and rank plots interpreted as a common importance scale,mitigated,Separate units and native ranks; explicit captions
+V06-08,Native HE confused with evidence scaling,mitigated,Common residual-df scale and explicit descriptive labels; legacy unchanged
+V06-09,Artificial third canonical dimension,mitigated,Strict available-axis checks and response-space alternative
+V06-10,Degenerate scatter geometry or singular whitening,mitigated,PSD checks and rank-preserving path; singular whitening blocked
+V06-11,Region provenance mismatch,mitigated,Exact reference geometry check; older objects require regeneration
+V06-12,3D plotly runtime device and HTML export,open,Local plotly_build and rendered HTML inspection
+V06-13,Reference backend equivalence and evidence scaling,open,Compare classical reference on matched conventions; not implemented for native geometry
+V06-14,Interpretation of scaled correlation vectors as exact biplot,mitigated,Common explicit multiplier and distinct estimand
+V06-15,Interactive dropdown and tooltip runtime,open,plotly_build and browser acceptance test
+V06-16,Publication device and offline HTML compatibility,open,Inspect output and Pandoc availability locally
+V06-17,Rank recalculation after filtering,mitigated,Keep supplied native rank and explicit marker for undefined
+A07-01,Experimental independence and randomization cannot be inferred,open,Verify experimental protocol and unit IDs
+A07-02,Incomplete blocks or split plots analyzed as simple RCBD,mitigated,Strict complete cell check and scope warning
+A07-03,Type II and III confounded,mitigated,Explicit coding and term hypothesis; compare with car locally
+A07-04,Adjusted treatment centroids or random effects,open,Not implemented in this wrapper
+A07-05,Contrast level mapping and unequal dose spacing,mitigated,Named cell weights; actual dose scores; R execution pending
+A07-06,Equal-cell and proportional marginal means conflated,mitigated,Equal-cell target explicit; emmeans comparison pending
+A07-07,Canonical centroid uncertainty interpreted as response CI,mitigated,Projection descriptive; response intervals pointwise only
+A07-08,Invalid randomization for isolated factorial terms,mitigated,Global sharp null only; explicit user confirmation
+A07-09,Complex error strata and mixed designs,mitigated_in_scoped_designs_R_pending,"Balanced two/three strata, complete profiles, known GLS and separable random intercept implemented; general nonseparable mixed models and incomplete profiles remain open"
+A07-10,Null simulation and classical inference calibration,open,IID Gaussian assumptions; runtime and simulation size/power study pending
+A07-11,R prediction grid and contrasts interoperability,open,Compare with emmeans and car locally
+A07D-01,Wrong denominator for whole/sub/subsub effects,mitigated_R_pending,203 independent reference checks; execute R aov comparisons
+A07D-02,Dependence of repeated profiles; sphericity wrongly assumed,mitigated_R_pending,Expanded multivariate contrasts; common profile covariance and independent units required
+A07D-03,Estimated V treated as known,mitigated_R_pending,Block classical and Wishart when ratio estimated; restricted-null refits
+A07D-04,Variance ratio nonidentifiable or optimizer upper boundary,mitigated_R_pending,Residualized cluster eigenvalues; bounded search; inspect refit ledger and sensitivity
+A07D-05,"Nonseparable covariance, general random slopes/crossed effects",mitigated_scoped_R_pending,Independent nonseparable row kernels and per-component response covariance; general correlated coefficient blocks pending.
+A07D-06,Invalid permutation of isolated interactions or occasions,mitigated_R_pending,Only sharp-null factor-specific randomization with explicit protocol confirmation
+A07D-07,Block bootstrap mistaken for conditional fixed block inference,mitigated_R_pending,Population target confirmation; whole profiles or whole blocks; ledger
+A07D-08,Singular residual covariance in expanded repeated response space,mitigated_R_pending,Reject insufficient residual rank; no silent inverse
+A07D-09,Coverage and type I error across many scenarios,open,250 reference checks; 07D.5 factorial simulation still required.
+A07D-10,Moment covariance estimates may be indefinite,mitigated_R_pending,PSD flags; no truncation; not REML
+A07D-11,Mixing raw T and stratum H/E or invalid one-way inference,mitigated_R_pending,"Separate provenance, no global closure, guarded inference"
+A07D-12,"Irregular missing profiles, general mixed design, non-Gaussian inference",mitigated_scoped_R_pending,Irregular observed occasions and estimated OU range; partial response-cell missingness and nonignorable missingness not handled.
+A07D-13,New R runtime not executed,open,R unavailable; local runner supplied.
+A07D-14,Bootstrap contributions by axis in complex designs,open_coverage_pilot,Independent rank-one block DRC percentile pilot coverage 87%/89%; R alignment and coverage unvalidated.
+A07D-15,Dense nonseparable REML local optima or boundaries,open,"8/10 diagnostic parametric refits converged; failure ledger, p completion bounds and multiple starts. New independent pilot 40/40 convergence; 14 near-singular intercept estimates."
+A07D-16,Descriptive pseudo H/E mistaken for Wald decomposition,mitigated_R_pending,Explicit geometry metadata; separate Wald API and attribution provenance.
+A07D-17,Missing cells and informative dropout,open,Observed complete response rows only; ignorable missing occasions assumption.
+A07D-18,Temporal range confounded with nugget or intercept,mitigated_scoped_R_pending,Local projected derivative rank check and bounds; sensitivity and calibration pending.
+A07D-19,General random slope covariance and spatial estimation,open,Independent fixed row kernels only; no unrestricted joint random coefficient or fitted spatial range.
+A07D-20,Calibration not certified,open,Nested parametric null bootstrap and broader R simulation pending; pointwise percentile undercoverage observed.
+A08A-01,Low-rank ridge and supervised screening runtime,open_R_pending,Independent residual/dense comparisons; training-only feature selection and nested CV pending; not sparse joint optimization.
+A08B-01,Nested pipeline leakage and unit partitioning,mitigated_scoped_R_pending,Fit preprocessing on analysis rows; strict outer/inner isolation and failure gating; validate in R.
+A08B-02,Predictive performance chosen after outer comparison,open,Use selected_pipeline track or independent external test; no inference from fold SD.
+A08C-01,Alternative models and probability calibration,open_R_pending,"Five native predictive-only rules; no joint sparse optimization, full resistant covariance or calibrated probability claim."
+A08D-01,Shiny runtime and session behavior,open_R_pending,Manual Windows browser tests and optional app construction test; complex-design UI pending.
+A08E-01,Report runtime and confidential labels,open_R_pending,Summary-only bundle and staging checks; R rendering pending; legacy companion fit intentionally retained and may contain observations.
+A09A-01,External R backend parity,open_R_pending,Seven independent Python scenarios passed; direct R comparisons are prepared but not executed.
+A09B-01,Vignette executable examples and documentation render,open_R_pending,22 HTML reading previews and 9 prior SVG reference figures verified structurally; no R knitting or example execution.
+A09C-01,Confusion of conceptual figures with measured or R-executed outputs,mitigated,37 conceptual panels and 3 independent numerical reference panels explicitly labeled.
+A09C-02,SVG compatibility and reading-preview reflow,open_R_pending,"193 asset checks passed; actual R knitting, browser/device and assistive-technology testing remain pending."
+DOC09D-01,Help example runtime and optional dependencies not executed in R,open,Run isolated example runner; inspect per-topic logs and manually validate launch examples.
+DOC09D-02,Five advanced help topics lack original roxygen blocks; other existing source documentation may be incomplete,open,Do not run unrestricted roxygenize before full documentation reconciliation. Preserve current Rd files.
+DOC09D-03,"Short bootstrap examples demonstrate APIs, not coverage or scientific certification",mitigated,Read validity gates and pending coverage studies; no inferential certification.
+V09E-01,Official Rd2pdf and roxygen regeneration not executed; source companion is not official manual,open,Run validate_editorial_09E.R on disposable copy and compare official PDF
+V09E-02,Inherited 1991 Ringrose record unconfirmed; removed from active bibliography,mitigated,Historical ledger retained; verify original record separately if needed
+V09E-03,Actual authors and maintainer details not confirmed; placeholder email,open,"Obtain confirmed author order, ORCID and contact before CITATION or publication"
+V09E-04,Vignette HTML previews citeproc only; R chunks not evaluated,open,Render with R and run examples; compare citations and graphics
+V09E-05,Bibliographic metadata review is not systematic or full-text review,open,"Recheck sources, software versions and evidence scope at submission"
+V09F-01,R absent; command orchestration tested only in Python,open,Run full protocol under Windows 11; do not equate completed subprocess with scientific pass
+V09F-02,Historical version checks conflict with candidate,mitigated_R_pending,Three scripts accept explicit candidate version via environment
+V09F-03,Optional dependency or manual example skipped despite zero exit,open,Inspect internal ledgers and manual checklist
+V09F-04,Pilot calibration insufficient for release,open,Confirm ADEMP plan; resolve coverage before certification

@@ -20,14 +20,16 @@ complementary to, not replacements for, the multivariate analysis. Multiplicity
 adjustment is provided for the omnibus p-values.
 }
 \examples{
-fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-           data = iris)
-cda_univariate(fit)
+f <- cda(y=iris[,1:4],group=iris$Species)
+d <- cda_example_data("agro")
+a <- cda(treatment ~ .,data=d)
 
-# Variables sorted by F statistic
-u <- cda_univariate(fit)
-u[order(u$F, decreasing = TRUE), ]
+# Case cda_univariate-01: Holm-adjusted follow-up
+cda_univariate(f,p_adjust="holm")
 
-# Number of significant univariate tests
-sum(u$p_value < 0.05)
+# Case cda_univariate-02: Unadjusted descriptive follow-up
+cda_univariate(f,p_adjust="none")
+
+# Case cda_univariate-03: Bonferroni adjustment for simulated treatments
+cda_univariate(a,p_adjust="bonferroni")
 }

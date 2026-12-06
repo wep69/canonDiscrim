@@ -46,3 +46,51 @@
 - `cda_audit()` — methods, decisions, warnings, session, and capability audit trail.
 - `launch_cda_app()` — optional Shiny interface accepting a `cda_fit`; canonical-point selection is linked to a standardized original-variable profile.
 - `augment_cda()` — row-level canonical scores appended to the analysis data.
+
+## Phase 02A
+
+`cda_sscp(fit)` and `cda_matrix_diagnostics(fit, tol=1e-10)` separate empirical and fitted scatter and provide matrix diagnostics; one-way fits only.
+
+## 03B–03D point importance
+
+`cda_structure_table(fit, metric)`, `cda_potency(fit, metric, weighting)` and `cda_drc(fit, weighting)` return descriptive long tables. The historical total DRC definition is confirmed. The emitted method_id is now total_drc (formerly total_drc_candidate). Observed total scatter is the primary one-way metric; fitted regularized magnitudes and selected-term H+E are separately identified. Weighted parallel DRC is a separate descriptive summary. The transport schema is still a target for 03G, not a claim of compatibility with these intermediate tables.
+
+## 04ABC: coalition attribution
+
+- `cda_shapley()`: exact or Monte Carlo attribution for fixed H/E submatrices.
+- `cda_dominance()`: complete, conditional and general dominance with declared tolerance.
+- `cda_importance()`: optional `shapley` and `dominance` families, `coalition_criterion` and `max_exact` arguments. General dominance equals exact Shapley for identical criteria. MC intervals are computational, not sampling confidence intervals. See individual help pages.
+
+### Phase 05A
+
+`cda_bootstrap()` produces a reusable count plan and unaligned fits. See its help for design restrictions. `cda_stability()` is the legacy classical-only pipeline; its alignment will be revised in 05B.
+
+### Phase 05E–05G: ranking, selection and centroid regions
+
+- `cda_rank_stability()`: complete-block rank summaries and inclusive Top-k frequencies; use its column dictionary.
+- `cda_rank_agreement_bootstrap()`: paired Spearman/Kendall rank agreement; no independent corroboration claim.
+- `cda_stable_selection()`: Top-k, explicit threshold or eligible nonnegative cumulative allocation; descriptive selection, no FDR guarantee.
+- `cda_bootstrap_centroids()`: fixed original coordinate projection or jointly matched refitted axes, with distinct estimands.
+- `cda_centroid_regions()`: approximate empirical radial/covariance displacement regions, 2D/3D coordinates, validity and singularity diagnostics. No certified coverage or simultaneous inference.
+
+Legacy `cda_select(method="stability")` now standardizes coefficient RMS using fixed reference residual standard deviations. R execution and coverage simulation pending.
+
+### Complex agricultural design extension (0.6.0.9005)
+
+| Function | Supported estimand |
+|---|---|
+| `cda_agri_splitplot` | Balanced split plots, two H/E strata |
+| `cda_agri_splitsplit` | Balanced split-split plots, three H/E strata |
+| `cda_agri_repeated` | Complete multivariate repeated profiles |
+| `cda_agri_gls` | Known separable row covariance shape |
+| `cda_agri_mixed` | Separable random intercept, one estimated or known ratio |
+| `cda_agri_stratum_cda` | Descriptive CDA of a selected stratum |
+| `cda_agri_stratum_test` | Correct-stratum parametric or sharp-null simulation |
+| `cda_agri_strata_bootstrap` | Complete profiles or whole blocks, explicit sampling target |
+
+The new `cda_agri_strata` class is not an ordinary one-way fit. See each help file and phase07/07D_extension metadata for scope and validation limits.
+
+
+## Phase 09E editorial checkpoint
+
+See `inst/metadata/phase09/09E/` for bibliography, documentation audit, cheatsheet source and editorial gates. All 104 exports and 313 documented cases are preserved; R execution is pending.

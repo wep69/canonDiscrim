@@ -16,20 +16,23 @@
 #' @return A `cda_comparison` object.
 #' @export
 #' @examples
-#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'#'            data = iris)
-#'#' cmp <- cda_compare(fit, methods = c("classical", "ridge"))
-#'#' print(cmp)
-#'#'
-#'#' # Comparison includes geometry, stability, and predictive metrics
-#'#' names(cmp)
-#'#'
-#'#' # Number of methods compared
-#'#' nrow(cmp$summary)
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' d <- cda_example_data("agro")
+#' a <- cda(treatment ~ .,data=d)
+#'
+#' # Case cda_compare-01: Compare native geometry only
+#' cda_compare(f,methods=c("classical","ridge","shrinkage"),validate=FALSE)$geometry_summary
+#'
+#' # Case cda_compare-02: Predictive comparison on the same original features
+#' if (requireNamespace("MASS",quietly=TRUE)) cda_compare(f,methods=c("lda","qda"),v=3,seed=7)$predictive_summary
+#'
+#' # Case cda_compare-03: Compare agricultural geometries; report status
+#' cda_compare(a,methods=c("classical","ridge"),validate=FALSE)$status
 cda_compare <- function(fit,
                         methods = c("classical", "ridge", "shrinkage", "resistant", "sparse", "lda"),
                         validate = TRUE, v = 5L, seed = 1234, ...) {
   stopifnot(inherits(fit, "cda_fit"))
+  .require_unweighted(fit, "cda_compare")
   geom_methods <- intersect(methods, c("classical", "ridge", "shrinkage", "resistant", "sparse"))
   pred_map <- c(lda = "lda", qda = "qda", rda = "rda", sda_shrinkage = "shrinkage",
                 highdim = "highdim", mixture = "mixture")

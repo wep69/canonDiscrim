@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc"><title id="title">03. From observations to H, E and T</title><desc id="desc">For a selected factorial term, H + E is not generally the full observed T. SSCP matrices are not covariances. H: hypothesis: Scatter of group means around the grand mean, weighted by group size. E: error: Scatter of observations around their own group means. T: total: For a one-way fit, observed T = H + E.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#465E70"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="177" rx="0" fill="#13344B" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="14" height="177" rx="0" fill="#166D9C" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="start">FOUNDATIONS</text>
+<text x="1375" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="end">canonDiscrim  /  03 of 40</text>
+<text x="65" y="101" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">From observations to H, E and T</text>
+<text x="66" y="211" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#465E70" text-anchor="start">CONCEPTUAL DIAGRAM  •  organize the statistical relationships</text>
+<rect x="66" y="242" width="664" height="420" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<text x="86" y="272" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#465E70" text-anchor="start">SCHEMATIC • not measured data</text>
+<rect x="752" y="242" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="242" width="6" height="128" rx="2" fill="#166D9C" stroke="none" stroke-width="1"/>
+<text x="769" y="269" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">H: hypothesis</text>
+<text x="769" y="297" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Scatter of group means around the grand mean, weighted</text>
+<text x="769" y="320" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">by group size.</text>
+<rect x="752" y="382" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="382" width="6" height="128" rx="2" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="769" y="409" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">E: error</text>
+<text x="769" y="437" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Scatter of observations around their own group means.</text>
+<rect x="752" y="522" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="522" width="6" height="128" rx="2" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="769" y="549" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">T: total</text>
+<text x="769" y="577" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">For a one-way fit, observed T = H + E.</text>
+<line x1="378" y1="456" x2="396" y2="456" stroke="#13344B" stroke-width="4"/>
+<line x1="387" y1="447" x2="387" y2="465" stroke="#13344B" stroke-width="4"/>
+<text x="397" y="482" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#13344B" text-anchor="start">grand mean</text>
+<ellipse cx="200" cy="359" rx="85" ry="42" transform="rotate(0 200 359)" fill="none" stroke="#127C78" stroke-width="4"/>
+<line x1="191" y1="359" x2="209" y2="359" stroke="#127C78" stroke-width="4"/>
+<line x1="200" y1="350" x2="200" y2="368" stroke="#127C78" stroke-width="4"/>
+<line x1="387" y1="456" x2="200" y2="359" stroke="#127C78" stroke-width="3" marker-end="url(#arr)"/>
+<circle cx="140" cy="351" r="6" fill="#127C78"/>
+<circle cx="165" cy="377" r="6" fill="#127C78"/>
+<circle cx="235" cy="343" r="6" fill="#127C78"/>
+<circle cx="265" cy="367" r="6" fill="#127C78"/>
+<line x1="265" y1="367" x2="200" y2="359" stroke="#127C78" stroke-width="2" marker-end="url(#arr)"/>
+<ellipse cx="561" cy="367" rx="85" ry="42" transform="rotate(0 561 367)" fill="none" stroke="#166D9C" stroke-width="4"/>
+<line x1="552" y1="367" x2="570" y2="367" stroke="#166D9C" stroke-width="4"/>
+<line x1="561" y1="358" x2="561" y2="376" stroke="#166D9C" stroke-width="4"/>
+<line x1="387" y1="456" x2="561" y2="367" stroke="#166D9C" stroke-width="3" marker-end="url(#arr)"/>
+<circle cx="501" cy="359" r="6" fill="#166D9C"/>
+<circle cx="526" cy="385" r="6" fill="#166D9C"/>
+<circle cx="596" cy="351" r="6" fill="#166D9C"/>
+<circle cx="626" cy="375" r="6" fill="#166D9C"/>
+<line x1="626" y1="375" x2="561" y2="367" stroke="#166D9C" stroke-width="2" marker-end="url(#arr)"/>
+<ellipse cx="391" cy="571" rx="85" ry="42" transform="rotate(0 391 571)" fill="none" stroke="#705297" stroke-width="4"/>
+<line x1="382" y1="571" x2="400" y2="571" stroke="#705297" stroke-width="4"/>
+<line x1="391" y1="562" x2="391" y2="580" stroke="#705297" stroke-width="4"/>
+<line x1="387" y1="456" x2="391" y2="571" stroke="#705297" stroke-width="3" marker-end="url(#arr)"/>
+<circle cx="331" cy="563" r="6" fill="#705297"/>
+<circle cx="356" cy="589" r="6" fill="#705297"/>
+<circle cx="426" cy="555" r="6" fill="#705297"/>
+<circle cx="456" cy="579" r="6" fill="#705297"/>
+<line x1="456" y1="579" x2="391" y2="571" stroke="#705297" stroke-width="2" marker-end="url(#arr)"/>
+<text x="86" y="626" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">H: mean differences  •  E: within-group differences</text>
+<rect x="66" y="690" width="1308" height="121" rx="10" fill="#E7F0F3" stroke="none" stroke-width="1"/>
+<text x="88" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#13344B" text-anchor="start">INTERPRETATION CHECK</text>
+<text x="88" y="752" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">For a selected factorial term, H + E is not generally the full observed T. SSCP matrices are not</text>
+<text x="88" y="783" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">covariances.</text>
+<text x="66" y="845" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">R entry point: cda_sscp()</text>
+<text x="66" y="875" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#465E70" text-anchor="start">Basis: v03, v20</text>
+</svg>

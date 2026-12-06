@@ -1,0 +1,15 @@
+# 03D | Discriminant ratio coefficients (partial acceptance)
+
+New function `cda_drc()` computes a signed parallel ratio for each retained axis. Formula: q_jk = a_jk (E_fit a_k)_j / (a_k' E_fit a_k). For valid generalized eigenvectors this is also the ratio in selected H; for classical one-way CDA it agrees with consistently normalized total scatter ratios. These identities are checked, not imposed by forcing sums. Negative ratios remain negative. They can indicate collinearity or suppression but cannot establish a suppressor independently. Regularized and adjusted-hypothesis ratios are descriptive extensions. A weighted average or partial sum of parallel ratios is reported separately as `weighted_parallel_drc`, using declared retained/global weights. It is not the historical total DRC.
+
+`total_drc_candidate` is the nonnegative magnitude |a_jk| sqrt((H+E_fit)_jj / (a_k'(H+E_fit)a_k)). It is dimensionless, not necessarily <=1, and is not normalized across variables. It is deliberately marked provisional. The original Thomas and Zumbo (1996) full-text definition of total DRC was not available for direct confirmation. Secondary sources are not fully consistent in the displayed formula (Sajobi and Lix Eq. 6 uses a variance term where a standard deviation would preserve unit invariance); no silent correction is claimed. This research gate remains open. The 25-method design registry retains the historical total DRC as a research gate; provisional and aggregate output labels are not part of the finalized 03G transport schema.
+
+## Sources actually consulted
+
+- Thomas (1992), Interpreting discriminant functions: a data analytic approach. https://doi.org/10.1207/s15327906mbr2703_3 (indexed abstract).
+- Thomas and Zumbo (1996), Using a measure of variable importance to investigate the standardization of discriminant coefficients. https://doi.org/10.3102/10769986021002110 (abstract; full equation not verified).
+- Statistics Canada, Proceedings of Symposium 95, section 3.6, Eq. 4 and Table 3, https://publications.gc.ca/collections/collection_2017/statcan/CS11-522-1995-eng.pdf (text accessible; screenshot blocked). The independent script checks the rounded numerical products shown in Table 3, not a reconstruction of the original data.
+- Sajobi and Lix, Robust Measures of Variable Importance for Multivariate Group Designs, https://jmasm.com/index.php/jmasm/article/download/929/929/2683 (pp. 102–103, Eqs. 4 and 6 inspected, including page screenshots).
+- Warne (2014), A primer on MANOVA for behavioral scientists, https://robertbubb.weebly.com/uploads/1/2/2/7/12278489/warne_2014.pdf (indexed text and displayed equations; screenshot inaccessible). Secondary treatment, not a replacement for original Equation 21.
+
+The reference script checks parallel E/H equivalence, classical E/T equivalence, conservation, sign invariance, scaling, frequency replication, negative components, regularized and adjusted H/E geometries. The new R function is unexecuted in this environment. Historical total DRC and bootstrap remain pending. Phase 03D is partially implemented, not fully accepted.

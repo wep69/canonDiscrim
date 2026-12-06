@@ -22,10 +22,19 @@
 #' @param separation Mean-separation multiplier.
 #' @param seed Reproducibility seed.
 #' @return A data frame with factor `group` and numeric variables `x1`, ... .
-#' @examples
-#' dat <- simulate_cda("balanced", n_per_group=20, groups=3, p=4, seed=1)
-#' fit <- cda(group ~ ., data=dat)
 #' @export
+#' @examples
+#' # Case simulate_cda-01: Balanced three-group data
+#' d <- simulate_cda("balanced",n_per_group=20,groups=3,p=4,seed=1)
+#' summary(cda(group ~ .,data=d))
+#'
+#' # Case simulate_cda-02: Unequal sample sizes
+#' d <- simulate_cda("unbalanced",n_per_group=c(12,20,30),p=4,seed=2)
+#' table(d$group)
+#'
+#' # Case simulate_cda-03: More variables than rows
+#' d <- simulate_cda("highdim",n_per_group=8,p=40,seed=3)
+#' dim(d)
 simulate_cda <- function(scenario=c("balanced","heterocov","overlap","separated","collinear","highdim",
                                     "outliers","heavy_tail","irrelevant","sparse","unbalanced","multimodal"),
                          n_per_group=30, groups=3, p=5, separation=1.5, seed=1234) {
@@ -82,21 +91,18 @@ simulate_cda <- function(scenario=c("balanced","heterocov","overlap","separated"
 #' @return A structured list with equations, numerical objects, and teaching notes.
 #' @export
 #' @examples
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' \dontrun{
-#'   explain_cda(fit)
-#' }
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' d <- cda_example_data("agro")
+#' a <- cda(treatment ~ .,data=d)
 #'
-#' # Stages: group means, H and E, whitening, eigenstructure, scores
-#' \dontrun{
-#'   explain_cda(fit)
-#' }
+#' # Case explain_cda-01: Inspect pooled residual matrix teaching step
+#' explain_cda(f,step="E")
 #'
-#' # Teaching output for classroom use
-#' \dontrun{
-#'   explain_cda(fit)
-#' }
+#' # Case explain_cda-02: Inspect eigenstructure on simulated treatments
+#' explain_cda(a,step="eigen")
+#'
+#' # Case explain_cda-03: All teaching steps with alternative circle level
+#' names(explain_cda(f,step="all",level=.9))
 explain_cda <- function(fit, step=c("all","means","E","H","whitening","eigen","scores","circles"),
                         dims=c(1,2), level=0.95) {
   stopifnot(inherits(fit,"cda_fit")); step <- match.arg(step)

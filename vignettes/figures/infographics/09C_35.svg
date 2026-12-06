@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc"><title id="title">35. Split-split plot: three distinct error strata</title><desc id="desc">Each hypothesis must use the error at its randomization level. Do not pool the denominators by convenience. Whole plot: A uses the whole-plot error. Subplot: B and A × B use the subplot error. Sub-subplot: C, A × C, B × C and A × B × C use the final error. Audit: Check complete balance, randomization and SSCP closure.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#465E70"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="177" rx="0" fill="#13344B" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="14" height="177" rx="0" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="start">EXPERIMENTAL DESIGN</text>
+<text x="1375" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="end">canonDiscrim  /  35 of 40</text>
+<text x="65" y="101" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">Split-split plot: three distinct error strata</text>
+<text x="66" y="211" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#465E70" text-anchor="start">CONCEPTUAL DIAGRAM  •  organize the statistical relationships</text>
+<rect x="66" y="242" width="664" height="420" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<text x="86" y="272" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#465E70" text-anchor="start">SCHEMATIC • not measured data</text>
+<rect x="752" y="242" width="622" height="100" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="242" width="6" height="100" rx="2" fill="#166D9C" stroke="none" stroke-width="1"/>
+<text x="769" y="269" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Whole plot</text>
+<text x="769" y="297" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">A uses the whole-plot error.</text>
+<rect x="752" y="354" width="622" height="100" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="354" width="6" height="100" rx="2" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="769" y="381" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Subplot</text>
+<text x="769" y="409" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">B and A × B use the subplot error.</text>
+<rect x="752" y="466" width="622" height="100" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="466" width="6" height="100" rx="2" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="769" y="493" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Sub-subplot</text>
+<text x="769" y="521" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">C, A × C, B × C and A × B × C use the final error.</text>
+<rect x="752" y="578" width="622" height="100" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="578" width="6" height="100" rx="2" fill="#92600C" stroke="none" stroke-width="1"/>
+<text x="769" y="605" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Audit</text>
+<text x="769" y="633" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Check complete balance, randomization and SSCP</text>
+<text x="769" y="656" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">closure.</text>
+<rect x="94" y="312" width="608" height="280" rx="12" fill="#EDF4F4" stroke="#127C78" stroke-width="2"/>
+<text x="112" y="341" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#127C78" text-anchor="start">One illustrative block</text>
+<rect x="111" y="355" width="278" height="216" rx="9" fill="#FFFFFF" stroke="#166D9C" stroke-width="2"/>
+<text x="123" y="383" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#166D9C" text-anchor="start">Whole plot A1</text>
+<rect x="121" y="400" width="258" height="67" rx="4" fill="#E6F0F4" stroke="#B6C9D2" stroke-width="1"/>
+<text x="131" y="428" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">B1</text>
+<rect x="186" y="409" width="85" height="48" rx="4" fill="#EEE7F5" stroke="#705297" stroke-width="1"/>
+<text x="228" y="439" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#705297" text-anchor="middle">C1</text>
+<rect x="279" y="409" width="85" height="48" rx="4" fill="#EEE7F5" stroke="#705297" stroke-width="1"/>
+<text x="321" y="439" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#705297" text-anchor="middle">C2</text>
+<rect x="121" y="478" width="258" height="67" rx="4" fill="#E6F0F4" stroke="#B6C9D2" stroke-width="1"/>
+<text x="131" y="506" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">B2</text>
+<rect x="186" y="487" width="85" height="48" rx="4" fill="#EEE7F5" stroke="#705297" stroke-width="1"/>
+<text x="228" y="517" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#705297" text-anchor="middle">C1</text>
+<rect x="279" y="487" width="85" height="48" rx="4" fill="#EEE7F5" stroke="#705297" stroke-width="1"/>
+<text x="321" y="517" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#705297" text-anchor="middle">C2</text>
+<rect x="407" y="355" width="278" height="216" rx="9" fill="#FFFFFF" stroke="#166D9C" stroke-width="2"/>
+<text x="419" y="383" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#166D9C" text-anchor="start">Whole plot A2</text>
+<rect x="417" y="400" width="258" height="67" rx="4" fill="#E6F0F4" stroke="#B6C9D2" stroke-width="1"/>
+<text x="427" y="428" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">B1</text>
+<rect x="482" y="409" width="85" height="48" rx="4" fill="#EEE7F5" stroke="#705297" stroke-width="1"/>
+<text x="524" y="439" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#705297" text-anchor="middle">C1</text>
+<rect x="575" y="409" width="85" height="48" rx="4" fill="#EEE7F5" stroke="#705297" stroke-width="1"/>
+<text x="617" y="439" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#705297" text-anchor="middle">C2</text>
+<rect x="417" y="478" width="258" height="67" rx="4" fill="#E6F0F4" stroke="#B6C9D2" stroke-width="1"/>
+<text x="427" y="506" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">B2</text>
+<rect x="482" y="487" width="85" height="48" rx="4" fill="#EEE7F5" stroke="#705297" stroke-width="1"/>
+<text x="524" y="517" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#705297" text-anchor="middle">C1</text>
+<rect x="575" y="487" width="85" height="48" rx="4" fill="#EEE7F5" stroke="#705297" stroke-width="1"/>
+<text x="617" y="517" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#705297" text-anchor="middle">C2</text>
+<text x="86" y="618" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#465E70" text-anchor="start">Randomization occurs at each nested level; replicate whole</text>
+<text x="86" y="643" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#465E70" text-anchor="start">units, not individual response rows.</text>
+<rect x="66" y="690" width="1308" height="121" rx="10" fill="#E7F0F3" stroke="none" stroke-width="1"/>
+<text x="88" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#13344B" text-anchor="start">INTERPRETATION CHECK</text>
+<text x="88" y="752" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">Each hypothesis must use the error at its randomization level. Do not pool the denominators by</text>
+<text x="88" y="783" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">convenience.</text>
+<text x="66" y="845" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">R entry point: cda_agri_splitsplit()</text>
+<text x="66" y="875" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#465E70" text-anchor="start">Basis: v22; phase 07D.1</text>
+</svg>

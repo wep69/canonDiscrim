@@ -7,10 +7,16 @@
 #'
 #' @param name One of `"balanced"`, `"heterocov"`, `"outliers"`, `"highdim"`, or `"agro"`.
 #' @return A data frame.
-#' @examples
-#' dat <- cda_example_data("agro")
-#' fit <- cda(treatment ~ ., data=dat)
 #' @export
+#' @examples
+#' # Case cda_example_data-01: Frozen balanced simulated groups
+#' head(cda_example_data("balanced"))
+#'
+#' # Case cda_example_data-02: Heterogeneous covariance scenario
+#' head(cda_example_data("heterocov"))
+#'
+#' # Case cda_example_data-03: Simulated agronomic responses
+#' head(cda_example_data("agro"))
 cda_example_data <- function(name=c("balanced","heterocov","outliers","highdim","agro")) {
   name <- match.arg(name)
   file <- paste0("cda_",name,".csv")

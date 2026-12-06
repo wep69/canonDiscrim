@@ -1,0 +1,347 @@
+{
+  "scope": "contract consistency and synthetic transport fixtures only",
+  "passed": 85,
+  "total": 85,
+  "checks": [
+    {
+      "check": "unique exports match current registry",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_term",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_manova",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_dimensions",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_eigen",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_example_data",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_structure",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_scores",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_centroids",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_distances",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_matrices",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_univariate",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_diagnose",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_test_dimensions",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_stability",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_subspace_stability",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_confidence_circles",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_confidence_groups",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_pairwise_centroid_tests",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_classify",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_validate",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_select",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_compare",
+      "pass": true
+    },
+    {
+      "check": "source definition: plot_interactive",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_tour",
+      "pass": true
+    },
+    {
+      "check": "source definition: explain_cda",
+      "pass": true
+    },
+    {
+      "check": "source definition: simulate_cda",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_report",
+      "pass": true
+    },
+    {
+      "check": "source definition: compare_sas_candisc",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_audit",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_capabilities",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_heplot",
+      "pass": true
+    },
+    {
+      "check": "source definition: launch_cda_app",
+      "pass": true
+    },
+    {
+      "check": "source definition: augment_cda",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_sscp",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_matrix_diagnostics",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_spectral",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_regularization",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_contrast",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_coefficients",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_structure_table",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_potency",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_drc",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_mahalanobis",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_singh",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_discrimination_loss",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_importance",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_importance_compare",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_shapley",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_dominance",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_commonality",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_subspace_importance",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_drc_subset",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_suppression",
+      "pass": true
+    },
+    {
+      "check": "source definition: cda_importance_agreement",
+      "pass": true
+    },
+    {
+      "check": "all seven scientific contracts mapped",
+      "pass": true
+    },
+    {
+      "check": "25 baseline methods plus two operational extensions",
+      "pass": true
+    },
+    {
+      "check": "schema matches registry methods",
+      "pass": true
+    },
+    {
+      "check": "nine distinct capability routes",
+      "pass": true
+    },
+    {
+      "check": "classical Bartlett excluded: classical_analytic_weights",
+      "pass": true
+    },
+    {
+      "check": "classical Bartlett excluded: ridge",
+      "pass": true
+    },
+    {
+      "check": "classical Bartlett excluded: shrinkage",
+      "pass": true
+    },
+    {
+      "check": "classical Bartlett excluded: resistant",
+      "pass": true
+    },
+    {
+      "check": "classical Bartlett excluded: sparse",
+      "pass": true
+    },
+    {
+      "check": "classical Bartlett excluded: predictive_only",
+      "pass": true
+    },
+    {
+      "check": "13 distinct object fields",
+      "pass": true
+    },
+    {
+      "check": "advanced research candidates explicitly pending R validation",
+      "pass": true
+    },
+    {
+      "check": "DRC original definition confirmed; legacy ID retired",
+      "pass": true
+    },
+    {
+      "check": "coalition methods implemented as candidates",
+      "pass": true
+    },
+    {
+      "check": "valid synthetic fixture 1",
+      "pass": true
+    },
+    {
+      "check": "valid synthetic fixture 2",
+      "pass": true
+    },
+    {
+      "check": "valid synthetic fixture 3",
+      "pass": true
+    },
+    {
+      "check": "reject: unknown method",
+      "pass": true
+    },
+    {
+      "check": "reject: undefined estimate non-null",
+      "pass": true
+    },
+    {
+      "check": "reject: undefined without reason",
+      "pass": true
+    },
+    {
+      "check": "reject: missing axis",
+      "pass": true
+    },
+    {
+      "check": "reject: reversed interval",
+      "pass": true
+    },
+    {
+      "check": "reject: too many valid replicates",
+      "pass": true
+    },
+    {
+      "check": "reject: one interval endpoint",
+      "pass": true
+    },
+    {
+      "check": "reject: interval without level",
+      "pass": true
+    },
+    {
+      "check": "reject: interval from one replicate",
+      "pass": true
+    },
+    {
+      "check": "reject: bootstrap counts without ID",
+      "pass": true
+    },
+    {
+      "check": "reject: pair missing ID",
+      "pass": true
+    },
+    {
+      "check": "reject: unexpected field",
+      "pass": true
+    }
+  ]
+}

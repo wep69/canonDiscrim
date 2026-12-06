@@ -39,18 +39,19 @@ A \code{cda_selection} object.
 Provides interpretation-oriented structure ranking, shrinkage CAT-score ranking,
 greedy forward selection on Wilks' lambda, and bootstrap-stability ranking.
 Selection for predictive use must be repeated inside resampling; this function
-does not convert a full-data ranking into unbiased predictive evidence.
+does not convert a full-data ranking into unbiased predictive evidence. Since 0.5.0, the legacy stability score uses fixed reference residual standard deviations and jointly identified draws, not raw coefficient magnitudes. Use \code{cda_stable_selection} for gated selection frequencies.
 }
 \examples{
-fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-           data = iris)
-cda_select(fit, method = "structure")
+f <- cda(y=iris[,1:4],group=iris$Species)
+d <- cda_example_data("agro")
+a <- cda(treatment ~ .,data=d)
 
-# Greedy forward selection on Wilks' lambda
-cda_select(fit, method = "stepwise")
+# Case cda_select-01: Rank total squared pooled structure; top two
+cda_select(f,"structure",top=2)$ranking
 
-# Every method ranks Petal.Length first for iris
-s1 <- cda_select(fit, method = "structure")
-s2 <- cda_select(fit, method = "stepwise")
-s1$variable[1] == s2$variable[1]
+# Case cda_select-02: Legacy greedy forward criterion; descriptive
+cda_select(a,"stepwise",top=3)$selected
+
+# Case cda_select-03: Reference-standardized bootstrap RMS; not predictive selection
+cda_select(f,"stability",top=2,R=30,seed=12)$ranking
 }

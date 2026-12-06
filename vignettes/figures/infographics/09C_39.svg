@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc"><title id="title">39. Nested validation: keep evaluation untouched</title><desc id="desc">The no-signal reference demonstrates selection bias. This is a simulated example, not a universal accuracy gain. Outer fold: Reserve evaluation units before any preprocessing. Inner folds: Tune and screen only inside the training portion. Evaluate: Predict the untouched outer fold; retain all failures and choices.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#465E70"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="177" rx="0" fill="#13344B" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="14" height="177" rx="0" fill="#92600C" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="start">MODERN PREDICTION</text>
+<text x="1375" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="end">canonDiscrim  /  39 of 40</text>
+<text x="65" y="101" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">Nested validation: keep evaluation untouched</text>
+<text x="66" y="225" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#13344B" text-anchor="start">Outer evaluation → inner training-only screen/tune → untouched prediction</text>
+<rect x="66" y="259" width="420" height="194" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="66" y="259" width="8" height="194" rx="4" fill="#166D9C" stroke="none" stroke-width="1"/>
+<text x="89" y="287" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#166D9C" text-anchor="start">01</text>
+<text x="89" y="324" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Outer fold</text>
+<text x="89" y="364" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Reserve evaluation units before</text>
+<text x="89" y="395" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">any preprocessing.</text>
+<rect x="510" y="259" width="420" height="194" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="510" y="259" width="8" height="194" rx="4" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="533" y="287" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#127C78" text-anchor="start">02</text>
+<text x="533" y="324" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Inner folds</text>
+<text x="533" y="364" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Tune and screen only inside the</text>
+<text x="533" y="395" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">training portion.</text>
+<rect x="954" y="259" width="420" height="194" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="954" y="259" width="8" height="194" rx="4" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="977" y="287" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#705297" text-anchor="start">03</text>
+<text x="977" y="324" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Evaluate</text>
+<text x="977" y="364" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Predict the untouched outer</text>
+<text x="977" y="395" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">fold; retain all failures and</text>
+<text x="977" y="426" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">choices.</text>
+<line x1="486" y1="351" x2="509" y2="351" stroke="#465E70" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="930" y1="351" x2="953" y2="351" stroke="#465E70" stroke-width="2" marker-end="url(#arr)"/>
+<text x="66" y="484" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#465E70" text-anchor="start">No-signal simulation • 30 datasets • mean held-out accuracy</text>
+<text x="66" y="547" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#20374A" text-anchor="start">Screen before split</text>
+<rect x="425" y="520" width="872" height="36" rx="4" fill="#E1E9ED" stroke="none" stroke-width="1"/>
+<rect x="425" y="520" width="639.4666666666667" height="36" rx="4" fill="#A14043" stroke="none" stroke-width="1"/>
+<text x="1055.4666666666667" y="546" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="end">73.3%</text>
+<text x="66" y="608" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#20374A" text-anchor="start">Training-only screen</text>
+<rect x="425" y="581" width="872" height="36" rx="4" fill="#E1E9ED" stroke="none" stroke-width="1"/>
+<rect x="425" y="581" width="417.1066666666667" height="36" rx="4" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="833.1066666666667" y="607" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="end">47.8%</text>
+<text x="425" y="665" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#465E70" text-anchor="middle">0%</text>
+<text x="643.0" y="665" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#465E70" text-anchor="middle">25%</text>
+<text x="861.0" y="665" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#465E70" text-anchor="middle">50%</text>
+<text x="1079.0" y="665" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#465E70" text-anchor="middle">75%</text>
+<text x="1297" y="665" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#465E70" text-anchor="middle">100%</text>
+<rect x="66" y="690" width="1308" height="121" rx="10" fill="#E7F0F3" stroke="none" stroke-width="1"/>
+<text x="88" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#13344B" text-anchor="start">INTERPRETATION CHECK</text>
+<text x="88" y="752" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">The no-signal reference demonstrates selection bias. This is a simulated example, not a universal</text>
+<text x="88" y="783" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">accuracy gain.</text>
+<text x="66" y="845" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">R entry point: cda_nested_validate()</text>
+<text x="66" y="875" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#465E70" text-anchor="start">Basis: Varma &amp; Simon (2006); 08BCD leakage_reference.csv</text>
+</svg>

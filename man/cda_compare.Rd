@@ -36,14 +36,16 @@ available. No automatic winner is chosen solely from accuracy, AIC, or a single
 diagnostic.
 }
 \examples{
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' cmp <- cda_compare(fit, methods = c("classical", "ridge"))
-#' print(cmp)
-#'
-#' # Comparison includes geometry, stability, and predictive metrics
-#' names(cmp)
-#'
-#' # Number of methods compared
-#' nrow(cmp$summary)
+f <- cda(y=iris[,1:4],group=iris$Species)
+d <- cda_example_data("agro")
+a <- cda(treatment ~ .,data=d)
+
+# Case cda_compare-01: Compare native geometry only
+cda_compare(f,methods=c("classical","ridge","shrinkage"),validate=FALSE)$geometry_summary
+
+# Case cda_compare-02: Predictive comparison on the same original features
+if (requireNamespace("MASS",quietly=TRUE)) cda_compare(f,methods=c("lda","qda"),v=3,seed=7)$predictive_summary
+
+# Case cda_compare-03: Compare agricultural geometries; report status
+cda_compare(a,methods=c("classical","ridge"),validate=FALSE)$status
 }

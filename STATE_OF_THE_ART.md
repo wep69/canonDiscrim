@@ -1,6 +1,6 @@
 # State of the Art and Gap Analysis
 
-**Search/update date:** 2026-08-14
+**Original search date:** 2026-08-14. **Selected metadata rechecked:** 2026-12-05 (phase 09E).
 
 ## Classical and generalized canonical analysis
 
@@ -16,7 +16,7 @@ Within the ecosystem reviewed through the date above, the practical gap is integ
 
 ## Confidence regions
 
-Krzanowski (1989) demonstrated that traditional confidence circles on canonical variate plots ignore sampling variability of the estimated axes and can have inaccurate probability content. Ringrose and Krzanowski (1991) investigated canonical confidence-region performance by Monte Carlo simulation. `canonDiscrim` therefore implements the conventional within-standardized chi-square circle because it remains useful and was explicitly requested for treatment visualization, but labels it **conditional**. It also provides a bootstrap-radius sensitivity display based on aligned full refits. Circle-overlap letters are descriptive graphical groupings, not formal multiple-comparison decisions.
+Krzanowski (1989) demonstrated that traditional confidence circles on canonical variate plots ignore sampling variability of the estimated axes and can have inaccurate probability content. Ringrose (1996) compared alternative theoretical and bootstrap regions by simulation (https://doi.org/10.1093/biomet/83.3.575). `canonDiscrim` therefore implements the conventional within-standardized chi-square circle because it remains useful and was explicitly requested for treatment visualization, but labels it **conditional**. It also provides a bootstrap-radius sensitivity display based on aligned full refits. Circle-overlap letters are descriptive graphical groupings, not formal multiple-comparison decisions.
 
 ## Primary software sources reviewed
 

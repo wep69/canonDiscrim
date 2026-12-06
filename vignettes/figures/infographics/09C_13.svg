@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc"><title id="title">13. Total DRC: component length, not a share</title><desc id="desc">Total DRC is nonnegative, can exceed one and need not sum to one. It is not a second percentage allocation. Parallel: Signed projected component length divided by score length. Total: Absolute component length divided by score length. Subsets: Parallel sums across traits; Total needs the joint component vector length.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#465E70"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="177" rx="0" fill="#13344B" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="14" height="177" rx="0" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="start">VARIABLE ATTRIBUTION</text>
+<text x="1375" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="end">canonDiscrim  /  13 of 40</text>
+<text x="65" y="101" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">Total DRC: component length, not a share</text>
+<text x="66" y="211" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#465E70" text-anchor="start">CONCEPTUAL DIAGRAM  •  compare interpretations</text>
+<rect x="66" y="242" width="664" height="420" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<text x="86" y="272" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#465E70" text-anchor="start">SCHEMATIC • not measured data</text>
+<rect x="752" y="242" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="242" width="6" height="128" rx="2" fill="#166D9C" stroke="none" stroke-width="1"/>
+<text x="769" y="269" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Parallel</text>
+<text x="769" y="297" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Signed projected component length divided by score</text>
+<text x="769" y="320" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">length.</text>
+<rect x="752" y="382" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="382" width="6" height="128" rx="2" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="769" y="409" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Total</text>
+<text x="769" y="437" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Absolute component length divided by score length.</text>
+<rect x="752" y="522" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="522" width="6" height="128" rx="2" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="769" y="549" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Subsets</text>
+<text x="769" y="577" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Parallel sums across traits; Total needs the joint</text>
+<text x="769" y="600" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">component vector length.</text>
+<line x1="164" y1="555" x2="164" y2="341" stroke="#127C78" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="164" y1="341" x2="641" y2="555" stroke="#166D9C" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="164" y1="555" x2="641" y2="555" stroke="#13344B" stroke-width="5" marker-end="url(#arr)"/>
+<text x="177" y="332" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#127C78" text-anchor="start">component w₁</text>
+<text x="402" y="395" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#166D9C" text-anchor="start">component w₂</text>
+<text x="425" y="587" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">score z = w₁ + w₂</text>
+<line x1="164" y1="536" x2="183" y2="536" stroke="#465E70" stroke-width="2"/>
+<line x1="183" y1="536" x2="183" y2="555" stroke="#465E70" stroke-width="2"/>
+<circle cx="164" cy="555" r="5" fill="#20374A"/>
+<text x="86" y="618" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#465E70" text-anchor="start">Here w₁ is orthogonal to z: its Parallel DRC is zero but its Total</text>
+<text x="86" y="642" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#465E70" text-anchor="start">DRC is positive.</text>
+<rect x="66" y="690" width="1308" height="121" rx="10" fill="#E7F0F3" stroke="none" stroke-width="1"/>
+<text x="88" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#13344B" text-anchor="start">INTERPRETATION CHECK</text>
+<text x="88" y="752" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">Total DRC is nonnegative, can exceed one and need not sum to one. It is not a second percentage</text>
+<text x="88" y="783" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">allocation.</text>
+<text x="66" y="845" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">R entry point: cda_drc()</text>
+<text x="66" y="875" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#465E70" text-anchor="start">Basis: Thomas (1992), App. B; Thomas &amp; Zumbo (1996), eq. 20–22</text>
+</svg>

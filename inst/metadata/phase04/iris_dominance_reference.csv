@@ -1,0 +1,25 @@
+criterion,variable1,variable2,complete,conditional,general
+log_wilks,sepal length (cm),sepal width (cm),undetermined,undetermined,second
+log_wilks,sepal length (cm),petal length (cm),second,second,second
+log_wilks,sepal length (cm),petal width (cm),undetermined,second,second
+log_wilks,sepal width (cm),petal length (cm),undetermined,second,second
+log_wilks,sepal width (cm),petal width (cm),undetermined,second,second
+log_wilks,petal length (cm),petal width (cm),first,first,first
+pillai,sepal length (cm),sepal width (cm),undetermined,undetermined,second
+pillai,sepal length (cm),petal length (cm),second,second,second
+pillai,sepal length (cm),petal width (cm),second,second,second
+pillai,sepal width (cm),petal length (cm),undetermined,undetermined,second
+pillai,sepal width (cm),petal width (cm),undetermined,undetermined,second
+pillai,petal length (cm),petal width (cm),undetermined,undetermined,second
+hotelling_lawley,sepal length (cm),sepal width (cm),undetermined,undetermined,second
+hotelling_lawley,sepal length (cm),petal length (cm),second,second,second
+hotelling_lawley,sepal length (cm),petal width (cm),undetermined,second,second
+hotelling_lawley,sepal width (cm),petal length (cm),undetermined,second,second
+hotelling_lawley,sepal width (cm),petal width (cm),undetermined,second,second
+hotelling_lawley,petal length (cm),petal width (cm),first,first,first
+roy,sepal length (cm),sepal width (cm),undetermined,undetermined,second
+roy,sepal length (cm),petal length (cm),second,second,second
+roy,sepal length (cm),petal width (cm),undetermined,second,second
+roy,sepal width (cm),petal length (cm),undetermined,second,second
+roy,sepal width (cm),petal width (cm),undetermined,second,second
+roy,petal length (cm),petal width (cm),first,first,first

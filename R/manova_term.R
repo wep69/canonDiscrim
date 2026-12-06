@@ -12,32 +12,24 @@
 #' @return A classical MANOVA summary or a `MANOVA.RM` result object.
 #' @export
 #' @examples
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' d <- cda_example_data("agro")
+#' a <- cda(treatment ~ .,data=d)
 #'
-#' # The classical route returns a summary.manova object
-#' m <- cda_manova(fit, test = "Wilks")
-#' class(m)
+#' # Case cda_manova-01: Pillai test for independent Iris observations
+#' cda_manova(f,test="Pillai")
 #'
-#' # Wilks' lambda is the statistic column
-#' m$stats[1, "Wilks"]
+#' # Case cda_manova-02: Wilks for simulated agricultural treatments
+#' cda_manova(a,test="Wilks")
 #'
-#' # The row is the response variable, and the test row carries it
-#' rownames(m$stats)
-#' m$stats[1, c("Wilks", "approx F", "num Df", "den Df", "Pr(>F)")]
-#' m$Eigenvalues[1, ]
-#'
-#' # The resampling route returns a MANOVA.RM object instead
-#' if (requireNamespace("MANOVA.RM", quietly = TRUE)) {
-#'   set.seed(42)
-#'   mr <- cda_manova(fit, method = "resampling", iter = 199, seed = 42)
-#'   mr$p
-#' }
+#' # Case cda_manova-03: Hotelling-Lawley for a different criterion
+#' cda_manova(f,test="Hotelling-Lawley")
 cda_manova <- function(fit, test = c("Pillai", "Wilks", "Hotelling-Lawley", "Roy"),
                         method = c("classical", "resampling"), iter = 9999,
                         resampling = c("paramBS", "WildBS"), alpha = 0.05,
                         seed = NULL, para = FALSE, CPU = NULL) {
   stopifnot(inherits(fit, "cda_fit")); method <- match.arg(method)
+  .require_unweighted(fit, "cda_manova")
   if (method == "classical") {
     test <- match.arg(test)
     Y <- fit$X; g <- fit$group
@@ -59,53 +51,60 @@ cda_manova <- function(fit, test = c("Pillai", "Wilks", "Hotelling-Lawley", "Roy
 }
 
 #' Generalized post-MANOVA canonical analysis for one model term
-#'
-#' @description
-#' Adapts `candisc::candisc()` for a selected term in a multivariate linear model.
-#' This is the preferred route for factorial MANOVA terms, interactions, and other
-#' effects beyond a one-way grouping design.
-#'
-#' @param model An `mlm` model fitted by `lm(cbind(...) ~ ...)`.
-#' @param term Model term to analyze.
-#' @param type Hypothesis type passed to `candisc::candisc()`.
-#' @param n_dims Number of canonical dimensions to retain.
-#' @param ... Additional arguments passed to `candisc::candisc()`.
-#' @return A `cda_term_fit` object containing the original candisc result plus a
-#'   normalized set of extractors when available.
+#' @param model Full-rank, unweighted multivariate lm with an intercept and no offset.
+#' @param term Model term label.
+#' @param type Type II (hierarchical) or III (conditional on all other columns).
+#' @param n_dims Maximum retained dimensions.
+#' @param ... Optional arguments to the separate candisc reference backend.
+#' @param reference Attach candisc reference when installed? Native fit does not require it.
+#' @param tol Numerical rank tolerance.
+#' @return A cda_term_fit object with native SSCP, spectrum and coefficients.
 #' @export
 #' @examples
-#' # cda_term requires an mlm object (multivariate linear model)
-#' mlm_fit <- lm(cbind(Sepal.Length, Sepal.Width, Petal.Length, Petal.Width) ~
-#'               Species, data = iris)
-#' result <- cda_term(mlm_fit, term = "Species")
-#'
-#' # Canonical dimensions
-#' result$canonical$eigenvalues
-#'
-#' # Canonical correlations
-#' result$canonical$cancor
-cda_term <- function(model, term, type = c("II", "III", "2", "3"), n_dims = NULL, ...) {
-  if (!inherits(model, "mlm")) stop("'model' must inherit from 'mlm'.", call. = FALSE)
-  .stop_if_missing_pkg("candisc", "generalized post-MANOVA canonical analysis")
-  type <- match.arg(type)
-  args <- list(mod = model, term = term, type = type)
-  if (!is.null(n_dims)) args$ndim <- n_dims
-  cd <- do.call(candisc::candisc, c(args, list(...)))
-  out <- list(call = match.call(), model = model, term = term, type = type,
-              candisc = cd,
-              canonical = list(
-                eigenvalues = cd$eigenvalues %||% cd$eigen,
-                squared_correlation = cd$canrsq,
-                cancor = if (!is.null(cd$canrsq)) sqrt(cd$canrsq) else cd$cancor,
-                coefficients = cd$coeffs.raw %||% cd$coeffs,
-                structure = cd$structure,
-                scores = cd$scores,
-                means = cd$means
-              ),
-              audit = data.frame(step = "backend", decision = "candisc::candisc",
-                                 reason = "Generalized term-wise canonical decomposition.",
-                                 severity = "info", stringsAsFactors = FALSE))
-  class(out) <- "cda_term_fit"
+#' m <- lm(cbind(Sepal.Length,Sepal.Width,Petal.Length,Petal.Width)~Species,data=iris)
+#' # Case cda_term-01: One-way hypothesis
+#' cda_term(m,"Species",reference=FALSE)$canonical$eigenvalues
+#' m2 <- lm(cbind(Sepal.Length,Sepal.Width)~Species+Petal.Length,data=iris)
+#' # Case cda_term-02: Adjusted group effect
+#' cda_sscp(cda_term(m2,"Species",reference=FALSE))$observed$H
+#' # Case cda_term-03: Conditional covariate effect
+#' cda_term(m2,"Petal.Length",type="III",reference=FALSE)$canonical$dimensions
+cda_term <- function(model, term, type = c("II", "III", "2", "3"), n_dims = NULL, ...,
+                     reference = TRUE, tol = 1e-10) {
+  type <- match.arg(type); type <- if (type %in% c("II","2")) "II" else "III"
+  d <- .term_design(model,tol)
+  labels <- attr(stats::terms(model),"term.labels")
+  j <- match(term,labels)
+  if (length(term)!=1L || is.na(j)) stop("Unknown or non-unique model term.", call.=FALSE)
+  assign <- attr(d$X,"assign")
+  keep <- rep(TRUE,ncol(d$X))
+  if (type == "II") {
+    factors <- attr(stats::terms(model),"factors") > 0
+    # Exclude strict higher-order terms containing the target term.
+    supersets <- vapply(seq_along(labels),function(k)
+      k!=j && all(!factors[,j] | factors[,k]) && any(!factors[,j] & factors[,k]),logical(1))
+    keep <- !assign %in% which(supersets)
+  }
+  lo <- keep & assign!=j
+  qhi <- qr(d$X[,keep,drop=FALSE],tol=tol)
+  qlo <- qr(d$X[,lo,drop=FALSE],tol=tol)
+  hdf <- qhi$rank-qlo$rank
+  if (hdf<=0) stop("Term is not estimable.",call.=FALSE)
+  effect <- qr.fitted(qhi,d$Y)-qr.fitted(qlo,d$Y)
+  H <- crossprod(effect); dimnames(H) <- dimnames(d$E)
+  out <- .make_term_fit(model,d,H,hdf,term,type,n_dims,tol,match.call())
+  if (!is.logical(reference) || length(reference)!=1L || is.na(reference)) stop("'reference' must be TRUE or FALSE.",call.=FALSE)
+  if (reference && requireNamespace("candisc",quietly=TRUE)) {
+    args <- c(list(mod=model,term=term,type=type),if (!is.null(n_dims)) list(ndim=n_dims),list(...))
+    ref <- tryCatch(do.call(candisc::candisc,args),error=function(e) e)
+    if (inherits(ref,"error")) {
+      out$reference_status <- conditionMessage(ref)
+      warning("Native term fit succeeded; candisc reference failed: ",out$reference_status,call.=FALSE)
+    } else {
+      out$candisc <- ref; out$reference_status <- "attached, not a numerical certification"
+      # Reference means remain in out$candisc; do not mix coordinate systems.
+    }
+  } else if (length(list(...))) stop("Additional arguments require the candisc reference backend.",call.=FALSE)
   out
 }
 
@@ -116,16 +115,19 @@ cda_term <- function(model, term, type = c("II", "III", "2", "3"), n_dims = NULL
 #' @return A distance object.
 #' @export
 #' @examples
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' D <- cda_distances(fit)
-#' D
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' r <- cda(y=iris[,1:4],group=iris$Species,method="ridge",lambda=.2)
+#' d <- cda_example_data("agro")
+#' a <- cda(treatment ~ .,data=d)
 #'
-#' # Symmetry check
-#' all.equal(unname(D), unname(t(D)))
+#' # Case cda_distances-01: Mahalanobis distances
+#' cda_distances(f)
 #'
-#' # Diagonal is zero
-#' all(diag(D) == 0)
+#' # Case cda_distances-02: Squared distance in fitted ridge metric
+#' cda_distances(r,squared=TRUE)
+#'
+#' # Case cda_distances-03: Simulated treatment distances
+#' cda_distances(a,squared=TRUE)
 cda_distances <- function(fit, squared = FALSE) {
   stopifnot(inherits(fit, "cda_fit"))
   M <- fit$means$groups
@@ -153,18 +155,21 @@ cda_distances <- function(fit, squared = FALSE) {
 #' @return A data frame.
 #' @export
 #' @examples
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' cda_univariate(fit)
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' d <- cda_example_data("agro")
+#' a <- cda(treatment ~ .,data=d)
 #'
-#' # Variables sorted by F statistic
-#' u <- cda_univariate(fit)
-#' u[order(u$F, decreasing = TRUE), ]
+#' # Case cda_univariate-01: Holm-adjusted follow-up
+#' cda_univariate(f,p_adjust="holm")
 #'
-#' # Number of significant univariate tests
-#' sum(u$p_value < 0.05)
+#' # Case cda_univariate-02: Unadjusted descriptive follow-up
+#' cda_univariate(f,p_adjust="none")
+#'
+#' # Case cda_univariate-03: Bonferroni adjustment for simulated treatments
+#' cda_univariate(a,p_adjust="bonferroni")
 cda_univariate <- function(fit, p_adjust = "holm") {
   stopifnot(inherits(fit, "cda_fit"))
+  .require_unweighted(fit, "cda_univariate")
   ans <- lapply(seq_len(ncol(fit$X)), function(j) {
     dat <- data.frame(y = fit$X[, j], group = fit$group)
     tab <- summary(stats::aov(y ~ group, data = dat))[[1]]

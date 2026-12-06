@@ -1,7 +1,3 @@
-# Reference and Software Metadata Verification
+# Reference and software metadata verification
 
-Verification date: **2026-08-14**.
-
-Key confidence-region metadata were checked against publisher pages. The detailed ledger is in `inst/metadata/reference_verification.csv`. Package-version claims in the state-of-the-art document are sourced from current CRAN package pages/manuals where explicitly stated.
-
-The release workflow requires rechecking package versions and URLs immediately before CRAN submission or manuscript publication.
+Selected sources rechecked 2026-12-05. See `inst/metadata/phase09/09E/bibliography_ledger_09E.csv` and `bibliography_corrections_09E.csv`. Historical ledgers are retained as historical evidence, not as current verification. The active bibliography excludes the unconfirmed 1991 record. Verification is of bibliographic metadata, not all methods or all full texts. Software versions and package authorship must be confirmed before submission.

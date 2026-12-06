@@ -57,7 +57,7 @@ autoplot.cda_stability <- function(object,
     ggplot2::labs(x = if (type == "coefficients") "Canonical coefficient" else "Structure correlation",
                   y = NULL,
                   title = paste("Bootstrap", type, "stability:", dim_name),
-                  subtitle = paste0(round(100 * object$level), "% percentile intervals; Procrustes-aligned refits")) +
+                  subtitle = paste0(round(100 * object$level), "% descriptive percentile quantiles; matched simple axes")) +
     ggplot2::theme_minimal()
 }
 

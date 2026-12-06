@@ -1,6 +1,7 @@
 ---
 title: "Static scientific graphics"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{Static scientific graphics}
   %\VignetteEngine{knitr::rmarkdown}
@@ -49,3 +50,91 @@ plot(st, type="angles")
 ```
 
 Data ellipses describe the distribution of observations; chi-square circles describe conditional uncertainty of treatment/group centroids in the standardized canonical plane. They are deliberately represented as different graphical layers.
+
+## Method-specific contribution and SSCP graphics (06A-C)
+
+Inspect the estimand catalog before selecting panels. Signed fractions, magnitudes and trace differences must not be pooled as one percentage. Native rank comparisons remain descriptive. Bootstrap forest plots use pointwise intervals and indicate withheld intervals; the empirical distributions are not confidence regions. The observed global total scatter is distinct from the selected-effect or regularized H plus E geometry.
+
+```{r phase06abc-graphics, eval=FALSE}
+f <- cda(y=iris[,1:4],group=iris$Species)
+a <- cda_importance(f,c("drc","loss"))
+cda_graphics_catalog(a)
+cda_plot_importance(a,columns=1:4)
+cda_plot_importance(a,"rank_heatmap",columns=1:4)
+b <- cda_bootstrap(f,R=499,seed=2026)
+z <- cda_bootstrap_importance(b,"loss")
+cda_plot_bootstrap_importance(z)
+cda_plot_bootstrap_importance(z,"distribution",columns=1)
+cda_plot_rank_stability(cda_rank_stability(z,top_k=2))
+cda_matrix_plot(f,annotate=TRUE)
+```
+
+The development snapshot has not yet been rendered in R; execute these examples locally before relying on the graphics.
+
+## Publication-oriented figures
+
+Separate panels by estimand and units; do not display heterogeneous quantities on a common absolute axis. A signed contribution needs a zero line. Top-k probabilities are not confidence levels. For canonical geometry, preserve equal coordinate aspect.
+
+```{r phase09-figures, eval=FALSE}
+f <- cda(y=iris[,1:4],group=iris$Species)
+p <- cda_plot_he(cda_he_geometry(f))
+cda_export_figure(p,tempfile(fileext=".svg"))
+cda_plot_triplot(cda_score_geometry(f))
+```
+
+A three-dimensional canonical plot requires three identifiable retained roots; Iris cannot supply them. Use response-space HE plots or a genuine four-group example instead.
+
+## Independent reference illustrations
+
+The following illustrations were computed and rendered in Python during phases 06A–06F, not by running the R examples in this vignette. They are reproducible reference targets; see the corresponding phase scripts in `tools/`.
+
+![Iris: observed H, E and T under common diagonal scaling.](figures/reference/06ABC_06_HE_T_heatmap.svg)
+
+![Four-group synthetic example: genuine three-root H/E wireframes.](figures/reference/06DEF_02_he_3d.svg)
+
+![Four-group synthetic example: scores, structural arrows, centroids and fixed-axis bootstrap regions, 499 draws.](figures/reference/06DEF_03_triplot_3d.svg)
+
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 08: Observed and fitted scatter must remain distinct
+
+![Observed and fitted scatter must remain distinct. Conceptual diagram; not measured data. A ridge or shrinkage fit changes the geometry. Conditioning-based tuning is not a predictive optimum.](figures/infographics/09C_08.svg)
+
+Related API: `cda_sscp()`, `cda_regularization()`, `cda_he_geometry()`.
+
+### Infographic 28: Read contribution graphics in their own units
+
+![Read contribution graphics in their own units. Conceptual diagram; not measured data. A confidence interval overlapping zero is not a universal decision rule across all contribution metrics.](figures/infographics/09C_28.svg)
+
+Related API: `cda_plot_importance()`, `cda_plot_bootstrap_importance()`, `cda_plot_rank_stability()`.
+
+### Infographic 29: HE plots: effect geometry versus inference
+
+![HE plots: effect geometry versus inference. Conceptual diagram; not measured data. Native HE plots are descriptive; crossing the error boundary is not an automatically calibrated significance test.](figures/infographics/09C_29.svg)
+
+Related API: `cda_he_geometry()`, `cda_plot_he()`, `cda_plot_he3d()`, `cda_heplot()`.
+
+### Infographic 30: Triplots and centroid regions
+
+![Triplots and centroid regions. Conceptual diagram; not measured data. Three-dimensional displays require three genuine dimensions. Coverage of centroid regions remains unverified.](figures/infographics/09C_30.svg)
+
+Related API: `cda_score_geometry()`, `cda_plot_triplot()`, `cda_bootstrap_centroids()`, `cda_centroid_regions()`.
+
+### Infographic 31: Interactive figures and publication exports
+
+![Interactive figures and publication exports. Conceptual diagram; not measured data. Check font rendering, physical size and offline HTML. Static Plotly 3D export and R devices need local validation.](figures/infographics/09C_31.svg)
+
+Related API: `cda_plot_interactive_importance()`, `cda_export_figure()`.
+
+## Scientific context and sources
+
+HE plots and low-rank graphics provide the geometric foundation; native effect-size scaling is descriptive. [@friendly2006; @friendly2010].
+
+## References
+
+::: {#refs}
+:::

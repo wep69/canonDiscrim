@@ -1,0 +1,5 @@
+# 03C | Structural potency and aggregated associations
+
+New function `cda_potency()` computes the weighted sum of squared structural correlations using root shares. Weighting = retained renormalizes the retained positive roots; weighting = global uses their full-spectrum shares and reports the retained share. When axes are omitted, the latter is a partial sum, not a completed global importance estimate. No automatic significance selection is made. An undefined component propagates NA. Potency is bounded by the sum of the weights but is not a partition among variables. Individual axes and some aggregated metrics are not identifiable under tied roots; a dedicated subspace treatment is scheduled for 04E/05B. No bootstrap intervals in this phase.
+
+The included Iris reference table gives point estimates independently computed with Python. Its columns are not interchangeable estimands; it is not an R execution result. The reference tests compare truncated weighting, positive-unit equivariance, and the bounds of the index. Numerical tolerance: rtol=1e-7, atol=1e-8 in the reference script. R tests pending.

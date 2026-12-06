@@ -1,0 +1,302 @@
+TY  - JOUR
+ID  - fisher1936
+AU  - Fisher, R. A.
+TI  - The use of multiple measurements in taxonomic problems
+PY  - 1936
+JO  - Annals of Eugenics
+VL  - 7
+IS  - 2
+DO  - 10.1111/j.1469-1809.1936.tb02137.x
+UR  - https://onlinelibrary.wiley.com/doi/10.1111/j.1469-1809.1936.tb02137.x
+SP  - 179
+EP  - 188
+ER  - 
+
+TY  - JOUR
+ID  - thomas1992
+AU  - Thomas, D. R.
+TI  - Interpreting discriminant functions: A data analytic approach
+PY  - 1992
+JO  - Multivariate Behavioral Research
+VL  - 27
+IS  - 3
+DO  - 10.1207/s15327906mbr2703_3
+UR  - https://pubmed.ncbi.nlm.nih.gov/26789787/
+SP  - 335
+EP  - 362
+ER  - 
+
+TY  - JOUR
+ID  - thomaszumbo1996
+AU  - Thomas, D. R.
+AU  - Zumbo, B. D.
+TI  - Using a measure of variable importance to investigate the standardization of discriminant coefficients
+PY  - 1996
+JO  - Journal of Educational and Behavioral Statistics
+VL  - 21
+IS  - 2
+DO  - 10.3102/10769986021002110
+UR  - https://journals.sagepub.com/doi/10.3102/10769986021002110
+SP  - 110
+EP  - 130
+ER  - 
+
+TY  - JOUR
+ID  - krzanowski1989confidence
+AU  - Krzanowski, W. J.
+TI  - On confidence regions in canonical variate analysis
+PY  - 1989
+JO  - Biometrika
+VL  - 76
+IS  - 1
+DO  - 10.1093/biomet/76.1.107
+UR  - https://academic.oup.com/biomet/article-abstract/76/1/107/224844
+SP  - 107
+EP  - 116
+ER  - 
+
+TY  - JOUR
+ID  - ringrose1996
+AU  - Ringrose, T. J.
+TI  - Alternative confidence regions for canonical variate analysis
+PY  - 1996
+JO  - Biometrika
+VL  - 83
+IS  - 3
+DO  - 10.1093/biomet/83.3.575
+UR  - https://academic.oup.com/biomet/article-abstract/83/3/575/241257
+SP  - 575
+EP  - 587
+ER  - 
+
+TY  - JOUR
+ID  - friendly2006
+AU  - Friendly, Michael
+TI  - Data ellipses, HE plots and reduced-rank displays for multivariate linear models: SAS software and examples
+PY  - 2006
+JO  - Journal of Statistical Software
+VL  - 17
+IS  - 6
+DO  - 10.18637/jss.v017.i06
+UR  - https://www.jstatsoft.org/article/view/v017i06
+SP  - 1
+EP  - 42
+ER  - 
+
+TY  - JOUR
+ID  - friendly2010
+AU  - Friendly, Michael
+TI  - HE plots for repeated measures designs
+PY  - 2010
+JO  - Journal of Statistical Software
+VL  - 37
+IS  - 4
+DO  - 10.18637/jss.v037.i04
+UR  - https://www.jstatsoft.org/article/view/v037i04
+SP  - 1
+EP  - 40
+ER  - 
+
+TY  - GEN
+ID  - friendlyfox2026candisc
+AU  - Friendly, Michael
+AU  - Fox, John
+TI  - candisc: Visualizing generalized canonical discriminant and canonical correlation analysis
+PY  - 2026
+PB  - CRAN
+DO  - 10.32614/CRAN.package.candisc
+UR  - https://cran.r-project.org/web/packages/candisc/index.html
+ER  - 
+
+TY  - JOUR
+ID  - singh1981
+AU  - Singh, Daljit
+TI  - The relative importance of characters affecting genetic divergence
+PY  - 1981
+JO  - Indian Journal of Genetics and Plant Breeding
+VL  - 41
+IS  - 2
+UR  - https://indianjournals.com/article/ijgpb-41-2-010
+SP  - 237
+EP  - 245
+ER  - 
+
+TY  - JOUR
+ID  - owenprieur2017
+AU  - Owen, Art B.
+AU  - Prieur, Clémentine
+TI  - On Shapley value for measuring importance of dependent inputs
+PY  - 2017
+JO  - SIAM/ASA Journal on Uncertainty Quantification
+VL  - 5
+IS  - 1
+DO  - 10.1137/16M1097717
+UR  - https://epubs.siam.org/doi/10.1137/16M1097717
+SP  - 986
+EP  - 1002
+ER  - 
+
+TY  - JOUR
+ID  - budescu1993
+AU  - Budescu, David V.
+TI  - Dominance analysis: A new approach to the problem of relative importance of predictors in multiple regression
+PY  - 1993
+JO  - Psychological Bulletin
+VL  - 114
+IS  - 3
+DO  - 10.1037/0033-2909.114.3.542
+UR  - https://pascal-francis.inist.fr/vibad/index.php?action=getRecordDetail&idt=3799184
+SP  - 542
+EP  - 551
+ER  - 
+
+TY  - JOUR
+ID  - azenbudescu2003
+AU  - Azen, Razia
+AU  - Budescu, David V.
+TI  - The dominance analysis approach for comparing predictors in multiple regression
+PY  - 2003
+JO  - Psychological Methods
+VL  - 8
+IS  - 2
+DO  - 10.1037/1082-989X.8.2.129
+UR  - https://pascal-francis.inist.fr/vibad/index.php?action=getRecordDetail&idt=15019891
+SP  - 129
+EP  - 148
+ER  - 
+
+TY  - BOOK
+ID  - efron1993
+AU  - Efron, Bradley
+AU  - Tibshirani, Robert J.
+TI  - An introduction to the bootstrap
+PY  - 1993
+PB  - Chapman & Hall
+DO  - 10.1007/978-1-4899-4541-9
+UR  - https://dblp.org/rec/books/sp/EfronT93.html
+ER  - 
+
+TY  - JOUR
+ID  - friedman1989
+AU  - Friedman, Jerome H.
+TI  - Regularized discriminant analysis
+PY  - 1989
+JO  - Journal of the American Statistical Association
+VL  - 84
+IS  - 405
+DO  - 10.1080/01621459.1989.10478752
+UR  - https://www.tandfonline.com/doi/abs/10.1080/01621459.1989.10478752
+ER  - 
+
+TY  - JOUR
+ID  - zuberstrimmer2009
+AU  - Zuber, Verena
+AU  - Strimmer, Korbinian
+TI  - Gene ranking and biomarker discovery under correlation
+PY  - 2009
+JO  - Bioinformatics
+VL  - 25
+IS  - 20
+DO  - 10.1093/bioinformatics/btp460
+UR  - https://academic.oup.com/bioinformatics/article/25/20/2700/193240
+SP  - 2700
+EP  - 2707
+ER  - 
+
+TY  - JOUR
+ID  - wittentibshirani2011
+AU  - Witten, Daniela M.
+AU  - Tibshirani, Robert
+TI  - Penalized classification using Fisher's linear discriminant
+PY  - 2011
+JO  - Journal of the Royal Statistical Society: Series B (Statistical Methodology)
+VL  - 73
+IS  - 5
+DO  - 10.1111/j.1467-9868.2011.00783.x
+UR  - https://pubmed.ncbi.nlm.nih.gov/22323898/
+SP  - 753
+EP  - 772
+ER  - 
+
+TY  - JOUR
+ID  - mai2012
+AU  - Mai, Qing
+AU  - Zou, Hui
+AU  - Yuan, Ming
+TI  - A direct approach to sparse discriminant analysis in ultra-high dimensions
+PY  - 2012
+JO  - Biometrika
+VL  - 99
+IS  - 1
+DO  - 10.1093/biomet/asr066
+UR  - https://academic.oup.com/biomet/article-abstract/99/1/29/252088
+SP  - 29
+EP  - 42
+ER  - 
+
+TY  - JOUR
+ID  - varmasimon2006
+AU  - Varma, Sudhir
+AU  - Simon, Richard
+TI  - Bias in error estimation when using cross-validation for model selection
+PY  - 2006
+JO  - BMC Bioinformatics
+VL  - 7
+DO  - 10.1186/1471-2105-7-91
+UR  - https://doi.org/10.1186/1471-2105-7-91
+SP  - 91
+ER  - 
+
+TY  - JOUR
+ID  - morris2019
+AU  - Morris, Tim P.
+AU  - White, Ian R.
+AU  - Crowther, Michael J.
+TI  - Using simulation studies to evaluate statistical methods
+PY  - 2019
+JO  - Statistics in Medicine
+VL  - 38
+IS  - 11
+DO  - 10.1002/sim.8086
+UR  - https://pubmed.ncbi.nlm.nih.gov/30652356/
+SP  - 2074
+EP  - 2102
+ER  - 
+
+TY  - BOOK
+ID  - pinheirobates2000
+AU  - Pinheiro, José C.
+AU  - Bates, Douglas M.
+TI  - Mixed-effects models in S and S-PLUS
+PY  - 2000
+PB  - Springer
+DO  - 10.1007/b98882
+UR  - https://link.springer.com/book/10.1007/b98882
+ER  - 
+
+TY  - GEN
+ID  - psusplitplot
+AU  - Pennsylvania State University
+TI  - Nested and split plot designs
+PB  - STAT 503: Design of Experiments
+UR  - https://online.stat.psu.edu/stat503/Lesson14
+ER  - 
+
+TY  - GEN
+ID  - nlmecar1
+AU  - nlme package documentation
+TI  - Correlation structure classes
+PB  - R documentation
+UR  - https://stat.ethz.ch/R-manual/R-patched/RHOME/library/nlme/html/corClasses.html
+ER  - 
+
+TY  - JOUR
+ID  - rousseeuw1999
+AU  - Rousseeuw, Peter J.
+AU  - Van Driessen, Katrien
+TI  - A fast algorithm for the minimum covariance determinant estimator
+PY  - 1999
+JO  - Technometrics
+DO  - 10.1080/00401706.1999.10485670
+UR  - https://doi.org/10.1080/00401706.1999.10485670
+ER  - 

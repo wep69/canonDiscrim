@@ -1,0 +1,779 @@
+{
+  "scope": "asset integrity and source linkage, not R or scientific validation",
+  "passed": 193,
+  "total": 193,
+  "checks": [
+    {
+      "check": "40 unique sequential SVG identifiers",
+      "passed": true
+    },
+    {
+      "check": "exact SVG file set",
+      "passed": true
+    },
+    {
+      "check": "37 conceptual and 3 numerical references",
+      "passed": true
+    },
+    {
+      "check": "all 74 linked names are public exports",
+      "passed": true
+    },
+    {
+      "check": "09C_01.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_01.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_01.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_02.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_02.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_02.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_03.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_03.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_03.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_04.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_04.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_04.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_05.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_05.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_05.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_06.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_06.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_06.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_07.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_07.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_07.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_08.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_08.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_08.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_09.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_09.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_09.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_10.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_10.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_10.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_11.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_11.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_11.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_12.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_12.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_12.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_13.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_13.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_13.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_14.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_14.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_14.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_15.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_15.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_15.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_16.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_16.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_16.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_17.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_17.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_17.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_18.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_18.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_18.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_19.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_19.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_19.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_20.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_20.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_20.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_21.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_21.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_21.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_22.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_22.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_22.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_23.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_23.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_23.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_24.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_24.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_24.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_25.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_25.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_25.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_26.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_26.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_26.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_27.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_27.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_27.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_28.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_28.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_28.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_29.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_29.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_29.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_30.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_30.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_30.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_31.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_31.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_31.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_32.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_32.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_32.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_33.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_33.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_33.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_34.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_34.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_34.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_35.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_35.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_35.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_36.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_36.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_36.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_37.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_37.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_37.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_38.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_38.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_38.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_39.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_39.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_39.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "09C_40.svg vector dimensions and accessible metadata",
+      "passed": true
+    },
+    {
+      "check": "09C_40.svg no external assets or raster images",
+      "passed": true
+    },
+    {
+      "check": "09C_40.svg correct vignette links",
+      "passed": true
+    },
+    {
+      "check": "all 22 vignettes and 92 link instances",
+      "passed": true
+    },
+    {
+      "check": "HTML atlas 40 self-contained SVGs with alt text",
+      "passed": true
+    },
+    {
+      "check": "HTML atlas SVG bytes identical to sources",
+      "passed": true
+    },
+    {
+      "check": "HTML atlas internal anchors resolve",
+      "passed": true
+    },
+    {
+      "check": "22 HTML vignette previews",
+      "passed": true
+    },
+    {
+      "check": "v01-getting-started.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v20-foundations-to-advanced-tutorial.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v06-generalized-cda-for-factorial-manova.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v09-canonical-stability.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v18-state-of-the-art-and-software-comparison.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v16-interactive-graphics-and-tours.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v15-static-graphics.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v12-sparse-discriminant-analysis.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v11-regularized-and-high-dimensional-da.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v08-permutation-and-bootstrap-inference.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v03-understanding-H-and-E.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v22-complex-agricultural-designs.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v21-multimethod-attribution-bootstrap.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v07-diagnostics-and-assumptions.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v04-interpreting-coefficients-and-structures.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v19-validation-and-reproducibility.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v05-sas-proc-candisc-parity.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v13-outliers-and-resistant-analysis.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v14-model-based-discriminant-analysis.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v02-from-manova-to-canonical-space.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v17-agronomic-case-study.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "v10-fisher-lda-and-classification.html all linked SVGs embedded",
+      "passed": true
+    },
+    {
+      "check": "PDF 40 pages and 40 bookmarks",
+      "passed": true
+    },
+    {
+      "check": "PDF contains no raster images",
+      "passed": true
+    },
+    {
+      "check": "PDF page 01 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 02 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 03 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 04 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 05 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 06 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 07 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 08 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 09 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 10 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 11 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 12 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 13 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 14 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 15 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 16 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 17 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 18 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 19 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 20 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 21 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 22 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 23 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 24 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 25 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 26 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 27 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 28 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 29 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 30 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 31 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 32 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 33 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 34 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 35 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 36 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 37 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 38 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 39 extractable text within page",
+      "passed": true
+    },
+    {
+      "check": "PDF page 40 extractable text within page",
+      "passed": true
+    }
+  ]
+}

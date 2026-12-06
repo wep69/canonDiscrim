@@ -46,3 +46,61 @@
 - `cda_audit()` — methods, decisions, warnings, session, and capability audit trail.
 - `launch_cda_app()` — optional Shiny interface accepting a `cda_fit`; canonical-point selection is linked to a standardized original-variable profile.
 - `augment_cda()` — row-level canonical scores appended to the analysis data.
+
+## Phase 02A
+
+`cda_sscp(fit)` and `cda_matrix_diagnostics(fit, tol=1e-10)` separate empirical and fitted scatter and provide matrix diagnostics; one-way fits only.
+
+## 03B–03D point importance
+
+`cda_structure_table(fit, metric)`, `cda_potency(fit, metric, weighting)` and `cda_drc(fit, weighting)` return descriptive long tables. The historical total DRC definition is confirmed. The emitted method_id is now total_drc (formerly total_drc_candidate). Observed total scatter is the primary one-way metric; fitted regularized magnitudes and selected-term H+E are separately identified. Weighted parallel DRC is a separate descriptive summary. The transport schema is still a target for 03G, not a claim of compatibility with these intermediate tables.
+
+## 04ABC: coalition attribution
+
+- `cda_shapley()`: exact or Monte Carlo attribution for fixed H/E submatrices.
+- `cda_dominance()`: complete, conditional and general dominance with declared tolerance.
+- `cda_importance()`: optional `shapley` and `dominance` families, `coalition_criterion` and `max_exact` arguments. General dominance equals exact Shapley for identical criteria. MC intervals are computational, not sampling confidence intervals. See individual help pages.
+
+## Phase 04D–04F (0.4.0, R validation pending)
+
+- `cda_commonality()`: signed subset commonality partition and per-variable summaries.
+- `cda_subspace_importance()`: standardized coefficient-space projector participation.
+- `cda_drc_subset()`: observed parallel and joint total DRC of a subset.
+- `cda_suppression()`: exploratory suppression and conditioning flags.
+- `cda_importance_agreement()`: descriptive rank correlations and pairwise counts.
+- `cda_importance(methods = c("commonality", "subspace"))`: integrated opt-in point results.
+
+Phase 05A: `cda_bootstrap()` produces reusable plans and unaligned refits; no inferential intervals yet.
+
+## Phase 05B–05D (0.4.0.9004, R runtime pending)
+
+- `cda_bootstrap_align()`: fixed-reference residual metric, isolated-axis matching, near-tie blocks, truncation flags and principal angles; Procrustes diagnostic only.
+- `cda_bootstrap_importance()`: shared refit attribution for all supported point families; retains estimates, native ranks, alignment and failure logs. Exact coalition attribution only.
+- `cda_bootstrap_intervals()`: conditional pointwise percentile, basic and normal intervals; counts, minimum valid fraction and expected tail-draw checks. No BCa or simultaneous coverage.
+- `cda_importance(fit, bootstrap=b)`: default pointwise percentile summary from a matching reference fit. Use the separate functions for settings and raw replicates.
+- `cda_stability()`: legacy classical-only wrapper now uses the shared engine and matching. Its quantiles and centroid radii are exploratory; selection and region contracts remain pending 05E–05G.
+
+### Phase 05E–05G: ranking, selection and centroid regions
+
+- `cda_rank_stability()`: complete-block rank summaries and inclusive Top-k frequencies; use its column dictionary.
+- `cda_rank_agreement_bootstrap()`: paired Spearman/Kendall rank agreement; no independent corroboration claim.
+- `cda_stable_selection()`: Top-k, explicit threshold or eligible nonnegative cumulative allocation; descriptive selection, no FDR guarantee.
+- `cda_bootstrap_centroids()`: fixed original coordinate projection or jointly matched refitted axes, with distinct estimands.
+- `cda_centroid_regions()`: approximate empirical radial/covariance displacement regions, 2D/3D coordinates, validity and singularity diagnostics. No certified coverage or simultaneous inference.
+
+Legacy `cda_select(method="stability")` now standardizes coefficient RMS using fixed reference residual standard deviations. R execution and coverage simulation pending.
+
+### Phase 06A–06C: publication graphics
+
+- `cda_graphics_catalog()`: List graphics estimands.
+- `cda_plot_importance()`: Plot point attribution.
+- `cda_plot_bootstrap_importance()`: Plot bootstrap variable attribution.
+- `cda_plot_rank_stability()`: Plot rank and selection stability.
+- `cda_matrix_plot()`: Visualize hypothesis, error and total matrices.
+
+All plots use explicit estimands and metadata. R rendering pending.
+
+
+## Phase 09E editorial checkpoint
+
+See `inst/metadata/phase09/09E/` for bibliography, documentation audit, cheatsheet source and editorial gates. All 104 exports and 313 documented cases are preserved; R execution is pending.

@@ -1,6 +1,7 @@
 ---
 title: "Validation, reproducibility, and release gates"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{Validation, reproducibility, and release gates}
   %\VignetteEngine{knitr::rmarkdown}
@@ -25,3 +26,53 @@ Tests cover the root/correlation identity, within-standardization of canonical c
 ## Runtime release gate
 
 A source archive is not declared CRAN-ready until `R CMD build` and `R CMD check --as-cran` run successfully in an R-enabled environment. Follow `LOCAL_VALIDATION.md` and inspect `VALIDATION.md` for the exact status.
+
+## Audit bundle and remaining gates
+
+A report should state the source version, model scope, estimands, failures and analysis environment. The summary-only HTML export avoids serializing a fit by default; labels may still reveal sensitive information.
+
+```{r phase09-report, eval=FALSE}
+f <- cda(y=iris[,1:4],group=iris$Species)
+r <- cda_report_bundle(f,tempfile(),methods=c("drc","loss"))
+r$status
+```
+
+Release gates include local testthat execution, direct R comparisons, vignette rendering, browser checks, numerical stability and calibration. The percentile DRC interval undercoverage observed in the independent block bootstrap pilot is an open scientific risk. Do not relabel an unexecuted test as a pass.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 18: Exact and Monte Carlo Shapley
+
+![Exact and Monte Carlo Shapley. Conceptual diagram; not measured data. Monte Carlo error is not sampling uncertainty. Bootstrap requires a separate outer resampling step.](figures/infographics/09C_18.svg)
+
+Related API: `cda_shapley()`.
+
+### Infographic 26: Coverage pilot: nominal 95% is not observed 95%
+
+![Coverage pilot: nominal 95% is not observed 95%. Independent Python reference; not R output. The pilot found undercoverage. It does not establish universal interval performance; calibration remains open.](figures/infographics/09C_26.svg)
+
+Related API: `cda_bootstrap_intervals()`, `cda_agri_bootstrap_importance()`.
+
+### Infographic 39: Nested validation: keep evaluation untouched
+
+![Nested validation: keep evaluation untouched. Independent Python reference; not R output. The no-signal reference demonstrates selection bias. This is a simulated example, not a universal accuracy gain.](figures/infographics/09C_39.svg)
+
+Related API: `cda_nested_validate()`.
+
+### Infographic 40: From an auditable analysis to a report
+
+![From an auditable analysis to a report. Conceptual diagram; not measured data. The Shiny interface and R rendering still need runtime validation. A report is not certification of statistical validity.](figures/infographics/09C_40.svg)
+
+Related API: `cda_workbench()`, `cda_report_bundle()`, `cda_audit()`.
+
+## Scientific context and sources
+
+Simulation evaluation and nested prediction assessment require explicit estimands and honest external evaluation. [@morris2019; @varmasimon2006].
+
+## References
+
+::: {#refs}
+:::

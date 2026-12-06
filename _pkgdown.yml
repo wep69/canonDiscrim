@@ -36,3 +36,35 @@ reference:
   - compare_sas_candisc
   - cda_audit
   - cda_capabilities
+
+- title: Multimethod attribution and uncertainty
+  contents:
+  - cda_importance
+  - cda_drc
+  - cda_suppression
+  - cda_shapley
+  - cda_dominance
+  - cda_commonality
+  - cda_subspace_importance
+  - cda_bootstrap
+  - cda_bootstrap_importance
+  - cda_bootstrap_intervals
+  - cda_rank_stability
+- title: Agricultural experiments
+  contents:
+  - cda_agri_design
+  - cda_agri_term
+  - cda_agri_summary
+  - cda_agri_splitplot
+  - cda_agri_splitsplit
+  - cda_agri_repeated
+  - cda_agri_covariance
+  - cda_agri_temporal
+- title: Audit and modern prediction
+  contents:
+  - cda_report_bundle
+  - cda_nested_validate
+  - cda_predictive_fit
+  - cda_predictive_predict
+  - cda_highdim
+  - cda_workbench

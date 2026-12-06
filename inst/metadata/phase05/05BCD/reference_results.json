@@ -1,0 +1,121 @@
+{
+  "scope": "independent Python numerical reference, not R execution",
+  "checks": [
+    {
+      "check": "permutation recovered",
+      "pass": true
+    },
+    {
+      "check": "sign recovered",
+      "pass": true
+    },
+    {
+      "check": "full span accepted",
+      "pass": true
+    },
+    {
+      "check": "near tie withheld",
+      "pass": true
+    },
+    {
+      "check": "boundary near tie withheld",
+      "pass": true
+    },
+    {
+      "check": "isolated cutoff accepted",
+      "pass": true
+    },
+    {
+      "check": "ambiguous mixing rejected",
+      "pass": true
+    },
+    {
+      "check": "orthogonal wrong direction rejected",
+      "pass": true
+    },
+    {
+      "check": "angles invariant",
+      "pass": true
+    },
+    {
+      "check": "projector invariant",
+      "pass": true
+    },
+    {
+      "check": "Procrustes orthonormal bases",
+      "pass": true
+    },
+    {
+      "check": "parallel conservation",
+      "pass": true
+    },
+    {
+      "check": "total magnitude bounds parallel",
+      "pass": true
+    },
+    {
+      "check": "Singh conservation",
+      "pass": true
+    },
+    {
+      "check": "Shapley efficiency",
+      "pass": true
+    },
+    {
+      "check": "common metric matching invariant to measurement units",
+      "pass": true
+    },
+    {
+      "check": "resampling plan count",
+      "pass": true
+    },
+    {
+      "check": "global contributions available",
+      "pass": true
+    },
+    {
+      "check": "bootstrap Shapley conservation",
+      "pass": true
+    },
+    {
+      "check": "axis missingness follows matching",
+      "pass": true
+    },
+    {
+      "check": "aligned parallel conservation",
+      "pass": true
+    },
+    {
+      "check": "percentile endpoints",
+      "pass": true
+    },
+    {
+      "check": "basic endpoints",
+      "pass": true
+    },
+    {
+      "check": "normal centered by bias",
+      "pass": true
+    },
+    {
+      "check": "failure proportion blocks intervals",
+      "pass": true
+    },
+    {
+      "check": "tail precision gate",
+      "pass": true
+    },
+    {
+      "check": "constant bootstrap intervals",
+      "pass": true
+    }
+  ],
+  "passed": 27,
+  "total": 27,
+  "iris_R": 499,
+  "accepted_axes": [
+    499,
+    499
+  ],
+  "median_max_angle_deg": 13.457408956276703
+}

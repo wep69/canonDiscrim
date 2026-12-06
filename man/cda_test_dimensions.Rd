@@ -15,7 +15,7 @@ cda_test_dimensions(
 )
 }
 \arguments{
-\item{fit}{A classical or regularized \code{cda_fit} object.}
+\item{fit}{A classical \code{cda_fit} object. Analytic weights are unsupported; permutation requires unweighted rows.}
 
 \item{method}{\code{"bartlett"} or \code{"permutation"}.}
 
@@ -33,7 +33,7 @@ cda_test_dimensions(
 A data frame with sequential tests.
 }
 \description{
-Tests canonical roots sequentially. \code{method="bartlett"} uses the common
+Bartlett tests remaining canonical roots sequentially. Label permutation tests ordered roots against the global null, not sequential conditional nulls. \code{method="bartlett"} uses the common
 Bartlett chi-square approximation to Wilks' Lambda for discriminant roots.
 \code{method="permutation"} permutes group labels, optionally within strata, and
 recomputes the ordered roots. Permutation is recommended when classical
@@ -41,15 +41,15 @@ distributional approximations are questionable and the exchangeability
 scheme matches the design.
 }
 \examples{
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' cda_test_dimensions(fit, method = "bartlett")
-#'
-#' # Permutation test
-#' set.seed(42)
-#' cda_test_dimensions(fit, method = "permutation", R = 199)
-#'
-#' # Both dimensions are significant
-#' td <- cda_test_dimensions(fit)
-#' all(td$p_value < 0.05)
+f <- cda(y=iris[,1:4],group=iris$Species)
+t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+
+# Case cda_test_dimensions-01: Classical Bartlett approximation
+cda_test_dimensions(f,"bartlett")
+
+# Case cda_test_dimensions-02: Global-null label permutation; not a conditional root test
+cda_test_dimensions(f,"permutation",B=19,seed=42)
+
+# Case cda_test_dimensions-03: Truncated fit still uses full spectrum
+cda_test_dimensions(t,"bartlett")
 }

@@ -33,10 +33,25 @@ analysis, sparse discriminant analysis, high-dimensional regularized DA, and
 Gaussian-mixture discriminant analysis.
 }
 \examples{
-fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-           data = iris)
-if (requireNamespace("MASS", quietly = TRUE)) {
-  clf <- cda_classify(fit, method = "lda")
-  predict(clf, iris[1:3, 1:4])
+f <- cda(y=iris[,1:4],group=iris$Species)
+d <- cda_example_data("agro")
+a <- cda(treatment ~ .,data=d)
+
+# Case cda_classify-01: Linear classifier with equal class priors
+if (requireNamespace("MASS",quietly=TRUE)) {
+  cl <- cda_classify(f,method="lda",prior="equal")
+  predict(cl,iris[1:3,1:4])
+}
+
+# Case cda_classify-02: Quadratic classifier; class-specific covariance
+if (requireNamespace("MASS",quietly=TRUE)) {
+  cl <- cda_classify(f,method="qda",prior="sample")
+  predict(cl,iris[51:53,1:4],type="posterior")
+}
+
+# Case cda_classify-03: Linear classifier on simulated agronomic responses
+if (requireNamespace("MASS",quietly=TRUE)) {
+  cl <- cda_classify(a,method="lda")
+  predict(cl,d[1:3,-1,drop=FALSE])
 }
 }

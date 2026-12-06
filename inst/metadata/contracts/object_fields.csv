@@ -1,0 +1,14 @@
+field,type,required,scope,meaning
+schema_version,string,yes,All objects,Independent of package version
+fit_id,string,yes,All objects,Identifier derived from serialized provenance; no personal identifiers in logs
+fit_spec,object,yes,Fit,"Method requested/used, tuning, tol, engine and NA policy"
+sample,object,yes,Fit,"Eligible row IDs, variables, levels, weights semantics and frequency, design and unit ID"
+hypothesis,object,yes,Fit,"One-way, term or contrast; estimability, df and stratum"
+matrices,object,conditional,Fit,H_obs E_obs T_obs E_used and optional H_used; matrix source and divisor
+spectrum,object,conditional,Fit,"Full admissible roots, retained indices, global versus retained shares, numerical rank"
+coordinates,object,conditional,Fit,"Basis, centering, scores, centroid definition and metric ID"
+capabilities,object,yes,Fit,Per-operation allowed/blocked/pending and reason; no implicit inference
+provenance,object,yes,All objects,"Package/backend versions, seeds, audit trail and warnings"
+importance,table,conditional,Attribution,Long unique key; no missing as zero
+bootstrap,object,conditional,Bootstrap,"Plan, replicate IDs, refit specs, failures and alignment metadata"
+geometry,object,conditional,Plot,"Source fit ID, matrices, dimension indices and scale; reproducible plot data"

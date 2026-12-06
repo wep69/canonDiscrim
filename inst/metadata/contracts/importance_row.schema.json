@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:canonDiscrim:importance-row:1.0",
+  "title": "Core transport fields of point attribution rows (R table includes extra rank metadata)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "fit_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "variable": {
+      "type": "string",
+      "minLength": 1
+    },
+    "method_id": {
+      "enum": [
+        "raw_coef",
+        "pooled_coef",
+        "total_coef",
+        "structure_total",
+        "structure_within",
+        "structure_between",
+        "structure_squared",
+        "normalized_square",
+        "power",
+        "parallel_drc",
+        "total_drc",
+        "singh",
+        "mahalanobis_signed",
+        "wilks_partial",
+        "pillai_loss",
+        "hotelling_lawley_loss",
+        "roy_loss",
+        "cat",
+        "shapley",
+        "dominance",
+        "commonality",
+        "permutation_loss",
+        "leave_one_out_variable",
+        "selection_frequency",
+        "subspace_participation",
+        "total_drc_candidate",
+        "weighted_parallel_drc"
+      ]
+    },
+    "estimand": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metric_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "enum": [
+        "axis",
+        "subspace",
+        "pairwise",
+        "global",
+        "contrast",
+        "backend_specific"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dimension": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "contrast_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "estimate": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "denominator": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "signed": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "undefined",
+        "unsupported",
+        "failed",
+        "pending"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bootstrap_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "R_requested": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "R_valid": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "lower": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "upper": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "interval_level": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 1
+    },
+    "interval_method": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "fit_id",
+    "variable",
+    "method_id",
+    "estimand",
+    "metric_id",
+    "scope",
+    "unit",
+    "dimension",
+    "contrast_id",
+    "estimate",
+    "denominator",
+    "signed",
+    "status",
+    "reason",
+    "bootstrap_id",
+    "R_requested",
+    "R_valid",
+    "lower",
+    "upper",
+    "interval_level",
+    "interval_method"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "estimate": {
+            "type": "number"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "estimate": {
+            "type": "null"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scope": {
+            "const": "axis"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "dimension": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "bootstrap_id": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "R_requested": {
+            "type": "null"
+          },
+          "R_valid": {
+            "type": "null"
+          },
+          "lower": {
+            "type": "null"
+          },
+          "upper": {
+            "type": "null"
+          },
+          "interval_level": {
+            "type": "null"
+          },
+          "interval_method": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "R_requested": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "R_valid": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  ]
+}

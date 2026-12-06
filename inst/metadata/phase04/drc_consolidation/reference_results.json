@@ -1,0 +1,139 @@
+{
+  "scope": "independent Python algebra; not R execution",
+  "passed": 33,
+  "total": 33,
+  "checks": [
+    {
+      "check": "1996 table 3 E row 1",
+      "passed": true
+    },
+    {
+      "check": "1996 table 3 T row 1",
+      "passed": true
+    },
+    {
+      "check": "1996 table 3 E row 2",
+      "passed": true
+    },
+    {
+      "check": "1996 table 3 T row 2",
+      "passed": true
+    },
+    {
+      "check": "1996 table 3 E row 3",
+      "passed": true
+    },
+    {
+      "check": "1996 table 3 T row 3",
+      "passed": true
+    },
+    {
+      "check": "Table 3 E sum rounded",
+      "passed": true
+    },
+    {
+      "check": "Table 3 T sum rounded",
+      "passed": true
+    },
+    {
+      "check": "1992 PPVT compatible with rounded input intervals",
+      "passed": true
+    },
+    {
+      "check": "1992 table 1 row 1",
+      "passed": true
+    },
+    {
+      "check": "1992 table 1 row 2",
+      "passed": true
+    },
+    {
+      "check": "1992 table 1 row 3",
+      "passed": true
+    },
+    {
+      "check": "1992 table 1 row 4",
+      "passed": true
+    },
+    {
+      "check": "1992 table 1 row 5",
+      "passed": true
+    },
+    {
+      "check": "1992 table 1 row 6",
+      "passed": true
+    },
+    {
+      "check": "1992 table 1 row 7",
+      "passed": true
+    },
+    {
+      "check": "1992 table 1 row 8",
+      "passed": true
+    },
+    {
+      "check": "classical observed sum",
+      "passed": true
+    },
+    {
+      "check": "classical H and fitted E agree",
+      "passed": true
+    },
+    {
+      "check": "classical Cauchy bound",
+      "passed": true
+    },
+    {
+      "check": "classical total not normalized",
+      "passed": true
+    },
+    {
+      "check": "classical sign invariance",
+      "passed": true
+    },
+    {
+      "check": "classical observed and fitted agree",
+      "passed": true
+    },
+    {
+      "check": "units invariance",
+      "passed": true
+    },
+    {
+      "check": "consistent bTT times rT",
+      "passed": true
+    },
+    {
+      "check": "total DRC abs bTT",
+      "passed": true
+    },
+    {
+      "check": "ridge_reference observed sum",
+      "passed": true
+    },
+    {
+      "check": "ridge_reference H and fitted E agree",
+      "passed": true
+    },
+    {
+      "check": "ridge_reference Cauchy bound",
+      "passed": true
+    },
+    {
+      "check": "ridge_reference total not normalized",
+      "passed": true
+    },
+    {
+      "check": "ridge_reference sign invariance",
+      "passed": true
+    },
+    {
+      "check": "stabilized observed differs from fitted",
+      "passed": true
+    },
+    {
+      "check": "zero parallel with nonzero total",
+      "passed": true
+    }
+  ]
+}

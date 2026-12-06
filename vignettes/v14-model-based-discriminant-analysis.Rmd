@@ -1,6 +1,7 @@
 ---
 title: "Model-based and covariance-heterogeneous discrimination"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{Model-based and covariance-heterogeneous discrimination}
   %\VignetteEngine{knitr::rmarkdown}
@@ -26,3 +27,38 @@ mc <- cda_classify(mm, "mixture")
 ```
 
 These classifiers do not automatically produce a classical canonical interpretation. Their predictive and geometric questions remain explicitly separated.
+
+## When linear separation is inadequate
+
+QDA uses class-specific regularized covariance matrices; kernel classification uses local Gaussian density estimates. The bandwidth and regularization must be tuned inside inner folds. A kernel classifier is not a kernel canonical variate decomposition.
+
+```{r phase09-nonlinear, eval=FALSE}
+set.seed(14)
+X <- matrix(rnorm(400),ncol=2); colnames(X)<-c("x1","x2")
+g <- factor(ifelse(X[,1]*X[,2]>0,"same","opposite"))
+v <- cda_nested_validate(X,g,outer=4,inner=2,seed=14,
+  candidates=list(list(method="ridge"),list(method="qda"),list(method="kernel",bandwidth=.4)))
+v$summary
+```
+
+Compare log loss and Brier score as well as class accuracy. Probability calibration is not guaranteed by good classification accuracy.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 38: High-dimensional and alternative classifiers
+
+![High-dimensional and alternative classifiers. Conceptual diagram; not measured data. Classification performance does not imply classical DRC inference. All preprocessing must be learned on training data.](figures/infographics/09C_38.svg)
+
+Related API: `cda_highdim()`, `cda_predictive_fit()`, `cda_predictive_predict()`.
+
+## Scientific context and sources
+
+Regularized discriminant analysis provides classification context; it is not equivalent to all model-based mixture routes. [@friedman1989].
+
+## References
+
+::: {#refs}
+:::

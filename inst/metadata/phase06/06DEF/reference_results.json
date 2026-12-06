@@ -1,0 +1,160 @@
+{
+  "scope": "Independent Python geometry reference; no R execution",
+  "passed": 38,
+  "total": 38,
+  "checks": [
+    {
+      "check": "Iris has exactly two positive roots",
+      "pass": true
+    },
+    {
+      "check": "SSCP closure",
+      "pass": true
+    },
+    {
+      "check": "canonical fitted error identity",
+      "pass": true
+    },
+    {
+      "check": "canonical H diagonal roots",
+      "pass": true
+    },
+    {
+      "check": "H ellipse metric boundary",
+      "pass": true
+    },
+    {
+      "check": "H ellipse closed",
+      "pass": true
+    },
+    {
+      "check": "E ellipse metric boundary",
+      "pass": true
+    },
+    {
+      "check": "E ellipse closed",
+      "pass": true
+    },
+    {
+      "check": "ridge fitted E identity",
+      "pass": true
+    },
+    {
+      "check": "ridge observed E differs",
+      "pass": true
+    },
+    {
+      "check": "ridge H diagonal",
+      "pass": true
+    },
+    {
+      "check": "whitened observed E identity",
+      "pass": true
+    },
+    {
+      "check": "common transform preserves generalized roots",
+      "pass": true
+    },
+    {
+      "check": "response H projection",
+      "pass": true
+    },
+    {
+      "check": "response E projection",
+      "pass": true
+    },
+    {
+      "check": "rank-one contrast shape",
+      "pass": true
+    },
+    {
+      "check": "no artificial thickness",
+      "pass": true
+    },
+    {
+      "check": "Iris response H rank two",
+      "pass": true
+    },
+    {
+      "check": "rank-two wire within degenerate shape",
+      "pass": true
+    },
+    {
+      "check": "synthetic four groups three canonical roots",
+      "pass": true
+    },
+    {
+      "check": "synthetic E identity",
+      "pass": true
+    },
+    {
+      "check": "synthetic H diagonal",
+      "pass": true
+    },
+    {
+      "check": "synthetic H wire boundary",
+      "pass": true
+    },
+    {
+      "check": "synthetic H ring closure",
+      "pass": true
+    },
+    {
+      "check": "synthetic E wire boundary",
+      "pass": true
+    },
+    {
+      "check": "synthetic E ring closure",
+      "pass": true
+    },
+    {
+      "check": "score centroids equal group mean",
+      "pass": true
+    },
+    {
+      "check": "correlation bound",
+      "pass": true
+    },
+    {
+      "check": "correlation equals direct observed score correlation",
+      "pass": true
+    },
+    {
+      "check": "single display multiplier",
+      "pass": true
+    },
+    {
+      "check": "group 1 centroid boundary",
+      "pass": true
+    },
+    {
+      "check": "group 1 empirical inclusion",
+      "pass": true
+    },
+    {
+      "check": "group 2 centroid boundary",
+      "pass": true
+    },
+    {
+      "check": "group 2 empirical inclusion",
+      "pass": true
+    },
+    {
+      "check": "group 3 centroid boundary",
+      "pass": true
+    },
+    {
+      "check": "group 3 empirical inclusion",
+      "pass": true
+    },
+    {
+      "check": "group 4 centroid boundary",
+      "pass": true
+    },
+    {
+      "check": "group 4 empirical inclusion",
+      "pass": true
+    }
+  ],
+  "bootstrap_draws": 499
+}

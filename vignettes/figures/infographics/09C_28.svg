@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc"><title id="title">28. Read contribution graphics in their own units</title><desc id="desc">A confidence interval overlapping zero is not a universal decision rule across all contribution metrics. Point estimates: Display signed magnitudes and ranks by method and axis. Bootstrap: Show intervals, distributions and usable replication counts. Comparison: Facet incompatible units and label the estimand.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#465E70"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="177" rx="0" fill="#13344B" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="14" height="177" rx="0" fill="#166D9C" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="start">SCIENTIFIC GRAPHICS</text>
+<text x="1375" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="end">canonDiscrim  /  28 of 40</text>
+<text x="65" y="101" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">Read contribution graphics in their own units</text>
+<text x="66" y="211" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#465E70" text-anchor="start">CONCEPTUAL DIAGRAM  •  compare interpretations</text>
+<rect x="66" y="243" width="632" height="195" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="66" y="243" width="8" height="195" rx="4" fill="#166D9C" stroke="none" stroke-width="1"/>
+<text x="89" y="271" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#166D9C" text-anchor="start">A</text>
+<text x="89" y="308" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Point estimates</text>
+<text x="89" y="348" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Display signed magnitudes and ranks by method</text>
+<text x="89" y="379" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">and axis.</text>
+<rect x="742" y="243" width="632" height="195" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="742" y="243" width="8" height="195" rx="4" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="765" y="271" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#127C78" text-anchor="start">B</text>
+<text x="765" y="308" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Bootstrap</text>
+<text x="765" y="348" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Show intervals, distributions and usable</text>
+<text x="765" y="379" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">replication counts.</text>
+<rect x="354" y="482" width="732" height="178" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="354" y="482" width="8" height="178" rx="4" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="377" y="510" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#705297" text-anchor="start">INTERPRETATION</text>
+<text x="377" y="547" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Comparison</text>
+<text x="377" y="587" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Facet incompatible units and label the estimand.</text>
+<line x1="382" y1="438" x2="382" y2="459" stroke="#465E70" stroke-width="2"/>
+<line x1="1058" y1="438" x2="1058" y2="459" stroke="#465E70" stroke-width="2"/>
+<line x1="382" y1="459" x2="1058" y2="459" stroke="#465E70" stroke-width="2"/>
+<line x1="720" y1="459" x2="720" y2="481" stroke="#465E70" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="66" y="690" width="1308" height="121" rx="10" fill="#E7F0F3" stroke="none" stroke-width="1"/>
+<text x="88" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#13344B" text-anchor="start">INTERPRETATION CHECK</text>
+<text x="88" y="752" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">A confidence interval overlapping zero is not a universal decision rule across all contribution</text>
+<text x="88" y="783" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">metrics.</text>
+<text x="66" y="845" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">R entry point: cda_plot_importance()</text>
+<text x="66" y="875" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#465E70" text-anchor="start">Basis: v15, v21</text>
+</svg>

@@ -1,0 +1,871 @@
+{
+  "scope": "Independent Python reference; not R execution or universal calibration",
+  "passed": 203,
+  "total": 203,
+  "checks": [
+    {
+      "check": "A H closed form",
+      "passed": true
+    },
+    {
+      "check": "A E closed form",
+      "passed": true
+    },
+    {
+      "check": "A df",
+      "passed": true
+    },
+    {
+      "check": "A valid Pillai",
+      "passed": true
+    },
+    {
+      "check": "B H closed form",
+      "passed": true
+    },
+    {
+      "check": "B E closed form",
+      "passed": true
+    },
+    {
+      "check": "B df",
+      "passed": true
+    },
+    {
+      "check": "B valid Pillai",
+      "passed": true
+    },
+    {
+      "check": "A:B H closed form",
+      "passed": true
+    },
+    {
+      "check": "A:B E closed form",
+      "passed": true
+    },
+    {
+      "check": "A:B df",
+      "passed": true
+    },
+    {
+      "check": "A:B valid Pillai",
+      "passed": true
+    },
+    {
+      "check": "split SSCP complete decomposition",
+      "passed": true
+    },
+    {
+      "check": "orthogonal transform energy",
+      "passed": true
+    },
+    {
+      "check": "moments reconstruct mean stratum",
+      "passed": true
+    },
+    {
+      "check": "between residual df",
+      "passed": true
+    },
+    {
+      "check": "between dimension",
+      "passed": true
+    },
+    {
+      "check": "between valid Pillai",
+      "passed": true
+    },
+    {
+      "check": "time residual df",
+      "passed": true
+    },
+    {
+      "check": "time dimension",
+      "passed": true
+    },
+    {
+      "check": "time valid Pillai",
+      "passed": true
+    },
+    {
+      "check": "between:time residual df",
+      "passed": true
+    },
+    {
+      "check": "between:time dimension",
+      "passed": true
+    },
+    {
+      "check": "between:time valid Pillai",
+      "passed": true
+    },
+    {
+      "check": "time basis invariant",
+      "passed": true
+    },
+    {
+      "check": "interaction basis invariant",
+      "passed": true
+    },
+    {
+      "check": "repeated intercept Wald direct",
+      "passed": true
+    },
+    {
+      "check": "CRD whole-plot df",
+      "passed": true
+    },
+    {
+      "check": "CRD subplot df",
+      "passed": true
+    },
+    {
+      "check": "CRD whole H balanced",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 0",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 0",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 0",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 0",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 1",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 1",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 1",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 1",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 2",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 2",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 2",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 2",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 3",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 3",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 3",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 3",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 4",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 4",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 4",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 4",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 5",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 5",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 5",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 5",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 6",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 6",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 6",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 6",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 7",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 7",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 7",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 7",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 8",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 8",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 8",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 8",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 9",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 9",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 9",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 9",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 10",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 10",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 10",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 10",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 11",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 11",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 11",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 11",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 12",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 12",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 12",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 12",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 13",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 13",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 13",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 13",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 14",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 14",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 14",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 14",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 15",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 15",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 15",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 15",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 16",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 16",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 16",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 16",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 17",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 17",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 17",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 17",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 18",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 18",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 18",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 18",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves block 19",
+      "passed": true
+    },
+    {
+      "check": "A randomization preserves profiles 19",
+      "passed": true
+    },
+    {
+      "check": "B randomization preserves profile sums 19",
+      "passed": true
+    },
+    {
+      "check": "block bootstrap balance 19",
+      "passed": true
+    },
+    {
+      "check": "whitening crossproduct 0",
+      "passed": true
+    },
+    {
+      "check": "GLS H 0",
+      "passed": true
+    },
+    {
+      "check": "GLS E 0",
+      "passed": true
+    },
+    {
+      "check": "REML objective 0",
+      "passed": true
+    },
+    {
+      "check": "whitening crossproduct 0.1",
+      "passed": true
+    },
+    {
+      "check": "GLS H 0.1",
+      "passed": true
+    },
+    {
+      "check": "GLS E 0.1",
+      "passed": true
+    },
+    {
+      "check": "REML objective 0.1",
+      "passed": true
+    },
+    {
+      "check": "whitening crossproduct 0.8",
+      "passed": true
+    },
+    {
+      "check": "GLS H 0.8",
+      "passed": true
+    },
+    {
+      "check": "GLS E 0.8",
+      "passed": true
+    },
+    {
+      "check": "REML objective 0.8",
+      "passed": true
+    },
+    {
+      "check": "whitening crossproduct 5",
+      "passed": true
+    },
+    {
+      "check": "GLS H 5",
+      "passed": true
+    },
+    {
+      "check": "GLS E 5",
+      "passed": true
+    },
+    {
+      "check": "REML objective 5",
+      "passed": true
+    },
+    {
+      "check": "whitening crossproduct 50",
+      "passed": true
+    },
+    {
+      "check": "GLS H 50",
+      "passed": true
+    },
+    {
+      "check": "GLS E 50",
+      "passed": true
+    },
+    {
+      "check": "REML objective 50",
+      "passed": true
+    },
+    {
+      "check": "REML dense vs fast ratio",
+      "passed": true
+    },
+    {
+      "check": "REML no worse than endpoints",
+      "passed": true
+    },
+    {
+      "check": "restricted null contrast zero",
+      "passed": true
+    },
+    {
+      "check": "refitted null draws finite",
+      "passed": true
+    },
+    {
+      "check": "refitted ratios vary",
+      "passed": true
+    },
+    {
+      "check": "Monte Carlo correction",
+      "passed": true
+    },
+    {
+      "check": "split-split A H",
+      "passed": true
+    },
+    {
+      "check": "split-split A E",
+      "passed": true
+    },
+    {
+      "check": "split-split A df",
+      "passed": true
+    },
+    {
+      "check": "split-split A valid Pillai",
+      "passed": true
+    },
+    {
+      "check": "split-split B H",
+      "passed": true
+    },
+    {
+      "check": "split-split B E",
+      "passed": true
+    },
+    {
+      "check": "split-split B df",
+      "passed": true
+    },
+    {
+      "check": "split-split B valid Pillai",
+      "passed": true
+    },
+    {
+      "check": "split-split A:B H",
+      "passed": true
+    },
+    {
+      "check": "split-split A:B E",
+      "passed": true
+    },
+    {
+      "check": "split-split A:B df",
+      "passed": true
+    },
+    {
+      "check": "split-split A:B valid Pillai",
+      "passed": true
+    },
+    {
+      "check": "split-split C H",
+      "passed": true
+    },
+    {
+      "check": "split-split C E",
+      "passed": true
+    },
+    {
+      "check": "split-split C df",
+      "passed": true
+    },
+    {
+      "check": "split-split C valid Pillai",
+      "passed": true
+    },
+    {
+      "check": "split-split A:C H",
+      "passed": true
+    },
+    {
+      "check": "split-split A:C E",
+      "passed": true
+    },
+    {
+      "check": "split-split A:C df",
+      "passed": true
+    },
+    {
+      "check": "split-split A:C valid Pillai",
+      "passed": true
+    },
+    {
+      "check": "split-split B:C H",
+      "passed": true
+    },
+    {
+      "check": "split-split B:C E",
+      "passed": true
+    },
+    {
+      "check": "split-split B:C df",
+      "passed": true
+    },
+    {
+      "check": "split-split B:C valid Pillai",
+      "passed": true
+    },
+    {
+      "check": "split-split A:B:C H",
+      "passed": true
+    },
+    {
+      "check": "split-split A:B:C E",
+      "passed": true
+    },
+    {
+      "check": "split-split A:B:C df",
+      "passed": true
+    },
+    {
+      "check": "split-split A:B:C valid Pillai",
+      "passed": true
+    },
+    {
+      "check": "split-split complete SSCP decomposition",
+      "passed": true
+    },
+    {
+      "check": "split-split moments middle",
+      "passed": true
+    },
+    {
+      "check": "split-split moments whole",
+      "passed": true
+    },
+    {
+      "check": "split-split bootstrap balance 0",
+      "passed": true
+    },
+    {
+      "check": "B permutes whole C profiles 0",
+      "passed": true
+    },
+    {
+      "check": "C preserves subplot sums 0",
+      "passed": true
+    },
+    {
+      "check": "split-split bootstrap balance 1",
+      "passed": true
+    },
+    {
+      "check": "B permutes whole C profiles 1",
+      "passed": true
+    },
+    {
+      "check": "C preserves subplot sums 1",
+      "passed": true
+    },
+    {
+      "check": "split-split bootstrap balance 2",
+      "passed": true
+    },
+    {
+      "check": "B permutes whole C profiles 2",
+      "passed": true
+    },
+    {
+      "check": "C preserves subplot sums 2",
+      "passed": true
+    },
+    {
+      "check": "split-split bootstrap balance 3",
+      "passed": true
+    },
+    {
+      "check": "B permutes whole C profiles 3",
+      "passed": true
+    },
+    {
+      "check": "C preserves subplot sums 3",
+      "passed": true
+    },
+    {
+      "check": "split-split bootstrap balance 4",
+      "passed": true
+    },
+    {
+      "check": "B permutes whole C profiles 4",
+      "passed": true
+    },
+    {
+      "check": "C preserves subplot sums 4",
+      "passed": true
+    },
+    {
+      "check": "split-split bootstrap balance 5",
+      "passed": true
+    },
+    {
+      "check": "B permutes whole C profiles 5",
+      "passed": true
+    },
+    {
+      "check": "C preserves subplot sums 5",
+      "passed": true
+    },
+    {
+      "check": "split-split bootstrap balance 6",
+      "passed": true
+    },
+    {
+      "check": "B permutes whole C profiles 6",
+      "passed": true
+    },
+    {
+      "check": "C preserves subplot sums 6",
+      "passed": true
+    },
+    {
+      "check": "split-split bootstrap balance 7",
+      "passed": true
+    },
+    {
+      "check": "B permutes whole C profiles 7",
+      "passed": true
+    },
+    {
+      "check": "C preserves subplot sums 7",
+      "passed": true
+    },
+    {
+      "check": "split-split bootstrap balance 8",
+      "passed": true
+    },
+    {
+      "check": "B permutes whole C profiles 8",
+      "passed": true
+    },
+    {
+      "check": "C preserves subplot sums 8",
+      "passed": true
+    },
+    {
+      "check": "split-split bootstrap balance 9",
+      "passed": true
+    },
+    {
+      "check": "B permutes whole C profiles 9",
+      "passed": true
+    },
+    {
+      "check": "C preserves subplot sums 9",
+      "passed": true
+    },
+    {
+      "check": "split-split bootstrap balance 10",
+      "passed": true
+    },
+    {
+      "check": "B permutes whole C profiles 10",
+      "passed": true
+    },
+    {
+      "check": "C preserves subplot sums 10",
+      "passed": true
+    },
+    {
+      "check": "split-split bootstrap balance 11",
+      "passed": true
+    },
+    {
+      "check": "B permutes whole C profiles 11",
+      "passed": true
+    },
+    {
+      "check": "C preserves subplot sums 11",
+      "passed": true
+    }
+  ],
+  "mixed": {
+    "true_ratio": 0.8,
+    "estimated_ratio": 1.3614115258843091,
+    "dense_ratio": 1.3614115252598042,
+    "null_ratio": 1.4310456687175082,
+    "Pillai": 0.05868076829095503,
+    "B": 99,
+    "p_value": 0.28
+  },
+  "null_size": [
+    {
+      "method": "split_A_correct",
+      "replications": 1000,
+      "rejections": 39,
+      "rate": 0.039,
+      "wilson_lower": 0.028658960904180485,
+      "wilson_upper": 0.052869310419501346
+    },
+    {
+      "method": "split_B_correct",
+      "replications": 1000,
+      "rejections": 49,
+      "rate": 0.049,
+      "wilson_lower": 0.037261034647360615,
+      "wilson_upper": 0.06419070150661013
+    },
+    {
+      "method": "naive_A_independent_rows",
+      "replications": 1000,
+      "rejections": 569,
+      "rate": 0.569,
+      "wilson_lower": 0.5381003510964657,
+      "wilson_upper": 0.5993715562325277
+    },
+    {
+      "method": "repeated_time_nonspherical",
+      "replications": 1000,
+      "rejections": 51,
+      "rate": 0.051,
+      "wilson_lower": 0.03900094277526684,
+      "wilson_upper": 0.06643548634476165
+    },
+    {
+      "method": "repeated_interaction_nonspherical",
+      "replications": 1000,
+      "rejections": 53,
+      "rate": 0.053,
+      "wilson_lower": 0.04074650524859452,
+      "wilson_upper": 0.06867461683749176
+    }
+  ],
+  "seed": 7072026
+}

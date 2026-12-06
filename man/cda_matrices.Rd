@@ -7,7 +7,7 @@
 cda_matrices(fit)
 }
 \arguments{
-\item{fit}{A \code{cda_fit} object.}
+\item{fit}{A one-way or native term/contrast CDA fit.}
 }
 \value{
 A named list.
@@ -16,14 +16,18 @@ A named list.
 Extract SSCP and covariance matrices
 }
 \examples{
-fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-           data = iris)
-M <- cda_matrices(fit)
-names(M)
+f <- cda(y=iris[,1:4],group=iris$Species)
+r <- cda(y=iris[,1:4],group=iris$Species,method="ridge",lambda=.2)
+m <- lm(cbind(Sepal.Length,Sepal.Width) ~ Species + Petal.Length,data=iris)
+h <- cda_term(m,"Species",reference=FALSE)
 
-# Total SSCP equals between plus within
-all.equal(M$T, M$E + M$H, check.attributes = FALSE)
+# Case cda_matrices-01: Observed one-way decomposition
+M <- cda_matrices(f)
+all.equal(M$T,M$H+M$E)
 
-# Within-group matrix dimensions
-dim(M$E)
+# Case cda_matrices-02: Fitted residual scatter in ridge
+cda_matrices(r)$E_used
+
+# Case cda_matrices-03: Selected effect H, not global model H
+cda_matrices(h)$H
 }

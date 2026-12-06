@@ -13,26 +13,25 @@
 #' @param render Render immediately when `output != "rmd"`.
 #' @param confidence Add chi-square confidence-circle grouping.
 #' @param level Confidence level.
+#' @details The companion .fit.rds is retained for subsequent rendering and may contain raw data. Protect both files. For summary-only HTML use cda_report_bundle.
 #' @return Invisibly, the created source path or rendered document path.
 #' @export
 #' @examples
-#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'#'            data = iris)
-#'#' \dontrun{
-#'#'   report <- cda_report(fit, output = "html")
-#'#'   browseURL(report)
-#'#' }
-#'#'
-#'#' # Report file path
-#'#' \dontrun{
-#'#'   report <- cda_report(fit, output = "html")
-#'#'   file.exists(report)
-#'#' }
-#'#'
-#'#' # Report includes MANOVA, diagnostics, and visualization
-#'#' \dontrun{
-#'#'   cda_report(fit, output = "html")
-#'#' }
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' d <- cda_example_data("agro")
+#' a <- cda(treatment ~ .,data=d)
+#'
+#' # Case cda_report-01: Write R Markdown and companion data locally
+#' p <- cda_report(f,file=tempfile(fileext=".Rmd"),output="rmd")
+#' file.exists(p,paste0(p,".fit.rds"))
+#'
+#' # Case cda_report-02: Agricultural report without confidence circles
+#' cda_report(a,file=tempfile(fileext=".Rmd"),confidence=FALSE,title="Simulated treatment analysis")
+#'
+#' # Case cda_report-03: Render HTML manually when Pandoc is available
+#' \dontrun{
+#' cda_report(f,file=tempfile(fileext=".Rmd"),output="html",render=TRUE,level=.9)
+#' }
 cda_report <- function(fit, file="canonDiscrim_report.Rmd",
                        output=c("rmd","html","docx","pdf"),
                        title="Canonical Discriminant Analysis Report", render=FALSE,
@@ -47,9 +46,9 @@ cda_report <- function(fit, file="canonDiscrim_report.Rmd",
   }
   dir.create(dirname(normalizePath(file,mustWork=FALSE)),recursive=TRUE,showWarnings=FALSE)
   savefile <- paste0(file,".fit.rds"); saveRDS(fit,savefile)
-  ## The serialised fit only exists so the Rmd can render itself. When
-  ## no render happens, leaving it beside the source is detritus.
-  if (!isTRUE(render)) on.exit(unlink(savefile), add = TRUE)
+  ## Keep the companion fit so the source remains renderable.
+  ## It may contain raw data; the user must protect both files.
+  if (!isTRUE(render) || output == "rmd") message("The companion .fit.rds contains analysis data; keep it with the Rmd and protect it appropriately.")
   fmt <- switch(output,html="html_document",docx="word_document",pdf="pdf_document",rmd="html_document")
   txt <- c(
     "---", paste0("title: \"",gsub('"','\\\\"',title),"\""), "output:", paste0("  ",fmt,":"), "    toc: true", "---", "",

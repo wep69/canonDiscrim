@@ -48,24 +48,18 @@ yields the familiar chi-square confidence circle.
 The classical circle conditions on the estimated canonical axes and therefore
 does not include uncertainty in those axes. \code{method="bootstrap-radius"} uses
 aligned bootstrap centroid replicates from \code{cda_stability()} and defines a
-circular radius from the empirical quantile of Euclidean centroid displacement.
+circular radius from the empirical quantile of Euclidean centroid displacement, conditional on jointly matched simple axes. This radius is exploratory; region calibration is pending.
 }
 \examples{
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' cc <- cda_confidence_circles(fit, level = 0.95, method = "chi-square")
-#' print(cc)
-#'
-#' # Bootstrap circles
-#' set.seed(42)
-#' cc_boot <- cda_confidence_circles(fit, level = 0.95,
-#'                                   method = "bootstrap-radius", R = 99)
-#' print(cc_boot)
-#'
-#' # Group radii
-#' cc$centers[, c("group", "radius", "n")]
-}
-\references{
-Krzanowski WJ (1989). On confidence regions in canonical variate
-analysis. Biometrika 76(1):107-116. doi:10.1093/biomet/76.1.107.
+f <- cda(y=iris[,1:4],group=iris$Species)
+
+# Case cda_confidence_circles-01: Conditional chi-square circles
+cda_confidence_circles(f,level=.95)$centers
+
+# Case cda_confidence_circles-02: Compressed frequencies interpreted as independent replicates
+w <- cda(y=iris[,1:4],group=iris$Species,frequency=rep(2,nrow(iris)))
+cda_confidence_circles(w,sample_size="frequency")$centers
+
+# Case cda_confidence_circles-03: Descriptive bootstrap-radius circles; tiny R for demonstration
+cda_confidence_circles(f,method="bootstrap-radius",R=30,seed=12)$centers
 }

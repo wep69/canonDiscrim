@@ -1,0 +1,71 @@
+test_that("02C: integer frequencies reproduce expanded classical fit", {
+  X <- as.matrix(iris[,1:4]); g <- iris$Species
+  f <- rep(c(1,2,4,0),length.out=nrow(X)); ii <- rep(seq_len(nrow(X)),f)
+  a <- cda(y=X,group=g,frequency=f,method="classical")
+  b <- cda(y=X[ii,],group=g[ii],method="classical")
+  sign <- sign(colSums(coef(a)*coef(b)))
+  expect_equal(a$data_info$rows_used,which(f>0)); expect_equal(a$data_info$weights$rows_zero_mass,which(f==0))
+  expect_equal(a$prior,b$prior); expect_equal(a$data_info$n_frequency,sum(f))
+  for (type in c("total","pooled","between"))
+    expect_equal(cda_structure(a,type),sweep(cda_structure(b,type),2,sign,"*"),tolerance=1e-8)
+  for (type in c("raw","pooled","total"))
+    expect_equal(coef(a,type=type),sweep(coef(b,type=type),2,sign,"*"),tolerance=1e-8)
+  expect_equal(cda_test_dimensions(a),cda_test_dimensions(b),tolerance=1e-8)
+})
+test_that("02C: analytic weights times frequency reproduce expanded weighted fit", {
+  X <- as.matrix(iris[,1:4]); g <- iris$Species; f <- rep(c(1,2,3),50); w <- rep(c(.5,1,2,3,4),30)
+  ii <- rep(seq_len(nrow(X)),f)
+  a <- cda(y=X,group=g,weights=w,frequency=f,method="classical")
+  b <- cda(y=X[ii,],group=g[ii],weights=w[ii],method="classical")
+  expect_equal(a$matrices,b$matrices,tolerance=1e-8)
+  expect_equal(a$prior,b$prior,tolerance=1e-8)
+  expect_equal(a$data_info$weights$analytic,w)
+  expect_error(cda_test_dimensions(a),"analytic weights")
+})
+test_that("02C: original lengths, missing rows and integer counts are enforced", {
+  X <- as.matrix(iris[,1:4]); g <- iris$Species; X[3,1] <- NA_real_
+  expect_error(cda(y=X,group=g,weights=rep(1,149)),"original input length")
+  expect_error(cda(y=X,group=g,frequency=rep(1.5,150)),"integer")
+  expect_error(cda(y=X,group=g,weights=rep(1,151)),"original input length")
+  w <- seq_len(150); f <- c(rep(1,149),0)
+  a <- cda(y=X,group=g,weights=w,frequency=f)
+  expect_equal(a$data_info$rows_used,setdiff(1:150,c(3,150)))
+  expect_equal(a$data_info$weights$analytic,as.numeric(w[a$data_info$rows_used]))
+})
+test_that("02C: zero mass rows and whole zero groups are handled explicitly", {
+  X <- as.matrix(iris[,1:4]); g <- iris$Species; w <- rep(1,150); w[1] <- 0
+  X[1,] <- 1e100
+  a <- cda(y=X,group=g,weights=w); b <- cda(y=X[-1,],group=g[-1])
+  expect_equal(a$matrices,b$matrices,tolerance=1e-8)
+  expect_error(cda(y=X,group=g,weights=as.numeric(g!="setosa")),"zero total case weight")
+})
+test_that("02C: two-group structural correlations are defined when nonconstant", {
+  ii <- iris$Species!="virginica"
+  a <- cda(y=iris[ii,1:4],group=droplevels(iris$Species[ii]))
+  expect_true(all(is.finite(cda_structure(a,"between"))))
+  expect_equal(abs(as.numeric(cda_structure(a,"between"))),rep(1,4),tolerance=1e-8)
+})
+test_that("02C: unsupported weighted backends stop before dropping weights", {
+  X <- iris[,1:4]; g <- iris$Species; f <- rep(2,150)
+  for (m in c("sparse","resistant")) expect_error(cda(y=X,group=g,method=m,frequency=f),"does not yet support")
+  expect_error(cda(y=X,group=g,engine="candisc",frequency=f),"does not yet support")
+  a <- cda(y=X,group=g,frequency=f)
+  expect_error(cda_stability(a,R=3),"does not yet support")
+  expect_error(cda_test_dimensions(a,method="permutation",B=3),"does not yet support")
+  expect_error(cda_manova(a),"does not yet support")
+  expect_error(cda_classify(a),"does not yet support")
+  expect_error(cda_univariate(a),"does not yet support")
+  expect_error(cda_select(a,method="stepwise"),"does not yet support")
+})
+test_that("02C: classical Bartlett is not reused for regularized fits", {
+  a <- cda(y=iris[,1:4],group=iris$Species,method="ridge",lambda=.2)
+  expect_error(cda_test_dimensions(a),"classical CDA")
+  expect_error(cda_test_dimensions(a,method="permutation",B=3),"classical CDA")
+})
+test_that("02C: Kish effective size counts replicated independent rows", {
+  a <- cda(y=iris[,1:4],group=iris$Species,frequency=rep(3,150))
+  c <- cda_confidence_circles(a,sample_size="kish")
+  d <- cda_confidence_circles(a,sample_size="frequency")
+  expect_equal(c$centers,d$centers,tolerance=1e-10)
+  expect_equal(c$centers$n,rep(150,3),tolerance=1e-10)
+})

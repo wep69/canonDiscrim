@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc"><title id="title">26. Coverage pilot: nominal 95% is not observed 95%</title><desc id="desc">The pilot found undercoverage. It does not establish universal interval performance; calibration remains open. Eight blocks: 87% observed coverage (100 simulated experiments). Twenty blocks: 89% observed coverage (100 simulated experiments). Interpretation: Scenario-specific, Monte Carlo uncertainty remains.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#465E70"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="177" rx="0" fill="#13344B" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="14" height="177" rx="0" fill="#92600C" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="start">BOOTSTRAP AND STABILITY</text>
+<text x="1375" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="end">canonDiscrim  /  26 of 40</text>
+<text x="65" y="101" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">Coverage pilot: nominal 95% is not observed 95%</text>
+<text x="66" y="228" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#465E70" text-anchor="start">07D.5 block-resampling pilot • variable 1 • 100 experiments per scenario</text>
+<text x="1243.0" y="266" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#92600C" text-anchor="end">95% nominal</text>
+<text x="66" y="362" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#13344B" text-anchor="start">8 blocks</text>
+<rect x="312" y="335" width="980" height="48" rx="4" fill="#E1E9ED" stroke="none" stroke-width="1"/>
+<rect x="312" y="335" width="852.6" height="48" rx="4" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="1150.6" y="368" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="end">87%</text>
+<text x="312" y="414" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#465E70" text-anchor="start">Monte Carlo SE: 3.36 percentage points</text>
+<text x="66" y="494" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#13344B" text-anchor="start">20 blocks</text>
+<rect x="312" y="467" width="980" height="48" rx="4" fill="#E1E9ED" stroke="none" stroke-width="1"/>
+<rect x="312" y="467" width="872.2" height="48" rx="4" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="1170.2" y="500" font-family="DejaVu Sans, sans-serif" font-size="26" font-weight="700" fill="#FFFFFF" text-anchor="end">89%</text>
+<text x="312" y="546" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#465E70" text-anchor="start">Monte Carlo SE: 3.13 percentage points</text>
+<line x1="1243.0" y1="278" x2="1243.0" y2="554" stroke="#92600C" stroke-width="4" stroke-dasharray="8 6"/>
+<line x1="312" y1="563" x2="312" y2="572" stroke="#465E70" stroke-width="1"/>
+<text x="312" y="600" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#465E70" text-anchor="middle">0%</text>
+<line x1="557.0" y1="563" x2="557.0" y2="572" stroke="#465E70" stroke-width="1"/>
+<text x="557.0" y="600" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#465E70" text-anchor="middle">25%</text>
+<line x1="802.0" y1="563" x2="802.0" y2="572" stroke="#465E70" stroke-width="1"/>
+<text x="802.0" y="600" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#465E70" text-anchor="middle">50%</text>
+<line x1="1047.0" y1="563" x2="1047.0" y2="572" stroke="#465E70" stroke-width="1"/>
+<text x="1047.0" y="600" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#465E70" text-anchor="middle">75%</text>
+<line x1="1292" y1="563" x2="1292" y2="572" stroke="#465E70" stroke-width="1"/>
+<text x="1292" y="600" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#465E70" text-anchor="middle">100%</text>
+<text x="66" y="650" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#13344B" text-anchor="start">Observed coverage of nominal 95% pointwise Parallel DRC intervals.</text>
+<rect x="66" y="690" width="1308" height="121" rx="10" fill="#E7F0F3" stroke="none" stroke-width="1"/>
+<text x="88" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#13344B" text-anchor="start">INTERPRETATION CHECK</text>
+<text x="88" y="752" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">The pilot found undercoverage. It does not establish universal interval performance; calibration</text>
+<text x="88" y="783" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">remains open.</text>
+<text x="66" y="845" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">R entry point: cda_bootstrap_intervals()</text>
+<text x="66" y="875" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#465E70" text-anchor="start">Basis: 07D.5 independent simulation, coverage_summary.csv</text>
+</svg>

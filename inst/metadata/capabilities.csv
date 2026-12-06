@@ -1,7 +1,7 @@
 method,engine,p_ge_n,sparse,heterocov,canonical_coordinates,predictive,classical_root_inference,validation_tier
 classical,native,no,no,no,yes,yes,yes,validated-core
-ridge,native,yes,no,partial,yes,yes,no,validated-core
-shrinkage_geometry,corpcor/native,yes,no,partial,yes,yes,no,adapter
+ridge,native,yes,no,partial,yes,yes,no,R-runtime-pending
+shrinkage_geometry,native diagonal shrinkage,yes,no,partial,yes,yes,no,R-runtime-pending
 resistant_geometry,MASS::cov.rob,limited,no,partial,yes,yes,no,sensitivity
 sparse_geometry,sparseLDA::sda,yes,yes,partial,yes,yes,no,adapter
 lda,MASS::lda,no,no,no,projection,yes,n/a,adapter

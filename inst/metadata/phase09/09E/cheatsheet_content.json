@@ -1,0 +1,170 @@
+[
+  [
+    "01 | Fit, inspect, interpret",
+    "Begin with one independent row per experimental unit and complete, named responses.",
+    [
+      [
+        "Classical geometry",
+        "library(canonDiscrim)\nX <- iris[,1:4]; g <- iris$Species\nf <- cda(y=X, group=g, method=\"classical\")\ncda_dimensions(f)\ncda_sscp(f)\ncda_diagnose(f)",
+        "H describes selected separation; E describes residual scatter. For a term, H + E is not necessarily global T."
+      ],
+      [
+        "Ridge sensitivity",
+        "r <- cda(y=X,group=g,method=\"ridge\",lambda=.2)\ncda_regularization(r)\ncda_dimensions(r)",
+        "Inspect observed and fitted geometry separately. Do not attach classical p-values to regularized directions."
+      ],
+      [
+        "Interpretation",
+        "cda_scores(f)\ncda_centroids(f)\ncda_coefficients(f)\ncda_structure_table(f)",
+        "Axis signs are arbitrary; near-tied roots may identify a subspace more reliably than individual axes."
+      ]
+    ]
+  ],
+  [
+    "02 | Variable contributions",
+    "Define the estimand before comparing traits; avoid a pooled rank of unlike methods.",
+    [
+      [
+        "Classical and structural measures",
+        "f <- cda(y=iris[,1:4],group=iris$Species)\na <- cda_importance(f,c(\"coefficients\",\"structure\",\"potency\",\"drc\"))\ncda_importance_compare(a)\ncda_drc(f)",
+        "Parallel DRC is signed and additive within a specified direction; total DRC is a length ratio and not additive."
+      ],
+      [
+        "Joint contributions and loss",
+        "cda_drc_subset(f,c(\"Petal.Length\",\"Petal.Width\"))\ncda_importance(f,c(\"loss\",\"shapley\",\"dominance\",\"commonality\"))\ncda_subspace_importance(f)",
+        "Fixed H/E subset games are not refitted predictive importance. Shared commonality overlaps across traits; projector leverage is not separation partition."
+      ],
+      [
+        "Suppression and visual agreement",
+        "cda_suppression(f)\ncda_importance_agreement(cda_importance(f,c(\"shapley\",\"dominance\")))\ncda_plot_importance(cda_importance(f,\"drc\"),\"rank_heatmap\",columns=1:4)",
+        "Flags are exploratory, not formal suppression tests. Report method, metric, unit and dimension."
+      ]
+    ]
+  ],
+  [
+    "03 | Bootstrap and ranking",
+    "Use the experimental sampling unit, keep all failures and match axes to the reference.",
+    [
+      [
+        "Common resampling plan",
+        "f <- cda(y=iris[,1:4],group=iris$Species)\nb <- cda_bootstrap(f,R=999,seed=14)\na <- cda_bootstrap_importance(b,c(\"drc\",\"loss\"))",
+        "Default is stratified independent-row resampling. Cluster and complex designs require their own valid routes."
+      ],
+      [
+        "Pointwise intervals",
+        "cda_bootstrap_intervals(a,level=.95,method=\"percentile\")\ncda_plot_bootstrap_importance(a,columns=1:4)",
+        "Report requested and valid counts, rejected axes and interval status. Coverage is not certified; a pilot found 87% and 89% at nominal 95%."
+      ],
+      [
+        "Ranks and regions",
+        "cda_rank_stability(a,top_k=2)\ncc <- cda_bootstrap_centroids(b,coordinates=\"fixed\")\nrr <- cda_centroid_regions(cc)\ncda_plot_triplot(cda_score_geometry(f,regions=rr))",
+        "Fixed and refitted coordinates answer different questions. Rank frequencies are descriptive, not rank confidence intervals or FDR control."
+      ]
+    ]
+  ],
+  [
+    "04 | Graphics and export",
+    "Show observed and fitted geometry with explicit scales and genuine dimensions.",
+    [
+      [
+        "H, E and T",
+        "f <- cda(y=iris[,1:4],group=iris$Species)\ncda_matrix_plot(f,annotate=TRUE)\nh <- cda_he_geometry(f,space=\"canonical\")\ncda_plot_he(h)",
+        "Native HE plots are effect-size displays. Intersection is not a significance test."
+      ],
+      [
+        "Triplot and 3D response coordinates",
+        "p <- cda_plot_triplot(cda_score_geometry(f))\nif (requireNamespace(\"plotly\",quietly=TRUE)) {\n  cda_plot_he3d(cda_he_geometry(f,dims=1:3,space=\"response\"))\n}",
+        "Iris has only two canonical axes; response-space 3D is not canonical 3D. Structural vector scales differ from score scales."
+      ],
+      [
+        "Publication output",
+        "cda_export_figure(p,tempfile(fileext=\".pdf\"))\nif(capabilities(\"cairo\"))\n  cda_export_figure(p,tempfile(fileext=\".svg\"))",
+        "Static exports require compatible devices; Plotly HTML needs htmlwidgets and Pandoc. Do not overwrite previous files."
+      ]
+    ]
+  ],
+  [
+    "05 | Agricultural fixed effects",
+    "Use explicit treatment factors, blocks and unit identifiers; distinguish cells and marginal means.",
+    [
+      [
+        "Simulated factorial RCBD",
+        "set.seed(41)\nd <- expand.grid(N=c(\"low\",\"high\"),P=c(\"low\",\"high\"),block=1:8)\nd$height <- 10+2*(d$N==\"high\")+rnorm(nrow(d))\nd$yield <- 5+3*(d$P==\"high\")+rnorm(nrow(d))\na <- cda_agri_design(d,c(\"height\",\"yield\"),c(\"N\",\"P\"),\n                     \"RCBD\",block=\"block\")",
+        "Simulated data only. RCBD requires complete blocks. Unit-level independence must follow the actual randomization."
+      ],
+      [
+        "Effect-specific geometry and means",
+        "f <- cda_agri_term(a,\"N\",type=\"III\")\ncda_importance(f,\"drc\")\ncda_agri_means(a,fit=f,by=\"N\")",
+        "Type II and III hypotheses differ in unbalanced designs. Projected means treat fitted directions as fixed."
+      ],
+      [
+        "Summary and planned contrasts",
+        "cda_agri_summary(a,inference=\"classical\",adjust=\"holm\")\n?cda_agri_contrast\n?cda_agri_trend",
+        "Specify meaningful contrasts and real dose values. Holm adjustment uses the declared family only when all p-values exist."
+      ]
+    ]
+  ],
+  [
+    "06 | Multiple error strata",
+    "Whole plots, subplots and repeated profiles must not be resampled as unrelated rows.",
+    [
+      [
+        "Simulated balanced split plot",
+        "set.seed(707)\nd <- expand.grid(A=letters[1:3],B=1:3,block=1:8)\nd$unit <- interaction(d$block,d$A,drop=TRUE)\nd$y <- as.integer(factor(d$A))+d$B+rnorm(nrow(d))\nd$v <- as.integer(factor(d$A))*d$B+rnorm(nrow(d))\ns <- cda_agri_splitplot(d,c(\"y\",\"v\"),\"A\",\"B\",\"unit\",\"block\")",
+        "A uses whole-plot error; B and A:B use subplot error. Three-level design uses cda_agri_splitsplit()."
+      ],
+      [
+        "Inference and attribution",
+        "cda_agri_stratum_test(s,\"A\",method=\"classical\")\nf <- cda_agri_stratum_cda(s,\"A\")\ncda_importance(f,\"drc\")",
+        "Randomization requires the actual assignment mechanism. Nonseparable covariance uses Wald and refitted null inference, not classical MANOVA."
+      ],
+      [
+        "Complex bootstrap",
+        "b <- cda_agri_bootstrap(s,\"A\",B=999,seed=7,\n                       resample_blocks=TRUE)\ncda_agri_bootstrap_importance(b,methods=\"drc\")",
+        "Only confirm sampled-block bootstrap if blocks are independent sampled units. See temporal, mixed and covariance manuals; coverage and convergence require auditing."
+      ]
+    ]
+  ],
+  [
+    "07 | High dimension and prediction",
+    "Prediction-only objects are distinct from native canonical geometry.",
+    [
+      [
+        "Low-rank ridge",
+        "set.seed(3); z <- matrix(rnorm(30*120),30,120)\ng <- rep(1:3,each=10)\nh <- cda_highdim(z,g,lambda=.2,n_dims=2)\nh$diagnostics",
+        "Screening is marginal supervision, not joint sparse optimization. Never screen before splitting data."
+      ],
+      [
+        "Fit and predict",
+        "X <- iris[,1:4]; g <- iris$Species\ntrain <- c(1:40,51:90,101:140)\nf <- cda_predictive_fit(X[train,],g[train],method=\"qda\")\ncda_predictive_predict(f,X[-train,])",
+        "Ridge, QDA, sparse/resistant centroids and kernel density models are classifiers; class posterior calibration is not guaranteed."
+      ],
+      [
+        "Nested validation",
+        "g <- list(list(method=\"ridge\",lambda=.1),\n          list(method=\"qda\",lambda=.2),list(method=\"kernel\"))\ncda_nested_validate(iris[,1:4],iris$Species,g,outer=5,inner=3)",
+        "All preprocessing and tuning occur inside training folds. Grouped units must remain intact; temporal/spatial splits are pending."
+      ]
+    ]
+  ],
+  [
+    "08 | Audit, report and validation",
+    "Keep results, provenance, diagnostics and pending validation separate.",
+    [
+      [
+        "Self-contained report",
+        "f <- cda(y=iris[,1:4],group=iris$Species)\ncda_report_bundle(f,tempfile(),methods=c(\"drc\",\"loss\"))",
+        "Report includes full CSVs, session information and section status. Raw data are not exported by default."
+      ],
+      [
+        "Shiny and help",
+        "?cda_importance\n?cda_agri_covariance\nif(requireNamespace(\"shiny\",quietly=TRUE) &&\n   requireNamespace(\"plotly\",quietly=TRUE)) {\n  app <- cda_workbench(run=FALSE)\n}",
+        "Launch only when desired; browser execution and export devices remain unvalidated in this checkpoint."
+      ],
+      [
+        "Local reproducibility",
+        "sessionInfo()\npackageVersion(\"canonDiscrim\")\ncda_capabilities()",
+        "Run the Windows validation protocol, all examples, testthat, vignette rendering and R CMD check. Use the shared bibliography; replace placeholder maintainer metadata with verified information before publication."
+      ]
+    ]
+  ]
+]

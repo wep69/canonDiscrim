@@ -1,0 +1,23 @@
+# canonDiscrim 0.6.0.9004 | 07B, 07C, 07D
+
+## 07B: contrastes agronômicos
+- `cda_agri_contrast()` transforma pesos C definidos sobre todas as combinações ajustadas de tratamentos em L = C G, onde G contém as linhas de predição do modelo. Os pesos são identificados pelos IDs de células; cada linha soma zero. A rotina nativa `cda_contrast()` exige independência linear e calcula H via decomposição QR. Contrastes simples, conjuntos de contrastes, comparação com controle e efeitos simples/interações são expressáveis com pesos explícitos.
+- `cda_agri_trend()` usa polinômios ortogonais nos valores reais de dose, com pesos iguais por nível. Os demais fatores são marginalizados igualmente por célula; graus múltiplos constituem uma hipótese conjunta, não testes individuais. Não presume espaçamento uniforme nem testa uma regressão dose-resposta contínua.
+- Hipóteses com ausência de raízes positivas continuam sujeitas à restrição do núcleo CDA. Não se interpreta inexistência de eixo discriminante como falha de ajuste do modelo.
+
+## 07C: médias ajustadas
+- `cda_agri_means()` forma a grade completa e as linhas de predição G. No DBC, cada bloco tem peso igual. As médias são G Bhat e a matriz de multiplicadores de covariância é G (X'X)^(-1) G', calculada via QR. Intervalos t pontuais por resposta usam E/df residual. O argumento `by` permite médias marginais igualmente ponderadas pelas células (não pela frequência observada) ou a média geral com `character()`.
+- Os IDs e o mapeamento dos nomes de fatores são fornecidos na saída; `cell_id` é reservado e as colunas `treatment_1`, etc., mapeiam-se aos nomes originais por `factor_names`. Use a grade completa para construir contrastes.
+- Para um ajuste de termo ou contraste do mesmo modelo e observações, os centroides ajustados são projetados com a mesma origem (média global observada) e os mesmos coeficientes canônicos. São projeções descritivas; não há IC incondicional dos centroides, nem sobreposição gráfica automática. As médias podem ser projetadas para qualquer dimensão retida, sem confundir a H do efeito com a H global.
+
+## 07D: inferência e randomização (escopo parcial)
+- `cda_agri_test()` opera sobre o modelo agrícola completo (hipótese global de todos os termos de tratamento em relação ao modelo nulo com intercepto e, no DBC, bloco) ou sobre um ajuste agrícola de termo/contraste para inferência paramétrica. O teste clássico implementa a transformação F de Pillai; as quatro estatísticas estão disponíveis na simulação gaussiana e na randomização global. Para Wilks, o teste usa -log(Lambda) e reporta Lambda. Não calcula p-valores clássicos para os outros três critérios.
+- A simulação gaussiana usa H ~ Wishart(I, df_H) e E ~ Wishart(I, df_E) independentes, válida sob modelo linear fixo com erros normais multivariados independentes e homocedásticos, hipótese nula estimável e E de posto completo. Não é bootstrap de observações, não testa heterocedasticidade e não certifica cobertura de intervalos. A invariância por congruência permite usar I.
+- A randomização utiliza permutações das linhas multivariadas no DIC e dentro dos blocos no DBC. Requer `randomized=TRUE`, confirmando o protocolo de alocação. Testa somente a hipótese nula aguda global; não é um teste de efeito principal isolado quando interações ou outros efeitos estão presentes. P-valor Monte Carlo com correção +1; falhas de posto interrompem o teste, sem descartar replicações. Não é permitido inferir o protocolo a partir dos dados.
+- Parcelas subdivididas, estratos de erro múltiplos, blocos incompletos, efeitos aleatórios, medidas repetidas, heterocedasticidade, reamostragem de resíduos/curvas e ajuste de multiplicidade permanecem pendentes. 07D implementada parcialmente.
+
+## Referências e validação
+- R stats, `summary.manova`: https://search.r-project.org/R/refmans/stats/html/summary.manova.html (Pillai e transformação F).
+- Penn State STAT 502, Lesson 7: https://online.stat.psu.edu/stat502/Lesson07 (randomização completa e blocos completos).
+- Referência independente `reference_07BCD.py`: 43/43 testes NumPy/SciPy; exemplo Iris Pillai 1.1918988250414733, F 53.46648878461393, df 8 e 290. Dados sintéticos (48 unidades, 8 blocos, 6 células) com 499 sorteios por esquema nulo; não constituem estudo de calibração. Tabelas de referência geradas em Python.
+- 269/269 verificações estruturais, 112/112 contratuais, 5/5 testes do validador. Oito novos casos `test_that` em R. Não há R/Rscript no ambiente; não foram executados testes R, exemplos, comparação com emmeans/car nem R CMD check. O pacote-fonte anterior teve SHA-256 confirmado. A entrega anterior tinha arquivos auxiliares não montados individualmente, mas o TAR.GZ estava presente; o ZIP anterior foi conferido separadamente.

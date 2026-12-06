@@ -1,6 +1,7 @@
 ---
 title: "Fisher LDA and predictive classification"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{Fisher LDA and predictive classification}
   %\VignetteEngine{knitr::rmarkdown}
@@ -24,3 +25,41 @@ if (requireNamespace("MASS", quietly=TRUE)) {
 ```
 
 Do not use apparent training accuracy as evidence of predictive performance. Priors are explicit and can differ from sample frequencies when the scientific decision problem requires it.
+
+## Nested validation
+
+Data-dependent preprocessing includes standardization, feature screening and hyperparameter selection. All belong inside the training partition, including inner folds. The selected-pipeline track evaluates the full selection procedure. Choosing a winner after comparing outer tracks adds a further selection step.
+
+```{r phase09-cv, eval=FALSE}
+v <- cda_nested_validate(iris[,1:4],iris$Species,outer=5,inner=3,seed=77)
+v$summary
+v$choices
+```
+
+For repeated observations supply unit identifiers when all records from an independent unit must stay together. Temporal or spatial transfer requires an explicitly appropriate split; generic grouped folds are not a substitute.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 38: High-dimensional and alternative classifiers
+
+![High-dimensional and alternative classifiers. Conceptual diagram; not measured data. Classification performance does not imply classical DRC inference. All preprocessing must be learned on training data.](figures/infographics/09C_38.svg)
+
+Related API: `cda_highdim()`, `cda_predictive_fit()`, `cda_predictive_predict()`.
+
+### Infographic 39: Nested validation: keep evaluation untouched
+
+![Nested validation: keep evaluation untouched. Independent Python reference; not R output. The no-signal reference demonstrates selection bias. This is a simulated example, not a universal accuracy gain.](figures/infographics/09C_39.svg)
+
+Related API: `cda_nested_validate()`.
+
+## Scientific context and sources
+
+Fisher discrimination and nested model assessment distinguish historical linear classification from evaluation of a tuned pipeline. [@fisher1936; @varmasimon2006].
+
+## References
+
+::: {#refs}
+:::

@@ -1,0 +1,16 @@
+{
+  "scope": "static documentation, call-name and delimiter checks only; R not executed",
+  "total": 1733,
+  "passed": 1733,
+  "failed": [],
+  "cases": 313,
+  "functions": 104,
+  "help_topics": 103,
+  "modes": {
+    "automatic": 264,
+    "conditional_dependency": 27,
+    "manual": 19,
+    "extended": 3
+  },
+  "manual_only_topics": []
+}

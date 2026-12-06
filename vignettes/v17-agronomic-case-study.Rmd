@@ -1,6 +1,7 @@
 ---
 title: "Agronomic case study: treatment separation"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{Agronomic case study: treatment separation}
   %\VignetteEngine{knitr::rmarkdown}
@@ -25,3 +26,63 @@ cda_confidence_groups(fit)
 ```
 
 Treatments with overlapping circles are visually compatible in the displayed conditional canonical-mean geometry. This does not mean their full multivariate mean vectors are proven equal. Report the omnibus MANOVA, canonical roots, structure correlations, uncertainty/stability, and any formal pairwise analysis separately.
+
+## The agricultural experimental unit
+
+The earlier illustrative one-way example is not a substitute for an actual randomized block model. In a complete block design include block as a fixed nuisance factor. In split plots use separate error strata. Never identify repeated plant measurements as independent units.
+
+```{r phase09-block, eval=FALSE}
+set.seed(1702)
+d <- expand.grid(block=factor(1:10),dose=factor(c(0,2,5)))
+d$yield <- 10+as.numeric(d$dose)+rnorm(nrow(d))
+d$biomass <- 5+.5*as.numeric(d$dose)+rnorm(nrow(d))
+a <- cda_agri_design(d,c("yield","biomass"),"dose",design="RCBD",block="block")
+cda_agri_summary(a,inference="classical",adjust="holm")$effects
+cda_agri_trend(a,"dose",c(`0`=0,`2`=2,`5`=5),degree=1)
+```
+
+Means and their pointwise response intervals do not certify projected centroid uncertainty. The complex-design tutorial describes the current bootstrap scope.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 15: Singh and Mahalanobis decomposition
+
+![Singh and Mahalanobis decomposition. Conceptual diagram; not measured data. The biotools-style absolute normalization and the signed decomposition have different interpretations.](figures/infographics/09C_15.svg)
+
+Related API: `cda_mahalanobis()`, `cda_singh()`.
+
+### Infographic 32: DIC and DBC: identify the randomization unit
+
+![DIC and DBC: identify the randomization unit. Conceptual diagram; not measured data. The fixed-effect DBC route requires complete blocks. Confirm the actual randomization before permutation.](figures/infographics/09C_32.svg)
+
+Related API: `cda_agri_design()`, `cda_agri_term()`, `cda_agri_test()`.
+
+### Infographic 33: Factorial effects, contrasts and adjusted means
+
+![Factorial effects, contrasts and adjusted means. Conceptual diagram; not measured data. Marginal means can hide interactions. Intervals are pointwise and projections are descriptive.](figures/infographics/09C_33.svg)
+
+Related API: `cda_agri_contrast()`, `cda_agri_trend()`, `cda_agri_means()`.
+
+### Infographic 34: Split-plot: two randomization strata
+
+![Split-plot: two randomization strata. Conceptual diagram; not measured data. Supported balanced split plots require valid strata. Treating all subplots as independent can inflate false positives.](figures/infographics/09C_34.svg)
+
+Related API: `cda_agri_splitplot()`, `cda_agri_stratum_cda()`, `cda_agri_stratum_test()`.
+
+### Infographic 36: Repeated measures and correlated profiles
+
+![Repeated measures and correlated profiles. Conceptual diagram; not measured data. Individual missing responses and informative dropout remain outside the documented temporal scope.](figures/infographics/09C_36.svg)
+
+Related API: `cda_agri_repeated()`, `cda_agri_temporal()`, `cda_agri_bootstrap()`.
+
+## Scientific context and sources
+
+Genetic divergence attribution and randomization strata are separate aspects of agricultural interpretation. [@singh1981; @psusplitplot].
+
+## References
+
+::: {#refs}
+:::

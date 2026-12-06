@@ -25,20 +25,18 @@ separation behaves across other low-dimensional projections of the original
 multivariate space.
 }
 \examples{
-#' \dontrun{
-#'   fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'              data = iris)
-#'   cda_tour(fit)
-#' }
-#'
-#' # Tour with specific dimensions
-#' \dontrun{
-#'   cda_tour(fit, dims = c(1, 2))
-#' }
-#'
-#' # Tour for stability assessment
-#' \dontrun{
-#'   set.seed(42)
-#'   cda_tour(fit, type = "stability")
-#' }
+f <- cda(y=iris[,1:4],group=iris$Species)
+d <- cda_example_data("agro")
+a <- cda(treatment ~ .,data=d)
+
+# Case cda_tour-01: Grand-tour configuration without animation
+if (requireNamespace("tourr",quietly=TRUE)) cda_tour(f,type="grand",animate=FALSE)
+
+# Case cda_tour-02: LDA projection-pursuit configuration
+if (requireNamespace("tourr",quietly=TRUE)) cda_tour(f,type="lda_pp",animate=FALSE)
+
+# Case cda_tour-03: Interactive animation of simulated treatment data
+\dontrun{
+cda_tour(a,type="grand",animate=TRUE)
+}
 }

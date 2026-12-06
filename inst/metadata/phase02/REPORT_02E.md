@@ -1,0 +1,9 @@
+# 02E | CDA generalizada
+
+- `cda_term()` resolve nativamente o problema H/E para termos de um modelo multivariado linear de posto completo, intercepto, sem pesos ou offsets. E é sempre residual do modelo completo. H tipo II usa projeções aninhadas excluindo termos de ordem superior que contêm o alvo; tipo III testa as colunas associadas ao termo condicionadas às demais. A hipótese depende da codificação do modelo, especialmente tipo III.
+- `cda_contrast()` resolve L B = 0 com contrastes explicitamente nomeados e independentes, usando QR e Cholesky para a matriz de covariância do contraste. Rejeita contrastes não estimáveis ou duplicados, modelos singulares e pesos/offsets.
+- `cda_sscp()`, `cda_matrix_diagnostics()`, `cda_spectral()`, `cda_dimensions()`, `cda_eigen()`, `cda_scores()`, `cda_matrices()` e coeficiente S3 aceitam objetos nativos de termos. T global fecha com H do modelo completo e E; H selecionada + E é T_effect, não T global.
+- Classe `cda_term_fit` não herda `cda_fit`, para impedir inferência e agrupamento indevidos. Escores observados centrados não são médias ajustadas. O candisc opcional é separado da geometria nativa; médias e estruturas do backend ficam em `$candisc`. `canonical$means` e `$structure` não são preenchidos com coordenadas de outro ajuste. HE de referência exige candisc; HE nativo previsto na fase 06.
+- Escopo: modelos independentes de erro comum; blocos como efeitos fixos, fatoriais e covariáveis; não modelos mistos, parcelas subdivididas, medidas repetidas ou erro estratificado. Hipóteses de tipo II/III ainda precisam validação diferencial em R.
+
+Validação independente: 11 verificações Python aprovadas, seis casos R novos (incluindo comparação car) não executados. Referência: https://cran.rstudio.org/web/packages/car/refman/car.html . A versão 0.2.0 é checkpoint lógico; o arquivo entregue integra também 03A.

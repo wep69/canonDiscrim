@@ -26,19 +26,17 @@
 #' analysis. Biometrika 76(1):107-116. doi:10.1093/biomet/76.1.107.
 #' @export
 #' @examples
-#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'#'            data = iris)
-#'#' cc <- cda_confidence_circles(fit, level = 0.95, method = "chi-square")
-#'#' print(cc)
-#'#'
-#'#' # Bootstrap circles
-#'#' set.seed(42)
-#'#' cc_boot <- cda_confidence_circles(fit, level = 0.95,
-#'#'                                   method = "bootstrap-radius", R = 99)
-#'#' print(cc_boot)
-#'#'
-#'#' # Group radii
-#'#' cc$centers[, c("group", "radius", "n")]
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#'
+#' # Case cda_confidence_circles-01: Conditional chi-square circles
+#' cda_confidence_circles(f,level=.95)$centers
+#'
+#' # Case cda_confidence_circles-02: Compressed frequencies interpreted as independent replicates
+#' w <- cda(y=iris[,1:4],group=iris$Species,frequency=rep(2,nrow(iris)))
+#' cda_confidence_circles(w,sample_size="frequency")$centers
+#'
+#' # Case cda_confidence_circles-03: Descriptive bootstrap-radius circles; tiny R for demonstration
+#' cda_confidence_circles(f,method="bootstrap-radius",R=30,seed=12)$centers
 cda_confidence_circles <- function(fit, dims = c(1, 2), level = 0.95,
                                    method = c("chi-square", "bootstrap-radius"),
                                    sample_size = c("frequency", "rows", "kish"),
@@ -60,29 +58,36 @@ cda_confidence_circles <- function(fit, dims = c(1, 2), level = 0.95,
     tapply(wr$frequency, fit$group, sum)[lev]
   } else rows_n
   kish_n <- vapply(lev, function(z) {
-    w <- fit$case_weights[fit$group == z]
-    if (sum(w^2) == 0) NA_real_ else sum(w)^2 / sum(w^2)
+    idx <- fit$group == z
+    f <- wr$frequency[idx]
+    w <- fit$case_weights[idx] / sum(fit$case_weights[idx])
+    1 / sum(w[f > 0]^2 / f[f > 0])
   }, numeric(1))
   ni <- switch(sample_size, rows = rows_n, frequency = as.numeric(freq_n), kish = kish_n)
   names(ni) <- lev
+  if (method == "bootstrap-radius") .require_unweighted(fit, "Bootstrap confidence regions")
   if (method == "chi-square") {
     rad <- sqrt(stats::qchisq(level, df = 2) / ni)
     note <- "Classical conditional chi-square circle in two within-standardized canonical dimensions; canonical-axis estimation uncertainty is not included."
     if (!identical(fit$data_info$method_used, "classical"))
       note <- paste(note, "The displayed coordinates use regularized covariance geometry, so the circle should be interpreted as a descriptive conditional approximation.")
+    if (isTRUE(fit$data_info$weights$has_analytic_weights))
+      note <- paste(note, "Analytic weighting: all displayed radii are descriptive sensitivity approximations, not calibrated confidence regions.")
     if (isTRUE(fit$data_info$weights$has_analytic_weights) && sample_size != "kish")
       note <- paste(note, "Analytic weights are present; Kish effective sample size is recommended as a sensitivity analysis.")
   } else {
     if (is.null(stability)) stability <- cda_stability(fit, R = R, level = level, seed = seed)
     if (!inherits(stability, "cda_stability")) stop("'stability' must be a cda_stability object.", call. = FALSE)
+    if (!identical(fit,stability$reference)) stop("Stability must use the same reference fit.",call.=FALSE)
     arr <- stability$replicates$centroids[, lev, dims, drop = FALSE]
     rad <- vapply(seq_along(lev), function(i) {
       Z <- matrix(arr[, i, , drop = FALSE], ncol = length(dims))
       d <- sqrt(rowSums((Z - matrix(C[i, ], nrow(Z), ncol(Z), byrow = TRUE))^2))
+      if(sum(is.finite(d))<2L) stop("Too few jointly identified centroid replicates; inspect alignment.",call.=FALSE)
       as.numeric(stats::quantile(d, probs = level, na.rm = TRUE))
     }, numeric(1))
     names(rad) <- lev
-    note <- "Bootstrap-radius circle based on aligned refits; it summarizes centroid displacement including axis re-estimation."
+    note <- "Exploratory bootstrap-radius circle conditional on jointly matched simple axes; coverage not certified; use cda_bootstrap_centroids() and cda_centroid_regions() for explicit validity gates."
   }
   theta <- seq(0, 2*pi, length.out = npoints)
   ## rad and ni are named vectors, and a named element silently supplies
@@ -153,16 +158,17 @@ cda_confidence_circles <- function(fit, dims = c(1, 2), level = 0.95,
 #' @return An object of class `cda_confidence_groups`.
 #' @export
 #' @examples
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' grp <- cda_confidence_groups(fit, level = 0.95, method = "chi-square")
-#' print(grp)
+#' f <- cda(y=iris[,1:4],group=iris$Species)
 #'
-#' # Overlap letters
-#' grp$overlap_letters
+#' # Case cda_confidence_groups-01: Default overlap graph; not significance groups
+#' cda_confidence_groups(f)$membership
 #'
-#' # Overlap matrix
-#' grp$overlap_matrix
+#' # Case cda_confidence_groups-02: Narrower conditional circles
+#' cda_confidence_groups(f,level=.80)$overlap
+#'
+#' # Case cda_confidence_groups-03: Precomputed descriptive bootstrap-radius circles
+#' cc <- cda_confidence_circles(f,method="bootstrap-radius",R=30,seed=12)
+#' cda_confidence_groups(f,circles=cc)$membership
 cda_confidence_groups <- function(fit, circles = NULL, dims = c(1,2), level = 0.95,
                                   method = c("chi-square", "bootstrap-radius"),
                                   sample_size = c("frequency", "rows", "kish")) {

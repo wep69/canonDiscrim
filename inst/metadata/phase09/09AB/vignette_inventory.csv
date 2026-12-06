@@ -1,0 +1,23 @@
+source,word_tokens,R_chunks,distinct_export_calls,functions
+v01-getting-started.Rmd,266,6,11,cda ; cda_centroids ; cda_classify ; cda_confidence_groups ; cda_diagnose ; cda_dimensions ; cda_importance ; cda_matrix_diagnostics ; cda_spectral ; cda_stability ; cda_test_dimensions
+v02-from-manova-to-canonical-space.Rmd,226,4,5,cda ; cda_dimensions ; cda_manova ; cda_matrices ; cda_spectral
+v03-understanding-H-and-E.Rmd,194,3,7,cda ; cda_he_geometry ; cda_matrix_plot ; cda_plot_he ; cda_regularization ; cda_sscp ; explain_cda
+v04-interpreting-coefficients-and-structures.Rmd,225,3,8,cda ; cda_coefficients ; cda_discrimination_loss ; cda_drc ; cda_drc_subset ; cda_shapley ; cda_structure ; cda_suppression
+v05-sas-proc-candisc-parity.Rmd,299,5,3,cda ; cda_dimensions ; compare_sas_candisc
+v06-generalized-cda-for-factorial-manova.Rmd,250,3,6,cda_agri_design ; cda_agri_means ; cda_agri_term ; cda_contrast ; cda_importance ; cda_term
+v07-diagnostics-and-assumptions.Rmd,204,3,5,cda ; cda_diagnose ; cda_matrix_diagnostics ; cda_regularization ; cda_suppression
+v08-permutation-and-bootstrap-inference.Rmd,238,5,8,cda ; cda_bootstrap ; cda_bootstrap_importance ; cda_bootstrap_intervals ; cda_manova ; cda_stability ; cda_subspace_stability ; cda_test_dimensions
+v09-canonical-stability.Rmd,214,3,8,cda ; cda_bootstrap ; cda_bootstrap_align ; cda_bootstrap_importance ; cda_confidence_circles ; cda_rank_stability ; cda_stability ; cda_subspace_stability
+v10-fisher-lda-and-classification.Rmd,188,3,4,cda ; cda_classify ; cda_nested_validate ; cda_validate
+v11-regularized-and-high-dimensional-da.Rmd,184,3,4,cda ; cda_highdim ; cda_highdim_scores ; simulate_cda
+v12-sparse-discriminant-analysis.Rmd,168,3,3,cda ; cda_nested_validate ; simulate_cda
+v13-outliers-and-resistant-analysis.Rmd,164,3,4,cda ; cda_compare ; cda_nested_validate ; simulate_cda
+v14-model-based-discriminant-analysis.Rmd,190,4,4,cda ; cda_classify ; cda_nested_validate ; simulate_cda
+v15-static-graphics.Rmd,437,5,18,cda ; cda_bootstrap ; cda_bootstrap_importance ; cda_diagnose ; cda_export_figure ; cda_graphics_catalog ; cda_he_geometry ; cda_heplot ; cda_importance ; cda_matrix_plot ; cda_plot_bootstrap_importance ; cda_plot_he ; cda_plot_importance ; cda_plot_rank_stability ; cda_plot_triplot ; cda_rank_stability ; cda_score_geometry ; cda_stability
+v16-interactive-graphics-and-tours.Rmd,250,7,8,cda ; cda_export_figure ; cda_importance ; cda_plot_interactive_importance ; cda_tour ; cda_workbench ; launch_cda_app ; plot_interactive
+v17-agronomic-case-study.Rmd,215,3,7,cda ; cda_agri_design ; cda_agri_summary ; cda_agri_trend ; cda_confidence_groups ; cda_manova ; simulate_cda
+v18-state-of-the-art-and-software-comparison.Rmd,399,1,1,cda_stability
+v19-validation-and-reproducibility.Rmd,218,2,2,cda ; cda_report_bundle
+v20-foundations-to-advanced-tutorial.Rmd,2310,12,40,cda ; cda_agri_design ; cda_agri_means ; cda_agri_splitplot ; cda_agri_summary ; cda_agri_term ; cda_agri_trend ; cda_bootstrap ; cda_bootstrap_align ; cda_bootstrap_centroids ; cda_bootstrap_importance ; cda_bootstrap_intervals ; cda_centroid_regions ; cda_centroids ; cda_commonality ; cda_dimensions ; cda_dominance ; cda_drc ; cda_drc_subset ; cda_he_geometry ; cda_importance ; cda_importance_agreement ; cda_importance_compare ; cda_manova ; cda_matrix_diagnostics ; cda_matrix_plot ; cda_nested_validate ; cda_plot_bootstrap_importance ; cda_plot_he ; cda_plot_importance ; cda_plot_rank_stability ; cda_plot_triplot ; cda_rank_stability ; cda_report_bundle ; cda_score_geometry ; cda_shapley ; cda_spectral ; cda_sscp ; cda_suppression ; cda_test_dimensions
+v21-multimethod-attribution-bootstrap.Rmd,710,6,18,cda ; cda_bootstrap ; cda_bootstrap_importance ; cda_bootstrap_intervals ; cda_commonality ; cda_discrimination_loss ; cda_dominance ; cda_drc ; cda_importance ; cda_importance_agreement ; cda_importance_compare ; cda_plot_bootstrap_importance ; cda_plot_importance ; cda_plot_rank_stability ; cda_rank_stability ; cda_shapley ; cda_stable_selection ; cda_suppression
+v22-complex-agricultural-designs.Rmd,864,5,12,cda_agri_bootstrap ; cda_agri_bootstrap_importance ; cda_agri_covariance_cda ; cda_agri_covariance_test ; cda_agri_repeated ; cda_agri_splitplot ; cda_agri_stratum_cda ; cda_agri_stratum_test ; cda_agri_summary ; cda_agri_temporal ; cda_importance ; cda_report_bundle

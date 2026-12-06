@@ -1,0 +1,1038 @@
+{
+  "scope": "independent Python; no R execution or coverage certification",
+  "passed": 250,
+  "total": 250,
+  "tests": [
+    {
+      "test": "GLS direct inverse",
+      "pass": true
+    },
+    {
+      "test": "GLS covariance",
+      "pass": true
+    },
+    {
+      "test": "nonseparable components",
+      "pass": true
+    },
+    {
+      "test": "true component PSD 0",
+      "pass": true
+    },
+    {
+      "test": "true component PSD 1",
+      "pass": true
+    },
+    {
+      "test": "true component PSD 2",
+      "pass": true
+    },
+    {
+      "test": "marginal PD",
+      "pass": true
+    },
+    {
+      "test": "Wald response recoding",
+      "pass": true
+    },
+    {
+      "test": "Wald contrast scaling",
+      "pass": true
+    },
+    {
+      "test": "row permutation",
+      "pass": true
+    },
+    {
+      "test": "projected kernel rank",
+      "pass": true
+    },
+    {
+      "test": "duplicate kernel rank",
+      "pass": true
+    },
+    {
+      "test": "error contrast REML",
+      "pass": true
+    },
+    {
+      "test": "converged REML",
+      "pass": true
+    },
+    {
+      "test": "finite Wald",
+      "pass": true
+    },
+    {
+      "test": "marginal reconstruction",
+      "pass": true
+    },
+    {
+      "test": "estimated GLS",
+      "pass": true
+    },
+    {
+      "test": "estimated Wald",
+      "pass": true
+    },
+    {
+      "test": "estimated component PSD 0",
+      "pass": true
+    },
+    {
+      "test": "estimated component PSD 1",
+      "pass": true
+    },
+    {
+      "test": "estimated component PSD 2",
+      "pass": true
+    },
+    {
+      "test": "proxy H design recoding",
+      "pass": true
+    },
+    {
+      "test": "proxy H contrast scaling",
+      "pass": true
+    },
+    {
+      "test": "proxy rank one",
+      "pass": true
+    },
+    {
+      "test": "DRC sums one",
+      "pass": true
+    },
+    {
+      "test": "proxy root distinct from Wald",
+      "pass": true
+    },
+    {
+      "test": "OU unit diagonal",
+      "pass": true
+    },
+    {
+      "test": "independent units",
+      "pass": true
+    },
+    {
+      "test": "irregular OU PD",
+      "pass": true
+    },
+    {
+      "test": "missing occasions",
+      "pass": true
+    },
+    {
+      "test": "OU decreases",
+      "pass": true
+    },
+    {
+      "test": "temporal derivative rank",
+      "pass": true
+    },
+    {
+      "test": "range bounded",
+      "pass": true
+    },
+    {
+      "test": "temporal Wald finite",
+      "pass": true
+    },
+    {
+      "test": "temporal GLS",
+      "pass": true
+    },
+    {
+      "test": "temporal marginal",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 0",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 1",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 2",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 3",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 4",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 5",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 6",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 7",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 8",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 9",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 10",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 11",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 12",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 13",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 14",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 15",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 16",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 17",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 18",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 19",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 20",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 21",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 22",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 23",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 24",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 25",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 26",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 27",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 28",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 29",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 30",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 31",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 32",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 33",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 34",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 35",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 36",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 37",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 38",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 39",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 40",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 41",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 42",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 43",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 44",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 45",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 46",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 47",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 48",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 49",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 50",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 51",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 52",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 53",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 54",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 55",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 56",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 57",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 58",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 59",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 60",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 61",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 62",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 63",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 64",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 65",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 66",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 67",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 68",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 69",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 70",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 71",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 72",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 73",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 74",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 75",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 76",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 77",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 78",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 79",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 80",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 81",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 82",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 83",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 84",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 85",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 86",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 87",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 88",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 89",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 90",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 91",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 92",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 93",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 94",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 95",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 96",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 97",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 98",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 99",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 100",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 101",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 102",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 103",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 104",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 105",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 106",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 107",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 108",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 109",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 110",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 111",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 112",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 113",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 114",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 115",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 116",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 117",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 118",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 119",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 120",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 121",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 122",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 123",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 124",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 125",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 126",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 127",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 128",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 129",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 130",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 131",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 132",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 133",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 134",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 135",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 136",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 137",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 138",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 139",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 140",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 141",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 142",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 143",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 144",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 145",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 146",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 147",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 148",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 149",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 150",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 151",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 152",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 153",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 154",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 155",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 156",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 157",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 158",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 159",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 160",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 161",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 162",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 163",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 164",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 165",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 166",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 167",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 168",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 169",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 170",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 171",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 172",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 173",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 174",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 175",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 176",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 177",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 178",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 179",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 180",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 181",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 182",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 183",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 184",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 185",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 186",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 187",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 188",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 189",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 190",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 191",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 192",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 193",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 194",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 195",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 196",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 197",
+      "pass": true
+    },
+    {
+      "test": "DRC conservation in block refit 198",
+      "pass": true
+    },
+    {
+      "test": "identifiable axes",
+      "pass": true
+    },
+    {
+      "test": "ambiguous axes not imputed",
+      "pass": true
+    },
+    {
+      "test": "failed-refit p bounds",
+      "pass": true
+    },
+    {
+      "test": "null vs full means differ",
+      "pass": true
+    },
+    {
+      "test": "restricted null excludes treatment coefficient",
+      "pass": true
+    },
+    {
+      "test": "null refit GLS identity 0",
+      "pass": true
+    },
+    {
+      "test": "null refit GLS identity 2",
+      "pass": true
+    },
+    {
+      "test": "null refit GLS identity 4",
+      "pass": true
+    },
+    {
+      "test": "full refit GLS identity 0",
+      "pass": true
+    },
+    {
+      "test": "full refit GLS identity 1",
+      "pass": true
+    },
+    {
+      "test": "full refit GLS identity 2",
+      "pass": true
+    },
+    {
+      "test": "full refit GLS identity 3",
+      "pass": true
+    },
+    {
+      "test": "full refit GLS identity 4",
+      "pass": true
+    },
+    {
+      "test": "all attempted null and full refits counted",
+      "pass": true
+    },
+    {
+      "test": "at least one converged in each scheme",
+      "pass": true
+    }
+  ],
+  "nonseparable": {
+    "wald": 14.859310470699278,
+    "objective": 18.592889387678603,
+    "converged": [
+      true,
+      true,
+      true
+    ]
+  },
+  "temporal": {
+    "wald": 6.754915323570406,
+    "objective": 31.82039952656951,
+    "range": 0.9800899085380909,
+    "converged": [
+      true,
+      true,
+      true
+    ]
+  },
+  "bootstrap": {
+    "B": 199,
+    "accepted_by_axis": [
+      179,
+      188,
+      198
+    ]
+  },
+  "parametric_refits": {
+    "attempted": 10,
+    "valid": 8
+  }
+}

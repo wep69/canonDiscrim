@@ -1,6 +1,7 @@
 ---
 title: "Outliers and resistant sensitivity analysis"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{Outliers and resistant sensitivity analysis}
   %\VignetteEngine{knitr::rmarkdown}
@@ -22,3 +23,48 @@ cda_compare(classical, methods=c("classical","resistant"), validate=FALSE)
 ```
 
 The resistant solution is not used to recycle classical p-values. Compare subspaces, centroids, structures, and substantive conclusions.
+
+## Resistance and sensitivity
+
+Median/MAD centroid prediction reduces the influence of extreme marginal values, but it is not a full robust covariance estimator. Examine outlier patterns in the original measurement space and evaluate alternative procedures without deleting observations post hoc.
+
+```{r phase09-resistant, eval=FALSE}
+d <- simulate_cda("outliers",n_per_group=30,groups=3,p=4,seed=13)
+v <- cda_nested_validate(d[,-1],d[[1]],outer=3,inner=2,
+  candidates=list(list(method="ridge"),list(method="resistant_centroid")))
+v$summary
+```
+
+Resistance is a property relative to a contamination model, not a guarantee of superior prediction.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 07: Check the error metric before interpretation
+
+![Check the error metric before interpretation. Conceptual diagram; not measured data. Do not silently drop traits, substitute a pseudoinverse or claim classical p-values for a changed metric.](figures/infographics/09C_07.svg)
+
+Related API: `cda_diagnose()`, `cda_matrix_diagnostics()`, `cda_regularization()`.
+
+### Infographic 09: Regularization is not variable deletion
+
+![Regularization is not variable deletion. Conceptual diagram; not measured data. The native automatic intensity addresses numerical conditioning. Separate regularization from data-driven selection.](figures/infographics/09C_09.svg)
+
+Related API: `cda_regularization()`, `cda_highdim()`.
+
+### Infographic 38: High-dimensional and alternative classifiers
+
+![High-dimensional and alternative classifiers. Conceptual diagram; not measured data. Classification performance does not imply classical DRC inference. All preprocessing must be learned on training data.](figures/infographics/09C_38.svg)
+
+Related API: `cda_highdim()`, `cda_predictive_fit()`, `cda_predictive_predict()`.
+
+## Scientific context and sources
+
+MCD is an important resistant-scatter comparator, distinct from the median/MAD centroid classifier. [@rousseeuw1999].
+
+## References
+
+::: {#refs}
+:::

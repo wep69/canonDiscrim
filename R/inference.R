@@ -1,14 +1,14 @@
 #' Test retained canonical dimensions
 #'
 #' @description
-#' Tests canonical roots sequentially. `method="bartlett"` uses the common
+#' Bartlett tests remaining canonical roots sequentially. Label permutation tests ordered roots against the global null, not sequential conditional nulls. `method="bartlett"` uses the common
 #' Bartlett chi-square approximation to Wilks' Lambda for discriminant roots.
 #' `method="permutation"` permutes group labels, optionally within strata, and
 #' recomputes the ordered roots. Permutation is recommended when classical
 #' distributional approximations are questionable and the exchangeability
 #' scheme matches the design.
 #'
-#' @param fit A classical or regularized `cda_fit` object.
+#' @param fit A classical `cda_fit` object. Analytic weights are unsupported; permutation requires unweighted rows.
 #' @param method `"bartlett"` or `"permutation"`.
 #' @param B Number of permutations.
 #' @param strata Optional vector defining exchangeability blocks.
@@ -18,32 +18,39 @@
 #' @return A data frame with sequential tests.
 #' @export
 #' @examples
-#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'#'            data = iris)
-#'#' cda_test_dimensions(fit, method = "bartlett")
-#'#'
-#'#' # Permutation test
-#'#' set.seed(42)
-#'#' cda_test_dimensions(fit, method = "permutation", R = 199)
-#'#'
-#'#' # Both dimensions are significant
-#'#' td <- cda_test_dimensions(fit)
-#'#' all(td$p_value < 0.05)
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+#'
+#' # Case cda_test_dimensions-01: Classical Bartlett approximation
+#' cda_test_dimensions(f,"bartlett")
+#'
+#' # Case cda_test_dimensions-02: Global-null label permutation; not a conditional root test
+#' cda_test_dimensions(f,"permutation",B=19,seed=42)
+#'
+#' # Case cda_test_dimensions-03: Truncated fit still uses full spectrum
+#' cda_test_dimensions(t,"bartlett")
 cda_test_dimensions <- function(fit, method = c("bartlett", "permutation"),
                                 B = 999, strata = NULL, seed = NULL,
                                 parallel = FALSE, tol = 1e-10) {
   stopifnot(inherits(fit, "cda_fit")); method <- match.arg(method)
-  if (!identical(fit$data_info$geometry_type, "canonical") && method == "bartlett") {
-    stop("Bartlett root tests are available only for classical/ridge/shrinkage canonical geometry.", call. = FALSE)
-  }
+  if (!identical(fit$data_info$method_used, "classical"))
+    stop("Root tests currently require classical CDA; alternative geometries need separate calibration.", call. = FALSE)
+  if (isTRUE(fit$data_info$weights$has_analytic_weights))
+    stop("Root tests do not yet support analytic weights.", call. = FALSE)
+  if (method == "permutation") .require_unweighted(fit, "Label permutation")
   vals <- fit$canonical$dimensions$eigenvalue
   if (anyNA(vals)) stop("Canonical eigenvalues are unavailable for this geometry.", call. = FALSE)
-  r <- length(vals); p <- fit$data_info$p; G <- fit$data_info$groups; n <- fit$data_info$n
-  wilks <- vapply(seq_len(r), function(k) prod(1 / (1 + vals[k:r])), numeric(1))
+  r <- length(vals); p <- fit$data_info$p; G <- fit$data_info$groups; n <- if (method == "bartlett") fit$data_info$weights$n_for_df else fit$data_info$n
+  if (method == "bartlett" && is.null(fit$canonical$spectrum))
+    stop("Full spectrum unavailable for this legacy object; refit before Bartlett inference.", call. = FALSE)
+  full <- fit$canonical$spectrum$table$eigenvalue %||% vals
+  log_wilks <- vapply(seq_len(r), function(k) -sum(log1p(full[k:length(full)])), numeric(1))
+  wilks <- exp(log_wilks)
   if (method == "bartlett") {
     # Widely used large-sample approximation for the remaining discriminant roots.
     cfac <- n - 1 - (p + G) / 2
-    chi <- -cfac * log(wilks)
+    if (cfac <= 0) stop("Non-positive Bartlett approximation factor.", call. = FALSE)
+    chi <- -cfac * log_wilks
     df <- vapply(seq_len(r), function(k) {
       s <- k - 1L
       max(1, (p - s) * (G - 1L - s))
@@ -102,7 +109,7 @@ cda_test_dimensions <- function(fit, method = c("bartlett", "permutation"),
     wilks_lambda = NA_real_, statistic = NA_real_, df = NA_real_,
     eigenvalue = obs, p_value = pv,
     valid_permutations = vapply(seq_len(r), function(k) sum(is.finite(null[, k])), integer(1)),
-    method = if (is.null(strata)) "unrestricted permutation" else "stratified permutation")
+    method = if (is.null(strata)) "unrestricted permutation (global null)" else "stratified permutation (global null)")
 }
 
 # Both routes of cda_test_dimensions() return the SAME set of columns, with
@@ -135,18 +142,21 @@ cda_test_dimensions <- function(fit, method = c("bartlett", "permutation"),
 #' @return A data frame of pairwise Mahalanobis distances, Hotelling T-squared statistics, and classical p-values when estimable.
 #' @export
 #' @examples
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' cda_pairwise_centroid_tests(fit, p_adjust = "holm")
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' d <- cda_example_data("agro")
+#' a <- cda(treatment ~ .,data=d)
 #'
-#' # All pairs are significantly different
-#' pt <- cda_pairwise_centroid_tests(fit)
-#' all(pt$p_adjusted < 0.05)
+#' # Case cda_pairwise_centroid_tests-01: Holm correction
+#' cda_pairwise_centroid_tests(f,p_adjust="holm")
 #'
-#' # Bonferroni correction
-#' cda_pairwise_centroid_tests(fit, p_adjust = "bonferroni")
+#' # Case cda_pairwise_centroid_tests-02: Unadjusted pairwise tests
+#' cda_pairwise_centroid_tests(f,p_adjust="none")
+#'
+#' # Case cda_pairwise_centroid_tests-03: Bonferroni for simulated treatment means
+#' cda_pairwise_centroid_tests(a,p_adjust="bonferroni")
 cda_pairwise_centroid_tests <- function(fit, p_adjust = "holm") {
   stopifnot(inherits(fit, "cda_fit"))
+  .require_unweighted(fit, "cda_pairwise_centroid_tests")
   lev <- levels(fit$group); p <- ncol(fit$X)
   if (any(abs(fit$case_weights - 1) > sqrt(.Machine$double.eps))) {
     warning("Pairwise Hotelling tests use the observed rows without analytic/frequency weighting; interpret separately from the weighted CDA fit.", call. = FALSE)

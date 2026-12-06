@@ -1,0 +1,13 @@
+id,issue,status,next_action
+05A-05,Unaligned axes and direct rotation of correlations,implemented_reference_verified_R_pending,Execute synthetic and actual R tests
+05A-08,Nonregular rank and tied roots,partial_matching_and_boundary_flags_R_pending,Assess calibration and sensitivity to thresholds
+05A-09,Legacy stability pipeline not integrated,bridge_implemented_R_pending,Validate legacy outputs and consumers
+05BCD-01,Conditional selection from usable replicates,open,Simulation coverage and missingness sensitivity
+05BCD-02,Pointwise interval coverage,open,Validate across sample sizes and designs before inference certification
+05BCD-03,BCa and simultaneous intervals,not_implemented,Derive design-compatible jackknife and joint calibration
+05BCD-04,Coalition costs and nested Monte Carlo,partial_exact_only,Resource benchmark and approximation error contract
+05BCD-05,Rank stability and variable selection,open,05E and 05F
+05BCD-06,Centroid uncertainty and regions,partial_legacy_descriptive,05G
+05BCD-07,Complex and term-model resampling,open,07D and design-specific contracts
+05BCD-08,Legacy selection uses raw coefficient magnitudes,open,05F replace with scale-aware estimands
+05BCD-09,Stored fits and diagnostic basis memory,open,Resource benchmark and batched computation

@@ -1,3 +1,17 @@
+# Validation status: 0.1.1.9001 (02A)
+
+Static checks 141/141, design contracts 64/64, static validator tests 5/5, independent Python 02A reference 20/20. R not executed. Prior records below are historical.
+
+# Validation status: 0.1.1 (phase 01E)
+
+Internal checkpoint. Static checks and independent Python references are not R validation. All 14 release gates remain unclosed. See `inst/metadata/phase01/quality_gates_consolidated.csv` and `LOCAL_VALIDATION.md`.
+
+## Historical record
+
+# Validation status: 0.1.0.9001 (phase 01C)
+
+Static heuristics: 135/135. Static validator regression suite: 5/5 (4 negative controls). Existing independent Python oracle: PASS. Phase 01B independent oracle: 20/20, reproduced in 01C. These are not R execution results. Six new ordinary testthat cases and five separate scientific acceptance cases are authored but not run. See tools/run_local_01C.R. Historical results below refer to the preceding snapshot.
+
 # Validation Status
 
 ## Environment

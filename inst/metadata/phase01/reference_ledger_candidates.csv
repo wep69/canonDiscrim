@@ -1,0 +1,9 @@
+﻿reference,identifier_as_reported,module,status
+Thomas 1992,10.1207/s15327906mbr2703_3,DRC,candidate from prior plan; reverify full text
+Thomas and Zumbo 1996,10.3102/10769986021002110,normalization,candidate; reverify
+Singh 1981,https://indianjournals.com/article/ijgpb-41-2-010,divergence,candidate; verify original algorithm
+Friendly 2006,10.18637/jss.v017.i06,HE geometry,candidate; reverify
+Zuber and Strimmer 2009,10.1093/bioinformatics/btp460,CAT scores,candidate; reverify
+Owen and Prieur 2017,10.1137/16M1097717,Shapley foundations,candidate; not proof of CDA novelty
+Witten and Tibshirani 2011,10.1198/TECH.2011.08118,sparse DA,candidate; reverify
+Mai et al. 2012,10.1093/biomet/asr066,high-dimensional DA,candidate; reverify

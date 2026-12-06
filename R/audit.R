@@ -9,15 +9,19 @@
 #' @return A `cda_audit` object.
 #' @export
 #' @examples
-#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'#'            data = iris)
-#'#' aud <- cda_audit(fit)
-#'#' print(aud)
-#'#'
-#'#' # Audit includes method, warnings, and decisions
-#'#' aud$method
-#'#' aud$warnings
-#'#' aud$decisions
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' r <- cda(y=iris[,1:4],group=iris$Species,method="ridge",lambda=.2)
+#' d <- cda_example_data("agro")
+#' a <- cda(treatment ~ .,data=d)
+#'
+#' # Case cda_audit-01: Classical fit with diagnostics
+#' cda_audit(f)
+#'
+#' # Case cda_audit-02: Regularized fit without diagnostic recomputation
+#' cda_audit(r,diagnostics=FALSE)$decisions
+#'
+#' # Case cda_audit-03: Record provenance of simulated agricultural fit
+#' cda_audit(a,diagnostics=FALSE)$data_info
 cda_audit <- function(fit, diagnostics=TRUE) {
   stopifnot(inherits(fit,"cda_fit"))
   dg <- if (isTRUE(diagnostics)) try(cda_diagnose(fit),silent=TRUE) else NULL

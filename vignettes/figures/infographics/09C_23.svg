@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc"><title id="title">23. Resample the experimental unit</title><desc id="desc">Never resample dependent rows as independent units. Keep failures and all attempted draw counts. Independent groups: Stratified or ordinary resampling, matching the sampling design. Clustered units: Resample entire independent clusters or profiles, preserving membership. Complex experiments: Use design-specific block or parametric schemes with explicit assumptions.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#465E70"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="177" rx="0" fill="#13344B" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="14" height="177" rx="0" fill="#92600C" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="start">BOOTSTRAP AND STABILITY</text>
+<text x="1375" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="end">canonDiscrim  /  23 of 40</text>
+<text x="65" y="101" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">Resample the experimental unit</text>
+<text x="66" y="211" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#465E70" text-anchor="start">CONCEPTUAL DIAGRAM  •  organize the statistical relationships</text>
+<rect x="66" y="268" width="420" height="329" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="66" y="268" width="8" height="329" rx="4" fill="#92600C" stroke="none" stroke-width="1"/>
+<text x="89" y="296" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#92600C" text-anchor="start">ROUTE 1</text>
+<text x="89" y="333" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Independent groups</text>
+<text x="89" y="373" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Stratified or ordinary</text>
+<text x="89" y="404" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">resampling, matching the</text>
+<text x="89" y="435" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">sampling design.</text>
+<rect x="510" y="268" width="420" height="329" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="510" y="268" width="8" height="329" rx="4" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="533" y="296" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#127C78" text-anchor="start">ROUTE 2</text>
+<text x="533" y="333" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Clustered units</text>
+<text x="533" y="373" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Resample entire independent</text>
+<text x="533" y="404" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">clusters or profiles, preserving</text>
+<text x="533" y="435" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">membership.</text>
+<rect x="954" y="268" width="420" height="329" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="954" y="268" width="8" height="329" rx="4" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="977" y="296" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#705297" text-anchor="start">ROUTE 3</text>
+<text x="977" y="333" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Complex experiments</text>
+<text x="977" y="373" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Use design-specific block or</text>
+<text x="977" y="404" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">parametric schemes with</text>
+<text x="977" y="435" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">explicit assumptions.</text>
+<rect x="66" y="690" width="1308" height="121" rx="10" fill="#E7F0F3" stroke="none" stroke-width="1"/>
+<text x="88" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#13344B" text-anchor="start">INTERPRETATION CHECK</text>
+<text x="88" y="752" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">Never resample dependent rows as independent units. Keep failures and all attempted draw counts.</text>
+<text x="66" y="845" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">R entry point: cda_bootstrap()</text>
+<text x="66" y="875" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#465E70" text-anchor="start">Basis: v08, v22</text>
+</svg>

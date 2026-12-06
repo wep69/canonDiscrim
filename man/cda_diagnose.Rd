@@ -33,14 +33,17 @@ optional multivariate-normality summaries, and Mahalanobis outlier flags.
 Diagnostics are reported as evidence, not as automatic pass/fail gates.
 }
 \examples{
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' diag <- cda_diagnose(fit)
-#' print(diag)
-#'
-#' # Condition number of within-group covariance
-#' diag$condition_E
-#'
-#' # Group sample sizes
-#' diag$group_sizes
+f <- cda(y=iris[,1:4],group=iris$Species)
+
+# Case cda_diagnose-01: Core diagnostics without optional tests
+cda_diagnose(f,box_m=FALSE)
+
+# Case cda_diagnose-02: Outlier sensitivity for simulated contamination
+d <- simulate_cda("outliers",seed=31)
+z <- cda(group ~ .,data=d)
+cda_diagnose(z,box_m=FALSE,outlier_quantile=.95)
+
+# Case cda_diagnose-03: Diagnose weighted descriptive fit; tests disabled
+w <- cda(y=iris[,1:4],group=iris$Species,weights=seq_len(nrow(iris)))
+cda_diagnose(w)
 }

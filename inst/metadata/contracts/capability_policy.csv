@@ -1,0 +1,10 @@
+route,bartlett,permutation,bootstrap,he_geometry,target_phase,prerequisite
+classical_iid,conditional,conditional_global_only,native_plan_attribution_pointwise_R_pending,conditional,02A-05G,Unweighted independent units and complete roots; assumptions and rank checked
+classical_frequency,blocked_pending_validation,blocked_pending_validation,native_plan_attribution_pointwise_R_pending,conditional,02C-05A,"Integer counts, not analytic weights; frequency expansion equivalence"
+classical_analytic_weights,blocked,blocked_pending_design,fixed_case_attribution_opt_in_R_pending,conditional,02C-05A,Weight meaning required; no automatic effective df
+ridge,blocked,blocked_pending_calibration,native_plan_attribution_pointwise_R_pending,conditional,02D-05A,Observed E and regularized E used separately; tuning policy
+shrinkage,blocked,blocked_pending_calibration,native_plan_attribution_pointwise_R_pending,conditional,02D-05A,Backend and weights must match; no classical p-values
+resistant,blocked,blocked_pending_calibration,blocked_pending_method_contract,conditional,08C,Observed and resistant moments distinct; no silent fallback
+sparse,not_applicable,blocked_pending_calibration,blocked_pending_method_contract,method_specific,08B,No canonical eigenvalues presumed; preprocessing metadata required
+term_mlm,conditional_backend,blocked_pending_design,conditional_after_design_contract,conditional,02E-07D,"Explicit term, hypothesis, contrast, stratum, estimability"
+predictive_only,not_applicable,not_applicable,method_specific_external,not_applicable,08D,No canonical axes inferred from classifier

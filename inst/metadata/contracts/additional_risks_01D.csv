@@ -1,0 +1,4 @@
+id,severity,source,observation,acceptance,target_phase,status
+R19,high,R/manova_term.R:cda_manova/cda_univariate,Reconstructs unweighted model from fit X/group,Preserve design and weight meaning or reject; compare frequency expansion where applicable,02E/07D,open_static
+R20,high,R/core.R:cda engine=candisc,Reference mlm constructed without weights/frequencies,Match reference fit or explicitly refuse; parity on same sample,02C/02E,open_static
+R21,high,R/classification.R:cda_validate,Fold fit forces method auto and uses stored full-fit prior if numeric; no weight forwarding,Train-only preprocessing/prior/tuning and preserve estimator/design or explicit override; verify fold parity,08D,open_static

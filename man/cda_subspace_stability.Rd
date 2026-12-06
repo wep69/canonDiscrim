@@ -18,15 +18,20 @@ A data frame of principal-angle summaries in degrees.
 Summarize subspace stability
 }
 \examples{
-fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-           data = iris)
-set.seed(42)
-stab <- cda_stability(fit, R = 200)
-ss <- cda_subspace_stability(stab)
-print(ss)
+f <- cda(y=iris[,1:4],group=iris$Species)
+t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+d <- cda_example_data("agro")
+a <- cda(treatment ~ .,data=d)
 
-# Principal angles in degrees
-ss$median
+# Case cda_subspace_stability-01: Two-dimensional subspace angle summaries
+s <- cda_stability(f,R=12,seed=42)
+cda_subspace_stability(s)
 
-# Smaller angles indicate more stable subspaces
+# Case cda_subspace_stability-02: One-dimensional angle summary
+s1 <- cda_stability(t,R=12,seed=42)
+cda_subspace_stability(s1)
+
+# Case cda_subspace_stability-03: Agricultural subspace with descriptive 80 percent range
+sa <- cda_stability(a,R=12,seed=43)
+cda_subspace_stability(sa,level=.8)
 }

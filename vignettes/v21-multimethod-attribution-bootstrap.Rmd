@@ -1,0 +1,213 @@
+---
+title: "Multimethod variable attribution and bootstrap stability"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Multimethod variable attribution and bootstrap stability}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>",fig.width=7,fig.height=5)
+library(canonDiscrim)
+```
+
+**Development checkpoint:** the examples below are source-reviewed but intentionally not evaluated in this release snapshot. Execute them locally in order. No R output is represented as an executed result.
+
+
+## 1. Design three different questions
+
+When a breeder evaluates yield, biomass, tissue nitrogen and leaf area, association with an axis, conditional contribution and allocation of discrimination across all possible trait panels can differ. The first is related to structure correlations, the second to deletion loss, and the third to Shapley. DRC adds a signed score-length interpretation. The package keeps separate scopes and denominators in a long table. No method is a causal analysis of the trait.
+
+```{r fit, eval=FALSE}
+f <- cda(y=iris[,1:4],group=iris$Species,method="classical")
+a <- cda_importance(f,methods=c("structure","potency","drc","singh","loss","shapley","dominance","commonality","subspace"))
+head(a)
+cols <- cda_importance_compare(a,"rank")$columns
+cols
+```
+
+Each comparison column identifies an estimand. Raw coefficient magnitudes must not be ranked across different measurement units. When the leading root dominates, a global root-weighted index can obscure secondary discrimination. Keep dimension-specific DRCs alongside global deletion or Shapley measures.
+
+## 2. Classical suppression example
+
+The theoretical two-group example in Thomas (1992, pp. 348–349) illustrates why a trait with zero marginal mean difference may still participate in the discriminant score if it is correlated with another trait. The simulated example below creates that structure approximately; finite-sample mean differences are not exactly zero.
+
+```{r suppress, eval=FALSE}
+set.seed(21)
+g <- factor(rep(c("control","treated"),each=100))
+u <- rnorm(200); v <- .9*u+sqrt(1-.9^2)*rnorm(200)
+X <- cbind(suppressor=u,signal=v+as.integer(g)-1)
+f2 <- cda(y=X,group=g)
+cda_drc(f2)
+cda_suppression(f2)
+cda_discrimination_loss(f2)
+```
+
+A small signed parallel DRC and a large total DRC flag possible suppression; thresholds are exploratory. Inspect the eigenvalues of the residual correlation matrix and compare a ridge sensitivity fit. Large negative DRCs can reveal instability, and should not be truncated or redistributed. In a regularized fit the observed total metric yields the original score-component ratio at the stabilized direction, whereas fitted metric ratios describe the regularized eigenproblem.
+
+## 3. Shared contribution and rank agreement
+
+```{r shared, eval=FALSE}
+s <- cda_shapley(f,criterion="pillai")
+dom <- cda_dominance(f,criterion="pillai")
+co <- cda_commonality(f,criterion="pillai")
+s
+co$components
+co$variables
+cda_importance_agreement(a,method="kendall")
+```
+
+Exact Shapley equals general dominance for the same subset value function. Equal distribution of commonality components among their member variables also reproduces Shapley in this construction. The three outputs are useful for different interpretations but not independent confirmations. Negative commonality can occur with suppression. Total shared values involving different variables can overlap and are not suitable for cumulative selection. Rotation-invariant participation summarizes a specified canonical subspace, not the importance of individual eigenvectors.
+
+## 4. Bootstrap estimates and validity gates
+
+```{r resample, eval=FALSE}
+b <- cda_bootstrap(f,R=499,seed=2026)
+z <- cda_bootstrap_importance(b,methods=c("drc","loss","shapley"))
+ci <- cda_bootstrap_intervals(z,method="percentile")
+head(ci[,c("variable","method_id","estimate","lower","upper","R_requested","R_valid","interval_status")])
+cda_rank_stability(z,top_k=2)
+cda_stable_selection(z,column_id=1,rule="top_k",top_k=2,probability=.8)
+```
+
+`column_id` must be chosen after inspecting the corresponding comparison dictionary, not hardcoded in a production study. The example uses the first estimand only to demonstrate the API. Top-k probabilities depend on complete replicate rankings and tie handling. The threshold selection option is meaningful only when thresholds are in the correct units. Cumulative selection requires a nonnegative additive measure. A ranking probability is not a test of the null hypothesis that a variable has no contribution.
+
+## 5. Present the results
+
+```{r plots, eval=FALSE}
+cda_plot_importance(a,columns=1:4)
+cda_plot_bootstrap_importance(z,columns=1:4)
+cda_plot_rank_stability(cda_rank_stability(z,top_k=2),columns=1:4)
+```
+
+Report the method, metric, axis, estimate, interval method, level, requested and valid replicates, and reason for undefined values. Compare classical and regularized results under clearly labeled metrics. The phase 07D.5 pilot found undercoverage of nominal 95% percentile DRC intervals in two block scenarios. Do not treat the intervals as universally calibrated. If roots are close, focus on subspace summaries instead of forcing a ranking of indistinguishable axes.
+
+
+## Independent reference illustrations
+
+The following illustrations were computed and rendered in Python during phases 06A–06F, not by running the R examples in this vignette. They are reproducible reference targets; see the corresponding phase scripts in `tools/`.
+
+![Iris: illustrative ranks for four estimands.](figures/reference/06ABC_02_rank_heatmap.svg)
+
+![Iris: empirical bootstrap distributions; original estimates indicated.](figures/reference/06ABC_04_bootstrap_distribution.svg)
+
+![Iris: frequency of Top-2 membership for Pillai deletion loss.](figures/reference/06ABC_05_top2_frequency.svg)
+
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 10: Four views of the same canonical axis
+
+![Four views of the same canonical axis. Conceptual diagram; not measured data. These quantities answer different questions. Do not average them or label all as percent contribution.](figures/infographics/09C_10.svg)
+
+Related API: `cda_coefficients()`, `cda_structure_table()`, `cda_potency()`, `cda_drc()`.
+
+### Infographic 11: Consistent normalization makes DRCs interpretable
+
+![Consistent normalization makes DRCs interpretable. Conceptual diagram; not measured data. Mixing total standardization with within normalization does not generally give the required product identity.](figures/infographics/09C_11.svg)
+
+Related API: `cda_coefficients()`, `cda_structure_table()`, `cda_drc()`.
+
+### Infographic 12: Parallel DRC: a signed projection
+
+![Parallel DRC: a signed projection. Independent Python reference; not R output. Keep negative components. A small Parallel DRC can hide suppression and does not prove redundancy.](figures/infographics/09C_12.svg)
+
+Related API: `cda_drc()`.
+
+### Infographic 13: Total DRC: component length, not a share
+
+![Total DRC: component length, not a share. Conceptual diagram; not measured data. Total DRC is nonnegative, can exceed one and need not sum to one. It is not a second percentage allocation.](figures/infographics/09C_13.svg)
+
+Related API: `cda_drc()`, `cda_drc_subset()`.
+
+### Infographic 14: Detect possible suppressor variables
+
+![Detect possible suppressor variables. Conceptual diagram; not measured data. This is a diagnostic flag, not a formal test or causal claim. Do not automatically delete a flagged variable.](figures/infographics/09C_14.svg)
+
+Related API: `cda_suppression()`, `cda_drc()`, `cda_discrimination_loss()`.
+
+### Infographic 15: Singh and Mahalanobis decomposition
+
+![Singh and Mahalanobis decomposition. Conceptual diagram; not measured data. The biotools-style absolute normalization and the signed decomposition have different interpretations.](figures/infographics/09C_15.svg)
+
+Related API: `cda_mahalanobis()`, `cda_singh()`.
+
+### Infographic 16: Variable deletion loss
+
+![Variable deletion loss. Conceptual diagram; not measured data. Regularization is held fixed in the subset geometry. Loss is not a p-value and is not an additive allocation.](figures/infographics/09C_16.svg)
+
+Related API: `cda_discrimination_loss()`.
+
+### Infographic 17: Shapley: average marginal discrimination
+
+![Shapley: average marginal discrimination. Conceptual diagram; not measured data. The allocation depends on the game. It is not causal importance and may differ across criteria.](figures/infographics/09C_17.svg)
+
+Related API: `cda_shapley()`.
+
+### Infographic 18: Exact and Monte Carlo Shapley
+
+![Exact and Monte Carlo Shapley. Conceptual diagram; not measured data. Monte Carlo error is not sampling uncertainty. Bootstrap requires a separate outer resampling step.](figures/infographics/09C_18.svg)
+
+Related API: `cda_shapley()`.
+
+### Infographic 19: Three levels of dominance
+
+![Three levels of dominance. Conceptual diagram; not measured data. Complete is stronger than conditional, which is stronger than general. Ties and tolerance matter.](figures/infographics/09C_19.svg)
+
+Related API: `cda_dominance()`, `cda_shapley()`.
+
+### Infographic 20: Commonality: unique and shared components
+
+![Commonality: unique and shared components. Conceptual diagram; not measured data. Commonality can be signed; shared components are not independent votes. Equal splitting reproduces Shapley.](figures/infographics/09C_20.svg)
+
+Related API: `cda_commonality()`, `cda_shapley()`.
+
+### Infographic 21: Subspace participation without axis rotation artifacts
+
+![Subspace participation without axis rotation artifacts. Conceptual diagram; not measured data. Invariant to nonsingular basis changes within the selected subspace, not to changing the metric or selected subspace.](figures/infographics/09C_21.svg)
+
+Related API: `cda_subspace_importance()`, `cda_subspace_stability()`.
+
+### Infographic 22: Compare rankings without conflating estimands
+
+![Compare rankings without conflating estimands. Conceptual diagram; not measured data. Do not treat identical estimands (e.g. Shapley and general dominance) as independent evidence.](figures/infographics/09C_22.svg)
+
+Related API: `cda_importance()`, `cda_importance_compare()`, `cda_importance_agreement()`.
+
+### Infographic 24: Align axes before comparing coefficients
+
+![Align axes before comparing coefficients. Conceptual diagram; not measured data. Do not rotate distinct roots indiscriminately. Subspace stability can be meaningful when axis-wise inference is not.](figures/infographics/09C_24.svg)
+
+Related API: `cda_bootstrap_align()`, `cda_stability()`, `cda_subspace_stability()`.
+
+### Infographic 25: A bootstrap distribution is not a guarantee of coverage
+
+![A bootstrap distribution is not a guarantee of coverage. Conceptual diagram; not measured data. No BCa or simultaneous intervals are certified here. Failed draws are not imputed; report the valid fraction.](figures/infographics/09C_25.svg)
+
+Related API: `cda_bootstrap_importance()`, `cda_bootstrap_intervals()`.
+
+### Infographic 27: Rank and selection stability
+
+![Rank and selection stability. Conceptual diagram; not measured data. Selection frequencies are descriptive, not controlled false-positive rates. Rank quantiles are not population-rank intervals.](figures/infographics/09C_27.svg)
+
+Related API: `cda_rank_stability()`, `cda_rank_agreement_bootstrap()`, `cda_stable_selection()`.
+
+### Infographic 28: Read contribution graphics in their own units
+
+![Read contribution graphics in their own units. Conceptual diagram; not measured data. A confidence interval overlapping zero is not a universal decision rule across all contribution metrics.](figures/infographics/09C_28.svg)
+
+Related API: `cda_plot_importance()`, `cda_plot_bootstrap_importance()`, `cda_plot_rank_stability()`.
+
+## Scientific context and sources
+
+Pairwise divergence, original DRCs, dominance and Shapley allocation address different estimands. The bootstrap is subject to the documented conditional validity and coverage limitations. [@singh1981; @thomas1992; @thomaszumbo1996; @owenprieur2017; @budescu1993; @azenbudescu2003; @efron1993; @morris2019].
+
+## References
+
+::: {#refs}
+:::

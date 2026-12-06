@@ -1,0 +1,115 @@
+{
+  "scope": "Independent Python mathematical reference; not R validation",
+  "passed": 27,
+  "total": 27,
+  "checks": [
+    {
+      "check": "Iris pair totals match quadratic form",
+      "pass": true
+    },
+    {
+      "check": "Iris Singh fractions sum one",
+      "pass": true
+    },
+    {
+      "check": "Iris signed component conservation",
+      "pass": true
+    },
+    {
+      "check": "absolute sum variant nonnegative",
+      "pass": true
+    },
+    {
+      "check": "absolute sum variant normalized",
+      "pass": true
+    },
+    {
+      "check": "Iris signed and absolute totals differ",
+      "pass": true
+    },
+    {
+      "check": "negative component retained",
+      "pass": true
+    },
+    {
+      "check": "pair reversal invariance",
+      "pass": true
+    },
+    {
+      "check": "Iris pair scale invariance",
+      "pass": true
+    },
+    {
+      "check": "frequency means",
+      "pass": true
+    },
+    {
+      "check": "frequency covariance",
+      "pass": true
+    },
+    {
+      "check": "frequency attribution",
+      "pass": true
+    },
+    {
+      "check": "nonnegative Iris losses",
+      "pass": true
+    },
+    {
+      "check": "classical Wilks log determinant",
+      "pass": true
+    },
+    {
+      "check": "partial lambda ratio",
+      "pass": true
+    },
+    {
+      "check": "loss unit invariance",
+      "pass": true
+    },
+    {
+      "check": "variable 1 deletion versus independent refit",
+      "pass": true
+    },
+    {
+      "check": "variable 2 deletion versus independent refit",
+      "pass": true
+    },
+    {
+      "check": "variable 3 deletion versus independent refit",
+      "pass": true
+    },
+    {
+      "check": "variable 4 deletion versus independent refit",
+      "pass": true
+    },
+    {
+      "check": "univariate reduced empty value",
+      "pass": true
+    },
+    {
+      "check": "conditional Wilks via Schur complements",
+      "pass": true
+    },
+    {
+      "check": "ridge fixed losses nonnegative",
+      "pass": true
+    },
+    {
+      "check": "ridge fixed geometry finite",
+      "pass": true
+    },
+    {
+      "check": "term loss nonnegative",
+      "pass": true
+    },
+    {
+      "check": "term reduced 1 vs direct regression",
+      "pass": true
+    },
+    {
+      "check": "term reduced 2 vs direct regression",
+      "pass": true
+    }
+  ]
+}

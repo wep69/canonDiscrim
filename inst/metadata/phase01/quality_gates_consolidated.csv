@@ -1,0 +1,15 @@
+gate,scope,phase,acceptance,status,release_gate_closed
+G01,Scope and scientific contracts,01D,approved scope and estimand definitions,design documented; final approval pending,no
+G02,Literature and novelty,01B/09E,verified bibliographic ledger; distinguish proposals,ledger inherited; primary-source and novelty verification pending,no
+G03,API architecture,01D/02E,backward compatibility and accessors,API registry and target contracts validated structurally; runtime compatibility pending,no
+G04,Mathematical correctness,02-04,independent identities and numerical parity,independent oracle passes; R parity pending,no
+G05,Statistical validity,03-07,"assumptions, size, coverage, uncertainty",pending; no release approval,no
+G06,Implementation tests,01C-08,R tests pass with documented skips,static infrastructure checked; R suite pending,no
+G07,Differential/metamorphic,02-09,invariance and reference backend parity,independent metamorphic oracle; R differential tests pending,no
+G08,Simulation benchmarks,09A,"frozen design, MC error and reproducible results",pending; no release approval,no
+G09,Graphics,06,"correct axes, scales, uncertainty, accessible exports",pending; no release approval,no
+G10,Vignettes,09B,render all; integrator and specialized coverage,pending; no release approval,no
+G11,Examples/datasets,09D,three contrastive examples per public function; provenance,pending; no release approval,no
+G12,Reproducibility/dependencies,09F,versioned environments and deterministic seeds,source hashes verified; environment/dependencies pending,no
+G13,Local build,10A-C,install/check identical candidate Windows 11,pending; no release approval,no
+G14,Release audit,10D-E,all blocking risks closed; traceable evidence,pending; no release approval,no

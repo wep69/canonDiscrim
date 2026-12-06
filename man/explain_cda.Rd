@@ -29,19 +29,16 @@ progression from group means to within/between SSCP matrices, whitening,
 generalized eigenvectors, canonical scores, and chi-square confidence circles.
 }
 \examples{
-fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-           data = iris)
-\dontrun{
-  explain_cda(fit)
-}
+f <- cda(y=iris[,1:4],group=iris$Species)
+d <- cda_example_data("agro")
+a <- cda(treatment ~ .,data=d)
 
-# Stages: group means, H and E, whitening, eigenstructure, scores
-\dontrun{
-  explain_cda(fit)
-}
+# Case explain_cda-01: Inspect pooled residual matrix teaching step
+explain_cda(f,step="E")
 
-# Teaching output for classroom use
-\dontrun{
-  explain_cda(fit)
-}
+# Case explain_cda-02: Inspect eigenstructure on simulated treatments
+explain_cda(a,step="eigen")
+
+# Case explain_cda-03: All teaching steps with alternative circle level
+names(explain_cda(f,step="all",level=.9))
 }

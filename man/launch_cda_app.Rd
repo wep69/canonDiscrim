@@ -21,17 +21,21 @@ observation in the interactive canonical map updates the standardized profile of
 its original quantitative variables.
 }
 \examples{
-#' \dontrun{
-#'   launch_cda_app()
-#' }
-#'
-#' # The Shiny app loads iris by default
-#' \dontrun{
-#'   launch_cda_app()
-#' }
-#'
-#' # Interactive exploration of CDA results
-#' \dontrun{
-#'   launch_cda_app()
-#' }
+# Case launch_cda_app-01: Launch the built-in demonstration
+\dontrun{
+launch_cda_app()
+}
+
+# Case launch_cda_app-02: Launch with a user-supplied classical fit
+\dontrun{
+f <- cda(y=iris[,1:4],group=iris$Species)
+launch_cda_app(fit=f)
+}
+
+# Case launch_cda_app-03: Launch simulated treatment data without opening browser automatically
+\dontrun{
+d <- cda_example_data("agro")
+a <- cda(treatment ~ .,data=d)
+launch_cda_app(fit=a,launch.browser=FALSE)
+}
 }

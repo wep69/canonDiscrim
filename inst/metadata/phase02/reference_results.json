@@ -1,0 +1,107 @@
+{
+  "scope": "Independent mathematical oracle, not R runtime validation",
+  "passed": 20,
+  "total": 20,
+  "checks": [
+    {
+      "check": "exact E",
+      "passed": true,
+      "value": 2.220446049250313e-16
+    },
+    {
+      "check": "exact H",
+      "passed": true,
+      "value": 1.9737298215558337e-16
+    },
+    {
+      "check": "exact T",
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "weighted closure",
+      "passed": true,
+      "value": 1.2231204240499986e-15
+    },
+    {
+      "check": "H rank bound",
+      "passed": true,
+      "value": null
+    },
+    {
+      "check": "observed PSD",
+      "passed": true,
+      "value": null
+    },
+    {
+      "check": "frequency expansion E",
+      "passed": true,
+      "value": 1.266419078749408e-15
+    },
+    {
+      "check": "frequency expansion H",
+      "passed": true,
+      "value": 4.546917514080275e-15
+    },
+    {
+      "check": "frequency expansion T",
+      "passed": true,
+      "value": 4.892481696200002e-16
+    },
+    {
+      "check": "row permutation",
+      "passed": true,
+      "value": 1.22312042405e-15
+    },
+    {
+      "check": "translation",
+      "passed": true,
+      "value": 1.46774450886e-15
+    },
+    {
+      "check": "unit change congruence",
+      "passed": true,
+      "value": 1.6308272320666667e-15
+    },
+    {
+      "check": "ridge changes error metric",
+      "passed": true,
+      "value": null
+    },
+    {
+      "check": "ridge metric PD",
+      "passed": true,
+      "value": null
+    },
+    {
+      "check": "duplicate yields singular observed E",
+      "passed": true,
+      "value": null
+    },
+    {
+      "check": "univariate condition",
+      "passed": true,
+      "value": null
+    },
+    {
+      "check": "singular condition",
+      "passed": true,
+      "value": null
+    },
+    {
+      "check": "condition scale invariance",
+      "passed": true,
+      "value": 0.0
+    },
+    {
+      "check": "zero group mass rejected",
+      "passed": true,
+      "value": null
+    },
+    {
+      "check": "iris roots reference",
+      "passed": true,
+      "value": 3.3625429602008155e-15
+    }
+  ]
+}

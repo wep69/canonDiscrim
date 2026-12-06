@@ -1,0 +1,171 @@
+---
+title: "Complex agricultural designs, error strata and multivariate covariance"
+output: rmarkdown::html_vignette
+bibliography: references.bib
+vignette: >
+  %\VignetteIndexEntry{Complex agricultural designs, error strata and multivariate covariance}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse=TRUE,comment="#>",fig.width=7,fig.height=5)
+library(canonDiscrim)
+```
+
+**Development checkpoint:** the examples below are source-reviewed but intentionally not evaluated in this release snapshot. Execute them locally in order. No R output is represented as an executed result.
+
+
+## 1. Select the randomization structure
+
+In a CRD all independent experimental units are randomized directly. A RCBD adds complete blocks. In a split plot, the main-plot treatment is randomized to whole plots and the subplot treatment to smaller units. If another factor is randomized within subplots, a third error stratum is needed. Using a single residual scatter for all factors can be seriously anti-conservative. For a repeated-measures study, observations at several times on the same unit share dependence.
+
+| Route | Scope | Inferential geometry |
+|---|---|---|
+| `cda_agri_design` | Independent units; CRD/complete RCBD | Full-model residual scatter |
+| `cda_agri_splitplot` | Balanced complete two-level randomization | Whole-plot and subplot error |
+| `cda_agri_splitsplit` | Balanced complete three-level randomization | Three error strata |
+| `cda_agri_repeated` | Complete profiles, independent units | Transformed-response covariance |
+| `cda_agri_gls` | Known row covariance | Whitened model |
+| `cda_agri_mixed` | Separable random intercept | Estimated common response metric; null simulation |
+| `cda_agri_covariance` | Small dense multivariate component model | Full contrast covariance for Wald |
+| `cda_agri_temporal` | Irregular observed occasions | Estimated continuous-time covariance |
+
+## 2. Balanced split plot demonstration
+
+```{r splitplot, eval=FALSE}
+set.seed(2201)
+d <- expand.grid(block=factor(1:12),A=factor(1:3),B=factor(1:3))
+d$whole_id <- interaction(d$block,d$A,drop=TRUE)
+u <- rnorm(nlevels(d$whole_id))
+d$yield <- 10+as.numeric(d$A)+.4*as.numeric(d$B)+u[d$whole_id]+rnorm(nrow(d))
+d$biomass <- 5+.4*as.numeric(d$A)+as.numeric(d$B)+.6*u[d$whole_id]+rnorm(nrow(d))
+a <- cda_agri_splitplot(d,c("yield","biomass"),"A","B","whole_id",block="block")
+a_split <- a
+names(a$effects)
+cda_agri_stratum_test(a,"A",method="classical")
+f <- cda_agri_stratum_cda(a,"A")
+cda_importance(f,methods=c("drc","loss"))
+cda_agri_summary(a,inference="classical",adjust="holm")$effects
+```
+
+The main-plot error is not interchangeable with subplot error. The phase 07D.1 independent simulation found 3.9% rejection using the correct whole-plot error versus 56.9% using an inappropriate independent-observation analysis in one scenario under the null. This is scenario-specific evidence, not a universal false-positive rate. The phase 07D.5 broader pilot further confirmed sensitivity to dependence strength.
+
+## 3. Complete repeated profiles
+
+```{r repeated, eval=FALSE}
+set.seed(2202)
+d <- expand.grid(id=factor(1:30),time=factor(1:3))
+d$treatment <- factor(ifelse(as.integer(d$id)<=15,"control","treated"))
+u <- rnorm(30)
+d$height <- 5+as.numeric(d$time)+u[d$id]+rnorm(nrow(d))
+d$leaf <- 3+.6*as.numeric(d$time)+.5*u[d$id]+rnorm(nrow(d))
+a <- cda_agri_repeated(d,c("height","leaf"),"treatment","time","id")
+names(a$effects)
+cda_agri_stratum_test(a,"time")
+cda_agri_stratum_test(a,"between:time")
+```
+
+The transformed responses combine original outcomes and time contrasts. Contributions refer to those transformed response coordinates for the time effect, not automatically to the original variables averaged over time. This route requires complete profiles and sufficient independent units for the transformed covariance. It does not assume sphericity. For incomplete occasions, move to an appropriate covariance model; do not silently delete whole units.
+
+## 4. Covariance components and irregular time
+
+A nonseparable component model represents the joint covariance as a sum of Kronecker products between row kernels and response covariance matrices. Independent components have separate covariance parameters. Estimation is by a dense REML procedure in the restricted size regime; correlated random coefficients with an unrestricted joint block are not yet supported. Check convergence, boundaries and identifiable components. The Wald statistic uses the full contrast covariance. A constructed descriptive H/E metric for the same contrast does not decompose the Wald statistic.
+
+```{r irregular, eval=FALSE}
+set.seed(2203)
+id <- rep(1:12,each=3); time <- rep(c(0,1,4),12)
+g <- rep(rep(0:1,each=6),each=3)
+keep <- !(id %% 3 == 0 & time==1)
+id <- id[keep]; time <- time[keep]; g <- g[keep]
+X <- cbind(intercept=1,treatment=g,time=time)
+Y <- cbind(yield=2+g+.1*time+rnorm(length(id)),leaf=1+.5*g+rnorm(length(id)))
+L <- matrix(c(0,1,0),1,dimnames=list(NULL,colnames(X)))
+m <- cda_agri_temporal(Y,X,L,unit=id,time=time,starts=3)
+cda_agri_covariance_test(m,B=199,seed=2203)
+f <- cda_agri_covariance_cda(m)
+cda_importance(f,methods=c("drc","loss"))
+```
+
+The simulated observations intentionally omit some complete occasions. They do not validate the fitted correlation model, and parameters may lie on a boundary. Missing values within individual response rows, informative missingness, fitted spatial dependence and unrestricted correlated slopes remain outside the supported route. Nonseparable simulation under the null refits covariance components; failed refits are recorded, and incomplete draws do not produce a point p-value. Descriptive attribution at the nugget metric must be labeled as such.
+
+## 5. Bootstrap for dependent units
+
+```{r blockbootstrap, eval=FALSE}
+
+# Use resample_blocks=TRUE only when sampled blocks represent a population.
+b <- cda_agri_bootstrap(a_split,"A",B=499,seed=5,resample_blocks=TRUE)
+z <- cda_agri_bootstrap_importance(b,methods=c("drc","loss"))
+z$intervals
+```
+
+Block bootstrap is meaningful under the sampling assumption that blocks represent independent draws from a block population. It is not automatic in a fixed-block randomization experiment. The package can instead simulate model-based data for covariance-model routes. Resampling under the fitted full model estimates descriptive uncertainty, whereas simulation under a restricted null estimates a null distribution. These procedures must not be interchanged.
+
+The phase 07D.5 independent coverage pilot found 87% and 89% coverage for nominal 95% block DRC intervals with 8 and 20 blocks. Report conditional usable counts, Monte Carlo error and uncertainty limitations. The 40-model REML pilot was too small to certify general test calibration and found 14 near-singular components. Further direct R calibration is required.
+
+## 6. Reporting checklist
+
+For each effect, include the experimental unit, randomization level, response vector, H/E provenance, error degrees of freedom, hypothesis contrast and test method. Keep global model significance separate from exploratory variable importance. Adjust a pre-specified family of valid p-values only. Provide the resampling scheme, requested and successful counts, and uncertainty caveats. Use `cda_agri_summary()` for the effect ledger and `cda_report_bundle()` for summary-only HTML export. Never combine rankings across strata without defining a new scientific estimand.
+
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 23: Resample the experimental unit
+
+![Resample the experimental unit. Conceptual diagram; not measured data. Never resample dependent rows as independent units. Keep failures and all attempted draw counts.](figures/infographics/09C_23.svg)
+
+Related API: `cda_bootstrap()`, `cda_agri_bootstrap()`.
+
+### Infographic 26: Coverage pilot: nominal 95% is not observed 95%
+
+![Coverage pilot: nominal 95% is not observed 95%. Independent Python reference; not R output. The pilot found undercoverage. It does not establish universal interval performance; calibration remains open.](figures/infographics/09C_26.svg)
+
+Related API: `cda_bootstrap_intervals()`, `cda_agri_bootstrap_importance()`.
+
+### Infographic 32: DIC and DBC: identify the randomization unit
+
+![DIC and DBC: identify the randomization unit. Conceptual diagram; not measured data. The fixed-effect DBC route requires complete blocks. Confirm the actual randomization before permutation.](figures/infographics/09C_32.svg)
+
+Related API: `cda_agri_design()`, `cda_agri_term()`, `cda_agri_test()`.
+
+### Infographic 33: Factorial effects, contrasts and adjusted means
+
+![Factorial effects, contrasts and adjusted means. Conceptual diagram; not measured data. Marginal means can hide interactions. Intervals are pointwise and projections are descriptive.](figures/infographics/09C_33.svg)
+
+Related API: `cda_agri_contrast()`, `cda_agri_trend()`, `cda_agri_means()`.
+
+### Infographic 34: Split-plot: two randomization strata
+
+![Split-plot: two randomization strata. Conceptual diagram; not measured data. Supported balanced split plots require valid strata. Treating all subplots as independent can inflate false positives.](figures/infographics/09C_34.svg)
+
+Related API: `cda_agri_splitplot()`, `cda_agri_stratum_cda()`, `cda_agri_stratum_test()`.
+
+### Infographic 35: Split-split plot: three distinct error strata
+
+![Split-split plot: three distinct error strata. Conceptual diagram; not measured data. Each hypothesis must use the error at its randomization level. Do not pool the denominators by convenience.](figures/infographics/09C_35.svg)
+
+Related API: `cda_agri_splitsplit()`, `cda_agri_stratum_cda()`.
+
+### Infographic 36: Repeated measures and correlated profiles
+
+![Repeated measures and correlated profiles. Conceptual diagram; not measured data. Individual missing responses and informative dropout remain outside the documented temporal scope.](figures/infographics/09C_36.svg)
+
+Related API: `cda_agri_repeated()`, `cda_agri_temporal()`, `cda_agri_bootstrap()`.
+
+### Infographic 37: Mixed models: covariance, Wald and descriptive CDA
+
+![Mixed models: covariance, Wald and descriptive CDA. Conceptual diagram; not measured data. Nonseparable covariance does not generally reduce to a single MANOVA E. Do not transfer classical p-values.](figures/infographics/09C_37.svg)
+
+Related API: `cda_agri_mixed()`, `cda_agri_covariance()`, `cda_agri_covariance_test()`, `cda_agri_covariance_cda()`.
+
+## Scientific context and sources
+
+Split-plot randomization strata, repeated-measures transformations, mixed-model covariance and continuous-time AR(1) are distinct sources of methodological background. The package-specific nonseparable geometry is descriptive and requires independent calibration. [@psusplitplot; @friendly2010; @pinheirobates2000; @nlmecar1; @morris2019].
+
+## References
+
+::: {#refs}
+:::

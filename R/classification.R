@@ -14,18 +14,34 @@
 #'   are used only by backends that support class priors in the requested form.
 #' @param ... Additional arguments passed to the selected backend.
 #' @return A `cda_classifier` object.
-#' @examples
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' if (requireNamespace("MASS", quietly = TRUE)) {
-#'   clf <- cda_classify(fit, method = "lda")
-#'   predict(clf, iris[1:3, 1:4])
-#' }
 #' @export
+#' @examples
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' d <- cda_example_data("agro")
+#' a <- cda(treatment ~ .,data=d)
+#'
+#' # Case cda_classify-01: Linear classifier with equal class priors
+#' if (requireNamespace("MASS",quietly=TRUE)) {
+#'   cl <- cda_classify(f,method="lda",prior="equal")
+#'   predict(cl,iris[1:3,1:4])
+#' }
+#'
+#' # Case cda_classify-02: Quadratic classifier; class-specific covariance
+#' if (requireNamespace("MASS",quietly=TRUE)) {
+#'   cl <- cda_classify(f,method="qda",prior="sample")
+#'   predict(cl,iris[51:53,1:4],type="posterior")
+#' }
+#'
+#' # Case cda_classify-03: Linear classifier on simulated agronomic responses
+#' if (requireNamespace("MASS",quietly=TRUE)) {
+#'   cl <- cda_classify(a,method="lda")
+#'   predict(cl,d[1:3,-1,drop=FALSE])
+#' }
 cda_classify <- function(fit,
                          method = c("lda", "qda", "rda", "shrinkage", "sparse", "highdim", "mixture"),
                          prior = c("fit", "sample", "equal"), ...) {
   stopifnot(inherits(fit, "cda_fit"))
+  .require_unweighted(fit, "cda_classify")
   method <- match.arg(method)
   dots <- list(...)
   levels_g <- levels(fit$group)
@@ -256,17 +272,24 @@ predict.cda_classifier <- function(object, newdata, type = c("class", "posterior
 #' @param parallel Use `future.apply` to evaluate resampling folds in parallel when available.
 #' @param ... Additional backend arguments passed through `cda_classify()`.
 #' @return A `cda_validation` object with fold and aggregate metrics.
-#' @examples
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' if (requireNamespace("MASS", quietly = TRUE)) {
-#'   val <- cda_validate(fit, method = "lda", v = 3, seed = 7)
-#'   val$summary
-#' }
 #' @export
+#' @examples
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' d <- cda_example_data("agro")
+#' a <- cda(treatment ~ .,data=d)
+#'
+#' # Case cda_validate-01: Three-fold LDA without tuning
+#' if (requireNamespace("MASS",quietly=TRUE)) cda_validate(f,method="lda",v=3,seed=7)$summary
+#'
+#' # Case cda_validate-02: Repeated quadratic classification
+#' if (requireNamespace("MASS",quietly=TRUE)) cda_validate(f,method="qda",v=3,repeats=2,seed=7)$summary
+#'
+#' # Case cda_validate-03: Simulated treatments with equal class priors
+#' if (requireNamespace("MASS",quietly=TRUE)) cda_validate(a,method="lda",v=3,prior="equal",seed=8)$summary
 cda_validate <- function(fit, method = "lda", v = 5L, repeats = 1L,
                          seed = 1234, prior = "fit", parallel = FALSE, ...) {
   stopifnot(inherits(fit, "cda_fit"))
+  .require_unweighted(fit, "cda_validate")
   folds <- .stratified_folds(fit$group, v = v, repeats = repeats, seed = seed)
   one_fold <- function(i) {
     f <- folds[[i]]; tr <- f$analysis; te <- f$assessment

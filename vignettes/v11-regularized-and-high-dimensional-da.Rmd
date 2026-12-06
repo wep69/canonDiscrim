@@ -1,6 +1,7 @@
 ---
 title: "Regularized and high-dimensional discrimination"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{Regularized and high-dimensional discrimination}
   %\VignetteEngine{knitr::rmarkdown}
@@ -21,3 +22,47 @@ fit$data_info$method_used
 ```
 
 Predictive adapters include `sda` shrinkage and high-dimensional regularized DA through `sparsediscrim` when installed. Their predictive outputs should not be mislabeled as classical canonical roots.
+
+## A reduced-rank ridge route
+
+Dense E is singular when there are more responses than residual degrees of freedom. Ridge changes the estimand by modifying the metric. The low-rank solver avoids storing a full p-by-p covariance, but its coefficients are not classical unregularized estimates. Choose lambda by scientific sensitivity or training-only validation.
+
+```{r phase09-highdim, eval=FALSE}
+d <- simulate_cda("highdim",n_per_group=12,groups=3,p=80,seed=11)
+h <- cda_highdim(d[,-1],d[[1]],lambda=.2)
+head(cda_highdim_scores(h,d[,-1]))
+```
+
+Feature screening is distinct from joint sparse optimization. Do not reuse a screen learned from the entire dataset when reporting held-out performance.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 08: Observed and fitted scatter must remain distinct
+
+![Observed and fitted scatter must remain distinct. Conceptual diagram; not measured data. A ridge or shrinkage fit changes the geometry. Conditioning-based tuning is not a predictive optimum.](figures/infographics/09C_08.svg)
+
+Related API: `cda_sscp()`, `cda_regularization()`, `cda_he_geometry()`.
+
+### Infographic 09: Regularization is not variable deletion
+
+![Regularization is not variable deletion. Conceptual diagram; not measured data. The native automatic intensity addresses numerical conditioning. Separate regularization from data-driven selection.](figures/infographics/09C_09.svg)
+
+Related API: `cda_regularization()`, `cda_highdim()`.
+
+### Infographic 38: High-dimensional and alternative classifiers
+
+![High-dimensional and alternative classifiers. Conceptual diagram; not measured data. Classification performance does not imply classical DRC inference. All preprocessing must be learned on training data.](figures/infographics/09C_38.svg)
+
+Related API: `cda_highdim()`, `cda_predictive_fit()`, `cda_predictive_predict()`.
+
+## Scientific context and sources
+
+Regularization and correlation-aware ranking provide relevant background; the package uses its own documented ridge geometry. [@friedman1989; @zuberstrimmer2009].
+
+## References
+
+::: {#refs}
+:::

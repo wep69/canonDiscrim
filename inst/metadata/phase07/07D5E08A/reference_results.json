@@ -1,0 +1,142 @@
+{
+  "scope": "Independent Python pilot; not R package execution",
+  "seed": 705081,
+  "checks": [
+    {
+      "test": "p values finite",
+      "passed": true
+    },
+    {
+      "test": "complete outer replicates",
+      "passed": true
+    },
+    {
+      "test": "eigen residual 60 4 0.05",
+      "passed": true
+    },
+    {
+      "test": "normalization 60 4 0.05",
+      "passed": true
+    },
+    {
+      "test": "dense roots 60 4 0.05",
+      "passed": true
+    },
+    {
+      "test": "eigen residual 60 4 0.4",
+      "passed": true
+    },
+    {
+      "test": "normalization 60 4 0.4",
+      "passed": true
+    },
+    {
+      "test": "dense roots 60 4 0.4",
+      "passed": true
+    },
+    {
+      "test": "eigen residual 60 4 1.0",
+      "passed": true
+    },
+    {
+      "test": "normalization 60 4 1.0",
+      "passed": true
+    },
+    {
+      "test": "dense roots 60 4 1.0",
+      "passed": true
+    },
+    {
+      "test": "eigen residual 30 80 0.05",
+      "passed": true
+    },
+    {
+      "test": "normalization 30 80 0.05",
+      "passed": true
+    },
+    {
+      "test": "dense roots 30 80 0.05",
+      "passed": true
+    },
+    {
+      "test": "eigen residual 30 80 0.4",
+      "passed": true
+    },
+    {
+      "test": "normalization 30 80 0.4",
+      "passed": true
+    },
+    {
+      "test": "dense roots 30 80 0.4",
+      "passed": true
+    },
+    {
+      "test": "eigen residual 30 80 1.0",
+      "passed": true
+    },
+    {
+      "test": "normalization 30 80 1.0",
+      "passed": true
+    },
+    {
+      "test": "dense roots 30 80 1.0",
+      "passed": true
+    },
+    {
+      "test": "eigen residual 36 600 0.05",
+      "passed": true
+    },
+    {
+      "test": "normalization 36 600 0.05",
+      "passed": true
+    },
+    {
+      "test": "eigen residual 36 600 0.4",
+      "passed": true
+    },
+    {
+      "test": "normalization 36 600 0.4",
+      "passed": true
+    },
+    {
+      "test": "eigen residual 36 600 1.0",
+      "passed": true
+    },
+    {
+      "test": "normalization 36 600 1.0",
+      "passed": true
+    },
+    {
+      "test": "eigen residual 30 2000 0.05",
+      "passed": true
+    },
+    {
+      "test": "normalization 30 2000 0.05",
+      "passed": true
+    },
+    {
+      "test": "eigen residual 30 2000 0.4",
+      "passed": true
+    },
+    {
+      "test": "normalization 30 2000 0.4",
+      "passed": true
+    },
+    {
+      "test": "eigen residual 30 2000 1.0",
+      "passed": true
+    },
+    {
+      "test": "normalization 30 2000 1.0",
+      "passed": true
+    }
+  ],
+  "passed": 32,
+  "total": 32,
+  "outer_experiments": 6400,
+  "coverage_experiments": 200,
+  "bootstrap_attempts": 39800,
+  "reml_attempts": 40,
+  "reml_converged": 40,
+  "highdim_cases": 12
+}

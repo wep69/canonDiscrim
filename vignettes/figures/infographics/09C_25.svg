@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc"><title id="title">25. A bootstrap distribution is not a guarantee of coverage</title><desc id="desc">No BCa or simultaneous intervals are certified here. Failed draws are not imputed; report the valid fraction. Refit: Repeat the entire supported estimator for each resampled dataset. Recompute: Apply the same method, geometry and alignment rules. Summarize: Use percentile, basic or bias-corrected normal pointwise intervals when counts suffice.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#465E70"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="177" rx="0" fill="#13344B" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="14" height="177" rx="0" fill="#92600C" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="start">BOOTSTRAP AND STABILITY</text>
+<text x="1375" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="end">canonDiscrim  /  25 of 40</text>
+<text x="65" y="101" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">A bootstrap distribution is not a guarantee of coverage</text>
+<text x="66" y="211" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#465E70" text-anchor="start">CONCEPTUAL DIAGRAM  •  follow the scientific workflow</text>
+<rect x="66" y="268" width="420" height="329" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="66" y="268" width="8" height="329" rx="4" fill="#92600C" stroke="none" stroke-width="1"/>
+<text x="89" y="296" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#92600C" text-anchor="start">STEP 1</text>
+<text x="89" y="333" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Refit</text>
+<text x="89" y="373" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Repeat the entire supported</text>
+<text x="89" y="404" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">estimator for each resampled</text>
+<text x="89" y="435" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">dataset.</text>
+<rect x="510" y="268" width="420" height="329" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="510" y="268" width="8" height="329" rx="4" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="533" y="296" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#127C78" text-anchor="start">STEP 2</text>
+<text x="533" y="333" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Recompute</text>
+<text x="533" y="373" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Apply the same method,</text>
+<text x="533" y="404" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">geometry and alignment rules.</text>
+<rect x="954" y="268" width="420" height="329" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="954" y="268" width="8" height="329" rx="4" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="977" y="296" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#705297" text-anchor="start">STEP 3</text>
+<text x="977" y="333" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Summarize</text>
+<text x="977" y="373" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Use percentile, basic or</text>
+<text x="977" y="404" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">bias-corrected normal pointwise</text>
+<text x="977" y="435" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">intervals when counts suffice.</text>
+<line x1="486" y1="429" x2="509" y2="429" stroke="#465E70" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="930" y1="429" x2="953" y2="429" stroke="#465E70" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="66" y="690" width="1308" height="121" rx="10" fill="#E7F0F3" stroke="none" stroke-width="1"/>
+<text x="88" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#13344B" text-anchor="start">INTERPRETATION CHECK</text>
+<text x="88" y="752" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">No BCa or simultaneous intervals are certified here. Failed draws are not imputed; report the valid</text>
+<text x="88" y="783" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">fraction.</text>
+<text x="66" y="845" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">R entry point: cda_bootstrap_importance()</text>
+<text x="66" y="875" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#465E70" text-anchor="start">Basis: v08, v21</text>
+</svg>

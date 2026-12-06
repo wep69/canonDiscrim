@@ -9,7 +9,7 @@
   invisible(TRUE)
 }
 
-.sym <- function(M) (M + t(M)) / 2
+.sym <- function(M) M / 2 + t(M) / 2
 
 .matrix_rank <- function(M, tol = sqrt(.Machine$double.eps)) {
   s <- svd(M, nu = 0, nv = 0)$d
@@ -18,10 +18,7 @@
 }
 
 .condition_number <- function(M, tol = sqrt(.Machine$double.eps)) {
-  ev <- eigen(.sym(M), symmetric = TRUE, only.values = TRUE)$values
-  ev <- ev[ev > tol * max(abs(ev), 1)]
-  if (length(ev) < 2L) return(Inf)
-  max(ev) / min(ev)
+  .sscp_matrix_diagnostic(M, tol)$condition_number
 }
 
 .normalize_prior <- function(prior, groups, counts) {
@@ -57,7 +54,7 @@
   }
   ok <- stats::complete.cases(X, y)
   if (!all(ok) && na_action == "fail") stop("Missing values detected and na_action='fail'.", call. = FALSE)
-  list(X = X[ok, , drop = FALSE], group = droplevels(y[ok]), rows = which(ok), terms = tt, model_frame = mf[ok, , drop = FALSE])
+  list(X = X[ok, , drop = FALSE], group = droplevels(y[ok]), rows = which(ok), original_n = nrow(mf), terms = tt, model_frame = mf[ok, , drop = FALSE])
 }
 
 .prepare_xy_data <- function(y = NULL, group = NULL, variables = NULL, data = NULL,
@@ -73,23 +70,25 @@
   }
   storage.mode(X) <- "double"
   if (is.null(g)) stop("A grouping variable is required.", call. = FALSE)
+  if (nrow(X) != length(g)) stop("Predictor rows and group labels have different lengths.", call. = FALSE)
+  original_n <- nrow(X)
   g <- factor(g)
   ok <- stats::complete.cases(X, g)
   if (!all(ok) && na_action == "fail") stop("Missing values detected and na_action='fail'.", call. = FALSE)
   X <- X[ok, , drop = FALSE]
   g <- droplevels(g[ok])
   if (is.null(colnames(X))) colnames(X) <- paste0("X", seq_len(ncol(X)))
-  list(X = X, group = g, rows = which(ok), terms = NULL, model_frame = NULL)
+  list(X = X, group = g, rows = which(ok), original_n = original_n, terms = NULL, model_frame = NULL)
 }
 
-.validate_input <- function(X, group) {
+.validate_input <- function(X, group, frequency = rep(1, nrow(X))) {
   if (!is.matrix(X) || !is.numeric(X)) stop("Predictors must form a numeric matrix.", call. = FALSE)
   if (nrow(X) != length(group)) stop("Predictor rows and group labels have different lengths.", call. = FALSE)
   if (nlevels(group) < 2L) stop("At least two groups are required.", call. = FALSE)
   if (ncol(X) < 1L) stop("At least one quantitative variable is required.", call. = FALSE)
   if (any(!is.finite(X))) stop("Predictor matrix contains non-finite values.", call. = FALSE)
-  tab <- table(group)
-  if (any(tab < 2L)) stop("Each group must contain at least two observations.", call. = FALSE)
+  tab <- tapply(frequency, group, sum)
+  if (any(tab < 2L)) stop("Each group must contain at least two positive-mass observations (counting frequencies).", call. = FALSE)
   sds <- apply(X, 2, stats::sd)
   if (any(!is.finite(sds) | sds == 0)) {
     bad <- names(sds)[!is.finite(sds) | sds == 0]
@@ -98,27 +97,41 @@
   invisible(TRUE)
 }
 
+# Weight vectors always refer to the original input rows, before NA omission.
+.validate_weight_vector <- function(x, n, frequency = FALSE) {
+  if (is.null(x)) return(invisible(NULL))
+  label <- if (frequency) "frequency" else "weights"
+  if (!is.numeric(x) || !is.null(dim(x)) || length(x) != n ||
+      any(!is.finite(x)) || any(x < 0))
+    stop(sprintf("'%s' must be a non-negative finite numeric vector of original input length.", label), call. = FALSE)
+  if (frequency && (any(x != floor(x)) || sum(x) > 2^53 - 1))
+    stop("'frequency' must contain exact non-negative integer counts with representable total.", call. = FALSE)
+  invisible(NULL)
+}
+
 .resolve_case_weights <- function(n, weights = NULL, frequency = NULL) {
-  w <- rep(1, n)
-  if (!is.null(weights)) {
-    if (length(weights) != n || any(!is.finite(weights)) || any(weights < 0)) {
-      stop("'weights' must be non-negative finite values of length n.", call. = FALSE)
-    }
-    w <- w * weights
-  }
-  f <- rep(1, n)
-  if (!is.null(frequency)) {
-    if (length(frequency) != n || any(!is.finite(frequency)) || any(frequency < 0)) {
-      stop("'frequency' must be non-negative finite values of length n.", call. = FALSE)
-    }
-    f <- frequency
-    w <- w * f
-  }
-  if (sum(w) <= 0) stop("Combined case weights sum to zero.", call. = FALSE)
-  list(case = w, frequency = f,
-       n_for_df = if (is.null(frequency)) n else sum(f),
-       has_analytic_weights = !is.null(weights),
-       has_frequency = !is.null(frequency))
+  .validate_weight_vector(weights, n); .validate_weight_vector(frequency, n, TRUE)
+  a <- if (is.null(weights)) rep(1, n) else as.numeric(weights)
+  f <- if (is.null(frequency)) rep(1, n) else as.numeric(frequency)
+  w <- a * f
+  if (any(!is.finite(w)) || any(a > 0 & f > 0 & w == 0) || !is.finite(sum(w)) || sum(w) <= 0)
+    stop("Combined case weights must be finite with positive, representable total mass.", call. = FALSE)
+  list(case = w, analytic = a, frequency = f, n_for_df = sum(f[w > 0]),
+       has_analytic_weights = !is.null(weights), has_frequency = !is.null(frequency),
+       semantics = "frequency replicates; analytic case mass; nominal divisor only")
+}
+
+.nonunit_weights <- function(fit) {
+  wr <- fit$data_info$weights
+  isTRUE(wr$has_analytic_weights) ||
+    (isTRUE(wr$has_frequency) && any(wr$frequency != 1)) ||
+    any(fit$case_weights != 1)
+}
+
+.require_unweighted <- function(fit, feature) {
+  if (.nonunit_weights(fit))
+    stop(feature, " does not yet support analytic weights or non-unit frequencies; use an explicitly unweighted fit or an appropriate external method.", call. = FALSE)
+  invisible(NULL)
 }
 
 .weighted_colmean <- function(X, w) colSums(X * w) / sum(w)
@@ -126,90 +139,150 @@
 .group_moments <- function(X, group, w, n_for_df) {
   lev <- levels(group)
   p <- ncol(X)
-  overall <- .weighted_colmean(X, w)
+  if (!is.matrix(X) || !is.numeric(X) || any(!is.finite(X)) ||
+      nrow(X) != length(group) || anyNA(group) || !length(lev) ||
+      !is.numeric(w) || length(w) != nrow(X) || any(!is.finite(w)) ||
+      any(w < 0) || !is.finite(sum(w)) || sum(w) <= 0) {
+    stop("Invalid data or case weights for SSCP computation.", call. = FALSE)
+  }
+  df_within <- n_for_df - length(lev)
+  if (length(df_within) != 1L || !is.finite(df_within) || df_within <= 0)
+    stop("Non-positive or invalid nominal within-group degrees of freedom.", call. = FALSE)
+  # Normalize the weights before computing the means to avoid needless
+  # overflow in weighted sums. Zero-mass rows contribute exactly zero.
+  wm <- function(Z, v) colSums(Z * (v / sum(v)))
+  overall <- wm(X, w)
   means <- matrix(NA_real_, length(lev), p, dimnames = list(lev, colnames(X)))
-  group_weight <- numeric(length(lev)); names(group_weight) <- lev
-  group_n <- numeric(length(lev)); names(group_n) <- lev
-  E <- matrix(0, p, p, dimnames = list(colnames(X), colnames(X)))
+  group_weight <- group_n <- stats::setNames(numeric(length(lev)), lev)
+  E <- H <- matrix(0, p, p, dimnames = list(colnames(X), colnames(X)))
   for (i in seq_along(lev)) {
     idx <- group == lev[i]
     wi <- w[idx]
     Xi <- X[idx, , drop = FALSE]
-    mi <- .weighted_colmean(Xi, wi)
-    means[i, ] <- mi
     group_weight[i] <- sum(wi)
     group_n[i] <- sum(idx)
+    if (group_weight[i] <= 0)
+      stop("Group has zero total case weight: ", lev[i], call. = FALSE)
+    mi <- wm(Xi, wi)
+    means[i, ] <- mi
     C <- sweep(Xi, 2, mi, "-")
-    E <- E + crossprod(C * sqrt(wi), C * sqrt(wi))
+    E <- E + crossprod(C * sqrt(wi))
+    d <- (mi - overall) * sqrt(group_weight[i])
+    H <- H + tcrossprod(d)
   }
-  H <- matrix(0, p, p, dimnames = list(colnames(X), colnames(X)))
-  for (i in seq_along(lev)) {
-    d <- matrix(means[i, ] - overall, ncol = 1)
-    H <- H + group_weight[i] * (d %*% t(d))
-  }
-  df_within <- n_for_df - length(lev)
-  if (df_within <= 0) stop("Non-positive within-group degrees of freedom.", call. = FALSE)
+  # Compute the total independently: closure is a check, not a definition.
+  T <- crossprod(sweep(X, 2, overall, "-") * sqrt(w))
+  if (any(!is.finite(E)) || any(!is.finite(H)) || any(!is.finite(T)))
+    stop("Non-finite SSCP; inspect numerical scale and weights.", call. = FALSE)
   list(overall = overall, means = means, group_weight = group_weight,
-       group_n = group_n, E = .sym(E), H = .sym(H), T = .sym(E + H),
+       group_n = group_n, E = .sym(E), H = .sym(H), T = .sym(T),
        df_within = df_within)
 }
 
-.regularize_cov <- function(S, method = c("ridge", "shrinkage"), lambda = NULL,
-                            X_within = NULL) {
-  method <- match.arg(method)
-  if (method == "shrinkage" && requireNamespace("corpcor", quietly = TRUE) && !is.null(X_within)) {
-    out <- corpcor::cov.shrink(X_within, verbose = FALSE)
-    return(list(S = .sym(out), lambda = attr(out, "lambda") %||% NA_real_, engine = "corpcor::cov.shrink"))
-  }
-  p <- ncol(S)
-  if (is.null(lambda)) lambda <- min(0.25, max(0.01, p / (p + 50)))
-  if (!is.numeric(lambda) || length(lambda) != 1L || lambda < 0 || lambda >= 1) {
-    stop("'lambda' must be in [0, 1).", call. = FALSE)
-  }
-  target <- mean(diag(S)) * diag(p)
-  list(S = .sym((1 - lambda) * S + lambda * target), lambda = lambda,
-       engine = if (method == "shrinkage") "ridge fallback" else "native ridge")
+# Validate dimensions before fitting any backend.
+.validate_n_dims <- function(n_dims) {
+  if (!is.null(n_dims) && (!is.numeric(n_dims) || length(n_dims) != 1L ||
+      !is.finite(n_dims) || n_dims < 1 || n_dims != floor(n_dims)))
+    stop("'n_dims' must be NULL or a positive integer.", call. = FALSE)
+  invisible(n_dims)
 }
 
 .generalized_cda <- function(E, H, df_within, n_dims = NULL, tol = 1e-10) {
-  p <- ncol(E)
-  rE <- .matrix_rank(E, tol)
-  if (rE < p) stop("Within-group SSCP is rank deficient for the requested classical solution.", call. = FALSE)
-  ee <- eigen(.sym(E), symmetric = TRUE)
-  keep <- ee$values > tol * max(ee$values)
-  V <- ee$vectors[, keep, drop = FALSE]
-  d <- ee$values[keep]
-  Einvhalf <- V %*% diag(1 / sqrt(d), nrow = length(d)) %*% t(V)
-  M <- .sym(Einvhalf %*% H %*% Einvhalf)
+  .sscp_tol(tol); .validate_n_dims(n_dims)
+  if (!is.numeric(df_within) || length(df_within) != 1L ||
+      !is.finite(df_within) || df_within <= 0)
+    stop("Invalid within-group divisor.", call. = FALSE)
+  de <- .sscp_matrix_diagnostic(E, tol)
+  dh <- .sscp_matrix_diagnostic(H, tol)
+  if (!identical(dim(E), dim(H))) stop("H and E must have equal dimensions.", call. = FALSE)
+  if (!de$positive_definite)
+    stop("Within-group SSCP is not numerically positive definite (rank deficient or indefinite).", call. = FALSE)
+  if (!dh$positive_semidefinite) stop("H must be symmetric positive semidefinite.", call. = FALSE)
+  p <- ncol(E); esc <- max(abs(E)); hsc <- max(abs(H))
+  if (hsc == 0) stop("No non-zero canonical dimension was found.", call. = FALSE)
+  ee <- eigen(.sym(E / esc), symmetric = TRUE)
+  W <- sweep(ee$vectors, 2, sqrt(ee$values), "/")
+  M <- .sym(crossprod(W, (H / hsc) %*% W))
   em <- eigen(M, symmetric = TRUE)
-  vals <- pmax(em$values, 0)
-  max_dim <- min(sum(vals > tol), p)
-  if (!is.null(n_dims)) max_dim <- min(max_dim, as.integer(n_dims))
-  if (max_dim < 1L) stop("No non-zero canonical dimension was found.", call. = FALSE)
-  vals <- vals[seq_len(max_dim)]
-  U <- em$vectors[, seq_len(max_dim), drop = FALSE]
-  A0 <- Einvhalf %*% U
-  # Scale so that A' S_pooled A = I, where S_pooled = E / df_within.
-  A <- sqrt(df_within) * A0
-  colnames(A) <- paste0("Can", seq_len(ncol(A)))
-  rownames(A) <- rownames(E)
-  list(values = vals, coefficients = A)
+  peak <- max(abs(em$values)); cutoff <- tol * peak
+  if (any(em$values < -cutoff)) stop("Material negative canonical root.", call. = FALSE)
+  keep <- em$values > cutoff
+  if (!any(keep)) stop("No non-zero canonical dimension was found.", call. = FALSE)
+  # Avoid avoidable overflow in scale ratios; reject nonrepresentable roots.
+  roots <- numeric(p)
+  roots[keep] <- exp(log(em$values[keep]) + log(hsc) - log(esc))
+  if (any(!is.finite(roots[keep]) | roots[keep] <= 0))
+    stop("Canonical roots are outside representable numeric range.", call. = FALSE)
+  r <- sum(keep); k <- if (is.null(n_dims)) r else min(r, n_dims)
+  idx <- seq_len(k)
+  A <- (W %*% em$vectors[, idx, drop = FALSE]) * (sqrt(df_within) / sqrt(esc))
+  if (any(!is.finite(A))) stop("Non-finite canonical coefficients.", call. = FALSE)
+  # Deterministic sign for each simple root; tied axes remain non-unique.
+  signs <- vapply(seq_len(k), function(j) if (A[which.max(abs(A[,j])),j] < 0) -1 else 1, numeric(1))
+  A <- sweep(A, 2, signs, "*")
+  colnames(A) <- paste0("Can", idx); rownames(A) <- rownames(E)
+  scaled <- roots / max(roots); share <- scaled / sum(scaled)
+  # Diagnostics in the scaled/whitened problem avoid unit-dependent residuals.
+  U <- em$vectors[, idx, drop = FALSE]
+  res <- M %*% U - sweep(U, 2, em$values[idx], "*")
+  gaps <- c((em$values[-p] - em$values[-1L]) / peak, NA_real_)
+  spectrum <- data.frame(dimension = seq_len(p), eigenvalue = roots,
+                         estimable = keep, retained = seq_len(p) <= k,
+                         proportion = share, cumulative = cumsum(share),
+                         relative_gap_next = gaps)
+  metricA <- A * (sqrt(esc) / sqrt(df_within))
+  list(values = roots[idx], coefficients = A,
+       spectrum = list(table = spectrum, rank = r, retained = k,
+                       retained_share = sum(share[idx]), tolerance = tol,
+                       relative_cutoff = tol,
+                       normalization_error = max(abs(crossprod(metricA, (E / esc) %*% metricA) - diag(k))),
+                       eigen_residual = max(abs(res)) / peak,
+                       condition_E = de$condition_number,
+                       source = "fitted H/E generalized eigenproblem"))
 }
 
-.compute_structure <- function(X, scores, group) {
-  total <- stats::cor(X, scores)
+.canonical_dimension_table <- function(ge) {
+  v <- ge$values; p <- ge$spectrum$table$proportion[seq_along(v)]
+  rsq <- v / (1 + v); q <- (v / max(v)); q <- q / sum(q)
+  data.frame(dimension = seq_along(v), name = colnames(ge$coefficients),
+             eigenvalue = v, canonical_correlation = sqrt(rsq),
+             squared_correlation = rsq, proportion = p, cumulative = cumsum(p),
+             proportion_retained = q, cumulative_retained = cumsum(q),
+             stringsAsFactors = FALSE)
+}
+
+# Weighted correlations, with zero-variance entries undefined (NA).
+.weighted_crosscor <- function(X, Y, w) {
+  w <- w / sum(w)
+  xc <- sweep(X, 2, colSums(X * w), "-") * sqrt(w)
+  yc <- sweep(Y, 2, colSums(Y * w), "-") * sqrt(w)
+  # Scale columns first to avoid squaring very large/small numbers.
+  sx <- apply(abs(xc), 2, max); sy <- apply(abs(yc), 2, max)
+  sx[sx == 0] <- 1; sy[sy == 0] <- 1
+  xc <- sweep(xc, 2, sx, "/"); yc <- sweep(yc, 2, sy, "/")
+  den <- outer(sqrt(colSums(xc^2)), sqrt(colSums(yc^2)))
+  out <- crossprod(xc, yc); out[den == 0] <- NA_real_
+  out <- out / ifelse(den == 0, 1, den)
+  out[] <- pmax(-1, pmin(1, out))
+  out
+}
+
+.compute_structure <- function(X, scores, group, w = rep(1, nrow(X))) {
+  total <- .weighted_crosscor(X, scores, w)
   lev <- levels(group)
   withinX <- X; withinS <- scores
-  for (g in lev) {
-    idx <- group == g
-    withinX[idx, ] <- sweep(X[idx, , drop = FALSE], 2, colMeans(X[idx, , drop = FALSE]), "-")
-    withinS[idx, ] <- sweep(scores[idx, , drop = FALSE], 2, colMeans(scores[idx, , drop = FALSE]), "-")
+  xm <- matrix(0, length(lev), ncol(X), dimnames = list(lev, colnames(X)))
+  sm <- matrix(0, length(lev), ncol(scores), dimnames = list(lev, colnames(scores)))
+  mass <- numeric(length(lev))
+  for (i in seq_along(lev)) {
+    idx <- group == lev[i]; wi <- w[idx]; mass[i] <- sum(wi)
+    xm[i,] <- colSums(X[idx, , drop = FALSE] * (wi / mass[i]))
+    sm[i,] <- colSums(scores[idx, , drop = FALSE] * (wi / mass[i]))
+    withinX[idx, ] <- sweep(X[idx, , drop = FALSE], 2, xm[i,], "-")
+    withinS[idx, ] <- sweep(scores[idx, , drop = FALSE], 2, sm[i,], "-")
   }
-  pooled <- suppressWarnings(stats::cor(withinX, withinS))
-  xm <- do.call(rbind, lapply(lev, function(g) colMeans(X[group == g, , drop = FALSE])))
-  sm <- do.call(rbind, lapply(lev, function(g) colMeans(scores[group == g, , drop = FALSE])))
-  between <- if (nrow(xm) > 2L) suppressWarnings(stats::cor(xm, sm)) else matrix(NA_real_, ncol(X), ncol(scores), dimnames = list(colnames(X), colnames(scores)))
-  list(total = total, pooled = pooled, between = between)
+  list(total = total, pooled = .weighted_crosscor(withinX, withinS, w),
+       between = .weighted_crosscor(xm, sm, mass))
 }
 
 .align_directions <- function(B, A) {

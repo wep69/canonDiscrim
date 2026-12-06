@@ -1,5 +1,6 @@
 {
-  "passed": 93,
-  "total": 93,
+  "scope": "static heuristics only",
+  "passed": 184,
+  "total": 184,
   "failed": []
 }

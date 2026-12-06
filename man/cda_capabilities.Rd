@@ -15,12 +15,12 @@ classical canonical geometry from predictive-only or alternative discriminant
 spaces so that methods are not silently treated as mathematically identical.
 }
 \examples{
-#' caps <- cda_capabilities()
-#' print(caps)
-#'
-#' # Available classification methods
-#' caps$classification
-#'
-#' # Number of supported backends
-#' nrow(caps)
+# Case cda_capabilities-01: Inspect the registry
+cda_capabilities()
+
+# Case cda_capabilities-02: Find declared high-dimensional backends
+subset(cda_capabilities(),high_dimensional)
+
+# Case cda_capabilities-03: Find covariance-heterogeneous backends
+subset(cda_capabilities(),heterogeneous_covariance)
 }

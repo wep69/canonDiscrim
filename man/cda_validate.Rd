@@ -42,10 +42,16 @@ discrimination. For tuning-intensive backends, pass backend controls through
 \code{...}; they are executed independently inside each analysis fold.
 }
 \examples{
-fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-           data = iris)
-if (requireNamespace("MASS", quietly = TRUE)) {
-  val <- cda_validate(fit, method = "lda", v = 3, seed = 7)
-  val$summary
-}
+f <- cda(y=iris[,1:4],group=iris$Species)
+d <- cda_example_data("agro")
+a <- cda(treatment ~ .,data=d)
+
+# Case cda_validate-01: Three-fold LDA without tuning
+if (requireNamespace("MASS",quietly=TRUE)) cda_validate(f,method="lda",v=3,seed=7)$summary
+
+# Case cda_validate-02: Repeated quadratic classification
+if (requireNamespace("MASS",quietly=TRUE)) cda_validate(f,method="qda",v=3,repeats=2,seed=7)$summary
+
+# Case cda_validate-03: Simulated treatments with equal class priors
+if (requireNamespace("MASS",quietly=TRUE)) cda_validate(a,method="lda",v=3,prior="equal",seed=8)$summary
 }

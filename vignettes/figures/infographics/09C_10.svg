@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc"><title id="title">10. Four views of the same canonical axis</title><desc id="desc">These quantities answer different questions. Do not average them or label all as percent contribution. Coefficient: Weight in a linear combination; depends on normalization. Structure: Correlation of a trait with the score in a stated geometry. Potency: Aggregate squared structural association across weighted axes. Parallel DRC: Signed additive projection contribution per axis.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#465E70"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="177" rx="0" fill="#13344B" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="14" height="177" rx="0" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="start">VARIABLE ATTRIBUTION</text>
+<text x="1375" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="end">canonDiscrim  /  10 of 40</text>
+<text x="65" y="101" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">Four views of the same canonical axis</text>
+<text x="66" y="211" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#465E70" text-anchor="start">CONCEPTUAL DIAGRAM  •  organize the statistical relationships</text>
+<rect x="66" y="241" width="632" height="195" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="66" y="241" width="8" height="195" rx="4" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="89" y="269" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#705297" text-anchor="start">COMPONENT 1</text>
+<text x="89" y="306" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Coefficient</text>
+<text x="89" y="346" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Weight in a linear combination; depends on</text>
+<text x="89" y="377" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">normalization.</text>
+<rect x="742" y="241" width="632" height="195" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="742" y="241" width="8" height="195" rx="4" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="765" y="269" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#127C78" text-anchor="start">COMPONENT 2</text>
+<text x="765" y="306" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Structure</text>
+<text x="765" y="346" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Correlation of a trait with the score in a stated</text>
+<text x="765" y="377" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">geometry.</text>
+<rect x="66" y="452" width="632" height="195" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="66" y="452" width="8" height="195" rx="4" fill="#92600C" stroke="none" stroke-width="1"/>
+<text x="89" y="480" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#92600C" text-anchor="start">COMPONENT 3</text>
+<text x="89" y="517" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Potency</text>
+<text x="89" y="557" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Aggregate squared structural association across</text>
+<text x="89" y="588" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">weighted axes.</text>
+<rect x="742" y="452" width="632" height="195" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<rect x="742" y="452" width="8" height="195" rx="4" fill="#92600C" stroke="none" stroke-width="1"/>
+<text x="765" y="480" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#92600C" text-anchor="start">COMPONENT 4</text>
+<text x="765" y="517" font-family="DejaVu Sans, sans-serif" font-size="27" font-weight="700" fill="#13344B" text-anchor="start">Parallel DRC</text>
+<text x="765" y="557" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="400" fill="#20374A" text-anchor="start">Signed additive projection contribution per axis.</text>
+<rect x="66" y="690" width="1308" height="121" rx="10" fill="#E7F0F3" stroke="none" stroke-width="1"/>
+<text x="88" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#13344B" text-anchor="start">INTERPRETATION CHECK</text>
+<text x="88" y="752" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">These quantities answer different questions. Do not average them or label all as percent</text>
+<text x="88" y="783" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">contribution.</text>
+<text x="66" y="845" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">R entry point: cda_coefficients()</text>
+<text x="66" y="875" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#465E70" text-anchor="start">Basis: v04, v21</text>
+</svg>

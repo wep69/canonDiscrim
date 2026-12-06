@@ -196,15 +196,16 @@ test_that("item 7: cda_report avisa quando render e FALSE com output nao-rmd", {
   expect_true(any(grepl("^---", readLines(f))))
   ## sem aviso quando o pedido e coerente
   f2 <- tempfile(fileext = ".Rmd")
-  expect_silent(cda_report(fit, output = "rmd", render = FALSE, file = f2))
+  expect_message(cda_report(fit, output = "rmd", render = FALSE, file = f2), "companion")
 })
 
-test_that("item 7: o arquivo .fit.rds auxiliar nao fica para tras", {
+test_that("item 7: renderable source retains the companion fit", {
   skip_if_not_installed("MASS")
   fit <- cda(Species ~ ., data = iris)
   f <- tempfile(fileext = ".Rmd")
   cda_report(fit, output = "rmd", render = FALSE, file = f)
-  expect_false(file.exists(paste0(f, ".fit.rds")))
+  expect_true(file.exists(paste0(f, ".fit.rds")))
+  unlink(c(f,paste0(f,".fit.rds")))
 })
 
 # ---------------------------------------------------------------------------

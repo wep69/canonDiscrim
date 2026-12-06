@@ -1,0 +1,99 @@
+{
+  "scope": "Independent Python calculation and rendered reference graphics; no R execution or coverage certification",
+  "passed": 23,
+  "total": 23,
+  "checks": [
+    {
+      "check": "observed closure",
+      "pass": true
+    },
+    {
+      "check": "DRC signed conservation",
+      "pass": true
+    },
+    {
+      "check": "DRC magnitude bounds",
+      "pass": true
+    },
+    {
+      "check": "Shapley conservation",
+      "pass": true
+    },
+    {
+      "check": "deletion loss nonnegative",
+      "pass": true
+    },
+    {
+      "check": "common diagonal scale preserves closure",
+      "pass": true
+    },
+    {
+      "check": "total diagonal equals one",
+      "pass": true
+    },
+    {
+      "check": "matrix symmetry",
+      "pass": true
+    },
+    {
+      "check": "unit invariance of common scale",
+      "pass": true
+    },
+    {
+      "check": "raw units are not invariant",
+      "pass": true
+    },
+    {
+      "check": "term global closure",
+      "pass": true
+    },
+    {
+      "check": "selected term not full model",
+      "pass": true
+    },
+    {
+      "check": "term effect total closure",
+      "pass": true
+    },
+    {
+      "check": "bootstrap count",
+      "pass": true
+    },
+    {
+      "check": "valid DRC draws sum to one",
+      "pass": true
+    },
+    {
+      "check": "at least 100 valid per axis",
+      "pass": true
+    },
+    {
+      "check": "ordered endpoints",
+      "pass": true
+    },
+    {
+      "check": "negative estimates preserved",
+      "pass": true
+    },
+    {
+      "check": "native rank bounds",
+      "pass": true
+    },
+    {
+      "check": "top-k probabilities bounded",
+      "pass": true
+    },
+    {
+      "check": "top2 probability sum without ties",
+      "pass": true
+    },
+    {
+      "check": "six SVG files generated",
+      "pass": true
+    },
+    {
+      "check": "six PNG files generated",
+      "pass": true
+    }
+  ]
+}

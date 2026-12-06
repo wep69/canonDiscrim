@@ -5,6 +5,8 @@
 #' greedy forward selection on Wilks' lambda, and bootstrap-stability ranking.
 #' Selection for predictive use must be repeated inside resampling; this function
 #' does not convert a full-data ranking into unbiased predictive evidence.
+#' Legacy stability RMS uses fixed reference residual standard deviations and
+#' jointly identified draws. Use cda_stable_selection for selection frequencies.
 #'
 #' @param fit A `cda_fit` object.
 #' @param method `"structure"`, `"cat"`, `"stepwise"`, or `"stability"`.
@@ -17,21 +19,23 @@
 #' @return A `cda_selection` object.
 #' @export
 #' @examples
-#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'            data = iris)
-#' cda_select(fit, method = "structure")
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#' d <- cda_example_data("agro")
+#' a <- cda(treatment ~ .,data=d)
 #'
-#' # Greedy forward selection on Wilks' lambda
-#' cda_select(fit, method = "stepwise")
+#' # Case cda_select-01: Rank total squared pooled structure; top two
+#' cda_select(f,"structure",top=2)$ranking
 #'
-#' # Every method ranks Petal.Length first for iris
-#' s1 <- cda_select(fit, method = "structure")
-#' s2 <- cda_select(fit, method = "stepwise")
-#' s1$variable[1] == s2$variable[1]
+#' # Case cda_select-02: Legacy greedy forward criterion; descriptive
+#' cda_select(a,"stepwise",top=3)$selected
+#'
+#' # Case cda_select-03: Reference-standardized bootstrap RMS; not predictive selection
+#' cda_select(f,"stability",top=2,R=30,seed=12)$ranking
 cda_select <- function(fit, method = c("structure", "cat", "stepwise", "stability"),
                        top = NULL, level = 0.20, stability = NULL, R = 499,
                        seed = 1234, ...) {
   stopifnot(inherits(fit, "cda_fit")); method <- match.arg(method)
+  if (method != "structure") .require_unweighted(fit, "Variable selection backend")
   vars <- colnames(fit$X)
   ranking <- switch(method,
     structure = {
@@ -65,11 +69,18 @@ cda_select <- function(fit, method = c("structure", "cat", "stepwise", "stabilit
     },
     stability = {
       if (is.null(stability)) stability <- cda_stability(fit, R = R, seed = seed)
+      if(!inherits(stability,"cda_stability") || !identical(fit,stability$reference))
+        stop("Stability must use the same reference fit.",call.=FALSE)
       A <- stability$replicates$coefficients
       ref <- fit$canonical$coefficients
-      # Root-mean-square coefficient magnitude across aligned bootstrap replicates.
-      score <- vapply(seq_len(nrow(ref)), function(j) sqrt(mean(A[, j, ]^2, na.rm = TRUE)), numeric(1))
-      data.frame(variable = rownames(ref), score = score, criterion = "bootstrap_rms_coefficient")
+      # Fixed reference residual standard deviations remove measurement units.
+      # Only jointly identified axes enter the legacy RMS summary.
+      good <- apply(is.finite(A),1,all)
+      if(sum(good)<2L) stop("Too few jointly identified draws for stability ranking.",call.=FALSE)
+      scale <- sqrt(diag(fit$matrices$raw_pooled_covariance))
+      score <- vapply(seq_len(nrow(ref)), function(j) scale[j]*sqrt(mean(A[good,j,]^2)), numeric(1))
+      data.frame(variable=rownames(ref),score=score,criterion="bootstrap_rms_reference_standardized_coefficient",
+                 R_valid=sum(good),R_requested=stability$requested_R)
     }
   )
   ranking <- ranking[order(ranking$score, decreasing = TRUE, na.last = TRUE), , drop = FALSE]
@@ -79,6 +90,7 @@ cda_select <- function(fit, method = c("structure", "cat", "stepwise", "stabilit
   out <- list(method = method, ranking = ranking, selected = selected,
               note = if (method == "stepwise")
                 "Stepwise Wilks selection is provided for SAS-like legacy compatibility and is not the default recommendation."
+              else if(method=="stability") "Descriptive reference-standardized RMS on jointly identified axes; use cda_stable_selection for gated selection frequencies. Predictive selection belongs inside each fold."
               else "For predictive modeling, feature selection must occur inside each resampling fold.")
   class(out) <- "cda_selection"
   out

@@ -1,6 +1,7 @@
 ---
 title: "Getting started with canonDiscrim"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{Getting started with canonDiscrim}
   %\VignetteEngine{knitr::rmarkdown}
@@ -46,3 +47,41 @@ cda_test_dimensions(fit, method = "bartlett")
 ```
 
 For questionable parametric assumptions, use a design-compatible permutation scheme. For axis and centroid stability, use `cda_stability()`.
+
+## A minimal reproducible audit
+
+First decide whether the scientific aim is to describe group differences or predict new group membership. For a descriptive study, retain the full spectrum before interpreting the displayed axes. Confirm the response units, the experimental unit, the group sizes, and the source of the residual covariance. A score plot is a projection of the fitted data, not a validation dataset.
+
+```{r phase09-basics, eval=FALSE}
+cda_matrix_diagnostics(fit)
+cda_spectral(fit)$table
+head(cda_importance(fit, methods=c("drc","loss")))
+```
+
+Exercise: retain only one axis with `n_dims=1`. Compare the global proportion with the retained proportion. The former does not become one simply because only one axis is displayed.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 01: CDA starts with the scientific question
+
+![CDA starts with the scientific question. Conceptual diagram; not measured data. Description and prediction are different goals. A good separation plot is not external validation.](figures/infographics/09C_01.svg)
+
+Related API: `cda()`, `cda_dimensions()`, `cda_nested_validate()`.
+
+### Infographic 40: From an auditable analysis to a report
+
+![From an auditable analysis to a report. Conceptual diagram; not measured data. The Shiny interface and R rendering still need runtime validation. A report is not certification of statistical validity.](figures/infographics/09C_40.svg)
+
+Related API: `cda_workbench()`, `cda_report_bundle()`, `cda_audit()`.
+
+## Scientific context and sources
+
+Linear discrimination provides the historical starting point; generalized term-wise CDA is available in the R ecosystem. [@fisher1936; @friendlyfox2026candisc].
+
+## References
+
+::: {#refs}
+:::

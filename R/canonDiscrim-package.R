@@ -30,3 +30,5 @@ utils::globalVariables(c(
   "lower", "upper", "median", "sd", "angle_deg", "n_over_p", "md2",
   "flagged", "group1", "group2", "distance", "value_", "label"
 ))
+
+utils::globalVariables(c("panel", "rank", "interval_status", "draw", "rank_lower", "rank_upper", "column", "row", "matrix_id", "cell_label", "label_colour"))

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc"><title id="title">24. Align axes before comparing coefficients</title><desc id="desc">Do not rotate distinct roots indiscriminately. Subspace stability can be meaningful when axis-wise inference is not. Reference: Define the original fitted canonical directions and metric. Match: Find correspondence; correct signs of identifiable axes. Diagnose: Use principal angles for close-root blocks; flag ambiguous matches.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#465E70"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="177" rx="0" fill="#13344B" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="14" height="177" rx="0" fill="#92600C" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="start">BOOTSTRAP AND STABILITY</text>
+<text x="1375" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="end">canonDiscrim  /  24 of 40</text>
+<text x="65" y="101" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">Align axes before comparing coefficients</text>
+<text x="66" y="211" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#465E70" text-anchor="start">CONCEPTUAL DIAGRAM  •  follow the scientific workflow</text>
+<rect x="66" y="242" width="664" height="420" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<text x="86" y="272" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#465E70" text-anchor="start">SCHEMATIC • not measured data</text>
+<rect x="752" y="242" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="242" width="6" height="128" rx="2" fill="#166D9C" stroke="none" stroke-width="1"/>
+<text x="769" y="269" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Reference</text>
+<text x="769" y="297" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Define the original fitted canonical directions and metric.</text>
+<rect x="752" y="382" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="382" width="6" height="128" rx="2" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="769" y="409" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Match</text>
+<text x="769" y="437" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Find correspondence; correct signs of identifiable axes.</text>
+<rect x="752" y="522" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="522" width="6" height="128" rx="2" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="769" y="549" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Diagnose</text>
+<text x="769" y="577" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Use principal angles for close-root blocks; flag ambiguous</text>
+<text x="769" y="600" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">matches.</text>
+<text x="235" y="326" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#13344B" text-anchor="middle">Reference</text>
+<line x1="127" y1="477" x2="347" y2="477" stroke="#B6C9D2" stroke-width="1"/>
+<line x1="235" y1="582" x2="235" y2="365" stroke="#B6C9D2" stroke-width="1"/>
+<text x="557" y="326" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#13344B" text-anchor="middle">Replicate</text>
+<line x1="449" y1="477" x2="669" y2="477" stroke="#B6C9D2" stroke-width="1"/>
+<line x1="557" y1="582" x2="557" y2="365" stroke="#B6C9D2" stroke-width="1"/>
+<line x1="235" y1="477" x2="335" y2="477" stroke="#166D9C" stroke-width="4" marker-end="url(#arr)"/>
+<text x="335" y="465" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#166D9C" text-anchor="end">Can1</text>
+<line x1="235" y1="477" x2="235" y2="377" stroke="#127C78" stroke-width="4" marker-end="url(#arr)"/>
+<text x="248" y="390" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#127C78" text-anchor="start">Can2</text>
+<line x1="557" y1="477" x2="557" y2="577" stroke="#127C78" stroke-width="4" marker-end="url(#arr)"/>
+<text x="570" y="568" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#127C78" text-anchor="start">Can1</text>
+<line x1="557" y1="477" x2="657" y2="477" stroke="#166D9C" stroke-width="4" marker-end="url(#arr)"/>
+<text x="657" y="465" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#166D9C" text-anchor="end">Can2</text>
+<text x="87" y="615" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#13344B" text-anchor="start">Match replicate Can2 → reference Can1;</text>
+<text x="87" y="643" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#13344B" text-anchor="start">reverse replicate Can1 → reference Can2.</text>
+<rect x="66" y="690" width="1308" height="121" rx="10" fill="#E7F0F3" stroke="none" stroke-width="1"/>
+<text x="88" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#13344B" text-anchor="start">INTERPRETATION CHECK</text>
+<text x="88" y="752" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">Do not rotate distinct roots indiscriminately. Subspace stability can be meaningful when axis-wise</text>
+<text x="88" y="783" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">inference is not.</text>
+<text x="66" y="845" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">R entry point: cda_bootstrap_align()</text>
+<text x="66" y="875" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#465E70" text-anchor="start">Basis: v09, v21</text>
+</svg>

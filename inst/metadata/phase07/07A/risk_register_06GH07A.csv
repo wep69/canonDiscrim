@@ -1,0 +1,22 @@
+id,description,status,verification
+V06-01,R graphics runtime and device compatibility,open,Windows testthat and visual inspection of rendered R files
+V06-02,Pointwise bootstrap coverage and selective missingness,open,Simulation coverage; do not infer significance from plot alone
+V06-03,Raw SSCP incomparable across variable units,mitigated,Default common diagonal scaling; raw warning
+V06-04,Observed T confused with selected or fitted H plus E,mitigated,Separate labels and matrix checks
+V06-05,Large multi-method panel labels and typography,open,Render selected panels and assess readability
+V06-06,BCa and simultaneous intervals not implemented,open,Retain phase 05 limitations
+V06-07,Heatmaps and rank plots interpreted as a common importance scale,mitigated,Separate units and native ranks; explicit captions
+V06-08,Native HE confused with evidence scaling,mitigated,Common residual-df scale and explicit descriptive labels; legacy unchanged
+V06-09,Artificial third canonical dimension,mitigated,Strict available-axis checks and response-space alternative
+V06-10,Degenerate scatter geometry or singular whitening,mitigated,PSD checks and rank-preserving path; singular whitening blocked
+V06-11,Region provenance mismatch,mitigated,Exact reference geometry check; older objects require regeneration
+V06-12,3D plotly runtime device and HTML export,open,Local plotly_build and rendered HTML inspection
+V06-13,Reference backend equivalence and evidence scaling,open,Compare classical reference on matched conventions; not implemented for native geometry
+V06-14,Interpretation of scaled correlation vectors as exact biplot,mitigated,Common explicit multiplier and distinct estimand
+V06-15,Interactive dropdown and tooltip runtime,open,plotly_build and browser acceptance test
+V06-16,Publication device and offline HTML compatibility,open,Inspect output and Pandoc availability locally
+V06-17,Rank recalculation after filtering,mitigated,Keep supplied native rank and explicit marker for undefined
+A07-01,Experimental independence and randomization cannot be inferred,open,Verify experimental protocol and unit IDs
+A07-02,Incomplete blocks or split plots analyzed as simple RCBD,mitigated,Strict complete cell check and scope warning
+A07-03,Type II and III confounded,mitigated,Explicit coding and term hypothesis; compare with car locally
+A07-04,Adjusted treatment centroids or random effects,open,Not implemented in this wrapper

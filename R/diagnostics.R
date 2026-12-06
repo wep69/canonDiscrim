@@ -14,21 +14,26 @@
 #' @return An object of class `cda_diagnostics`.
 #' @export
 #' @examples
-#'#' fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-#'#'            data = iris)
-#'#' diag <- cda_diagnose(fit)
-#'#' print(diag)
-#'#'
-#'#' # Condition number of within-group covariance
-#'#' diag$condition_E
-#'#'
-#'#' # Group sample sizes
-#'#' diag$group_sizes
+#' f <- cda(y=iris[,1:4],group=iris$Species)
+#'
+#' # Case cda_diagnose-01: Core diagnostics without optional tests
+#' cda_diagnose(f,box_m=FALSE)
+#'
+#' # Case cda_diagnose-02: Outlier sensitivity for simulated contamination
+#' d <- simulate_cda("outliers",seed=31)
+#' z <- cda(group ~ .,data=d)
+#' cda_diagnose(z,box_m=FALSE,outlier_quantile=.95)
+#'
+#' # Case cda_diagnose-03: Diagnose weighted descriptive fit; tests disabled
+#' w <- cda(y=iris[,1:4],group=iris$Species,weights=seq_len(nrow(iris)))
+#' cda_diagnose(w)
 cda_diagnose <- function(fit, box_m = TRUE, mvn = FALSE, alpha = 0.05,
                          outlier_quantile = 0.975) {
   stopifnot(inherits(fit, "cda_fit"))
   X <- fit$X; g <- fit$group; p <- ncol(X); n <- nrow(X)
   tab <- table(g)
+  weighted <- .nonunit_weights(fit)
+  if (weighted) { box_m <- FALSE; mvn <- FALSE }
   Sraw <- fit$matrices$raw_pooled_covariance
   if (is.null(Sraw) || anyNA(Sraw)) Sraw <- fit$matrices$pooled_covariance
   Sinv <- try(solve(Sraw), silent = TRUE)
@@ -55,7 +60,7 @@ cda_diagnose <- function(fit, box_m = TRUE, mvn = FALSE, alpha = 0.05,
     })
     names(mvn_res) <- levels(g)
   }
-  warnings <- character()
+  warnings <- if (weighted) "Box M and MVN tests disabled for weighted/compressed data; row counts and distances are descriptive." else character()
   if (fit$diagnostics$rank_E < p) warnings <- c(warnings, "Within-group SSCP is rank deficient.")
   if (!is.finite(fit$diagnostics$condition_E) || fit$diagnostics$condition_E > 1e8) warnings <- c(warnings, "Within-group SSCP is severely ill-conditioned.")
   if (any(tab <= p)) warnings <- c(warnings, "At least one group has n <= p; covariance estimation may be unstable.")

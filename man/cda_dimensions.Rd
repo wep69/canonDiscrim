@@ -10,23 +10,40 @@ cda_dimensions(fit)
 cda_eigen(fit)
 }
 \arguments{
-\item{fit}{A \code{cda_fit} object.}
+\item{fit}{A one-way or native term/contrast CDA fit.}
 }
 \value{
-A data frame of canonical roots and derived quantities.
+A data frame of retained roots and derived quantities. For new generalized H/E fits, proportion and cumulative refer to the full numerical spectrum; proportion_retained and cumulative_retained refer only to the retained roots. Legacy objects retain their original semantics.
 }
 \description{
 Extract canonical dimensions
 }
 \examples{
-fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-           data = iris)
-d <- cda_dimensions(fit)
-print(d)
+f <- cda(y=iris[,1:4],group=iris$Species)
+t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+m <- lm(cbind(Sepal.Length,Sepal.Width) ~ Species + Petal.Length,data=iris)
+h <- cda_term(m,"Species",reference=FALSE)
 
-# Eigenvalues and canonical correlations
-d[, c("eigenvalue", "canonical_correlation", "proportion")]
+# Case cda_dimensions-01: Full one-way canonical spectrum retained
+cda_dimensions(f)
 
-# Cumulative discrimination
-sum(d$proportion)
+# Case cda_dimensions-02: One retained axis; proportion uses full spectrum
+cda_dimensions(t)
+
+# Case cda_dimensions-03: Conditional multivariate hypothesis
+cda_dimensions(h)
+
+f <- cda(y=iris[,1:4],group=iris$Species)
+t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+m <- lm(cbind(Sepal.Length,Sepal.Width) ~ Species + Petal.Length,data=iris)
+h <- cda_term(m,"Species",reference=FALSE)
+
+# Case cda_eigen-01: Full one-way canonical spectrum retained
+cda_eigen(f)
+
+# Case cda_eigen-02: One retained axis; proportion uses full spectrum
+cda_eigen(t)
+
+# Case cda_eigen-03: Conditional multivariate hypothesis
+cda_eigen(h)
 }

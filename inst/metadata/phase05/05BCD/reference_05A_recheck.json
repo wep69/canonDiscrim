@@ -1,0 +1,103 @@
+{
+  "scope": "Independent Python sampling law and mathematical checks; not R execution",
+  "passed": 24,
+  "total": 24,
+  "checks": [
+    {
+      "test": "expanded enumeration total",
+      "pass": true
+    },
+    {
+      "test": "compressed multinomial law exact",
+      "pass": true
+    },
+    {
+      "test": "probability sums to one",
+      "pass": true
+    },
+    {
+      "test": "seed reproducibility",
+      "pass": true
+    },
+    {
+      "test": "different seed",
+      "pass": true
+    },
+    {
+      "test": "stratified totals",
+      "pass": true
+    },
+    {
+      "test": "ordinary total",
+      "pass": true
+    },
+    {
+      "test": "count support",
+      "pass": true
+    },
+    {
+      "test": "expansion moments weighted=False",
+      "pass": true
+    },
+    {
+      "test": "expansion roots weighted=False",
+      "pass": true
+    },
+    {
+      "test": "SSCP closure weighted=False",
+      "pass": true
+    },
+    {
+      "test": "expansion moments weighted=True",
+      "pass": true
+    },
+    {
+      "test": "expansion roots weighted=True",
+      "pass": true
+    },
+    {
+      "test": "SSCP closure weighted=True",
+      "pass": true
+    },
+    {
+      "test": "whole block counts shared",
+      "pass": true
+    },
+    {
+      "test": "number of sampled clusters fixed",
+      "pass": true
+    },
+    {
+      "test": "balanced cross-treatment blocks preserve group totals",
+      "pass": true
+    },
+    {
+      "test": "nested cluster totals",
+      "pass": true
+    },
+    {
+      "test": "nested row totals may change",
+      "pass": true
+    },
+    {
+      "test": "ridge automatic target condition",
+      "pass": true
+    },
+    {
+      "test": "ridge fixed positive definite",
+      "pass": true
+    },
+    {
+      "test": "shrinkage automatic target condition",
+      "pass": true
+    },
+    {
+      "test": "shrinkage fixed positive definite",
+      "pass": true
+    },
+    {
+      "test": "ordinary missing/undersampled group probability",
+      "pass": true
+    }
+  ]
+}

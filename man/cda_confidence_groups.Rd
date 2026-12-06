@@ -34,14 +34,15 @@ This is a \strong{visual/descriptive grouping rule}, not a multiple-comparison t
 Use \code{cda_pairwise_centroid_tests()} when formal pairwise inference is required.
 }
 \examples{
-fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-           data = iris)
-grp <- cda_confidence_groups(fit, level = 0.95, method = "chi-square")
-print(grp)
+f <- cda(y=iris[,1:4],group=iris$Species)
 
-# Overlap letters
-grp$overlap_letters
+# Case cda_confidence_groups-01: Default overlap graph; not significance groups
+cda_confidence_groups(f)$membership
 
-# Overlap matrix
-grp$overlap_matrix
+# Case cda_confidence_groups-02: Narrower conditional circles
+cda_confidence_groups(f,level=.80)$overlap
+
+# Case cda_confidence_groups-03: Precomputed descriptive bootstrap-radius circles
+cc <- cda_confidence_circles(f,method="bootstrap-radius",R=30,seed=12)
+cda_confidence_groups(f,circles=cc)$membership
 }

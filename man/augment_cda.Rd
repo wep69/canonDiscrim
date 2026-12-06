@@ -16,14 +16,17 @@ A data frame containing predictors, group, and canonical coordinates.
 Add canonical scores to the analysis data
 }
 \examples{
-fit <- cda(Species ~ Sepal.Length + Sepal.Width + Petal.Length + Petal.Width,
-           data = iris)
-aug <- augment_cda(fit)
-head(aug)
+f <- cda(y=iris[,1:4],group=iris$Species)
+t <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+d <- cda_example_data("agro")
+a <- cda(treatment ~ .,data=d)
 
-# Augmented data includes scores and group
-names(aug)
+# Case augment_cda-01: Attach all retained canonical coordinates
+head(augment_cda(f))
 
-# Number of augmented rows equals original
-nrow(aug) == nrow(iris)
+# Case augment_cda-02: Attach only the retained first axis
+names(augment_cda(t))
+
+# Case augment_cda-03: Simulated treatment observations with coordinates
+head(augment_cda(a))
 }

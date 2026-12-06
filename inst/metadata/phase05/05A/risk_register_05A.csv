@@ -1,0 +1,10 @@
+id,issue,status,next_action
+05A-01,Frequency resampling not equivalent to row sampling,implemented_reference_verified_R_pending,Confirm compressed versus expanded R parity
+05A-02,Analytic weights silently lost,implemented_opt_in_R_pending,Validate fixed_case and reject survey/IPW use
+05A-03,Regularization changed during refit without disclosure,implemented_policy_R_pending,Verify fixed and automatic tuning
+05A-04,Failed replicates discarded,implemented_log_R_pending,Verify failure codes and retained IDs
+05A-05,Unaligned axes and marginal correlations pooled,open,05B alignment and recalculation
+05A-06,Dependent or design-adjusted observations,partial_cluster_only,07D and design-specific bootstrap contracts
+05A-07,Parallel determinism and memory,open,Windows multisession and resource benchmark
+05A-08,Nonregular rank and tied roots,open,05B and 05D inference eligibility
+05A-09,Legacy stability pipeline not integrated,open,05B migrate legacy wrappers after validation

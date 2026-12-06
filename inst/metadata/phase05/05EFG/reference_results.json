@@ -1,0 +1,155 @@
+{
+  "scope": "independent Python numerical reference; no R execution; no coverage simulation",
+  "passed": 37,
+  "total": 37,
+  "checks": [
+    {
+      "check": "complete block count",
+      "pass": true
+    },
+    {
+      "check": "inclusive tie rank",
+      "pass": true
+    },
+    {
+      "check": "top1 frequencies",
+      "pass": true
+    },
+    {
+      "check": "topk ties allow more than k",
+      "pass": true
+    },
+    {
+      "check": "rank medians",
+      "pass": true
+    },
+    {
+      "check": "threshold sample fraction",
+      "pass": true
+    },
+    {
+      "check": "cumulative ties",
+      "pass": true
+    },
+    {
+      "check": "cumulative negative invalid",
+      "pass": true
+    },
+    {
+      "check": "cumulative full target ignores zero",
+      "pass": true
+    },
+    {
+      "check": "cumulative rescaling invariant",
+      "pass": true
+    },
+    {
+      "check": "paired spearman identity",
+      "pass": true
+    },
+    {
+      "check": "paired Kendall identity",
+      "pass": true
+    },
+    {
+      "check": "paired ties finite",
+      "pass": true
+    },
+    {
+      "check": "2D boundary",
+      "pass": true
+    },
+    {
+      "check": "2D empirical inclusion",
+      "pass": true
+    },
+    {
+      "check": "2D sample count",
+      "pass": true
+    },
+    {
+      "check": "2D singular refused",
+      "pass": true
+    },
+    {
+      "check": "2D radial available",
+      "pass": true
+    },
+    {
+      "check": "2D incomplete vectors dropped",
+      "pass": true
+    },
+    {
+      "check": "3D boundary",
+      "pass": true
+    },
+    {
+      "check": "3D empirical inclusion",
+      "pass": true
+    },
+    {
+      "check": "3D sample count",
+      "pass": true
+    },
+    {
+      "check": "3D singular refused",
+      "pass": true
+    },
+    {
+      "check": "3D radial available",
+      "pass": true
+    },
+    {
+      "check": "3D incomplete vectors dropped",
+      "pass": true
+    },
+    {
+      "check": "count centroid equals expanded rows",
+      "pass": true
+    },
+    {
+      "check": "Iris complete ranks",
+      "pass": true
+    },
+    {
+      "check": "Iris untied top2 sum",
+      "pass": true
+    },
+    {
+      "check": "Iris point loss nonnegative",
+      "pass": true
+    },
+    {
+      "check": "Iris reference centroid weighted overall zero",
+      "pass": true
+    },
+    {
+      "check": "Iris group 0 empirical inclusion",
+      "pass": true
+    },
+    {
+      "check": "Iris group 0 positive shape",
+      "pass": true
+    },
+    {
+      "check": "Iris group 1 empirical inclusion",
+      "pass": true
+    },
+    {
+      "check": "Iris group 1 positive shape",
+      "pass": true
+    },
+    {
+      "check": "Iris group 2 empirical inclusion",
+      "pass": true
+    },
+    {
+      "check": "Iris group 2 positive shape",
+      "pass": true
+    },
+    {
+      "check": "standardized RMS unit invariance",
+      "pass": true
+    }
+  ]
+}

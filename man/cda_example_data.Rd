@@ -20,6 +20,12 @@ bundled development datasets are simulated and their generation scripts are
 stored in \code{data-raw/generate_datasets.R}.
 }
 \examples{
-dat <- cda_example_data("agro")
-fit <- cda(treatment ~ ., data=dat)
+# Case cda_example_data-01: Frozen balanced simulated groups
+head(cda_example_data("balanced"))
+
+# Case cda_example_data-02: Heterogeneous covariance scenario
+head(cda_example_data("heterocov"))
+
+# Case cda_example_data-03: Simulated agronomic responses
+head(cda_example_data("agro"))
 }

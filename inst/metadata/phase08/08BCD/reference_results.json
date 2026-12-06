@@ -1,0 +1,519 @@
+{
+  "scope": "Independent Python oracle; R not executed",
+  "passed": 126,
+  "total": 126,
+  "checks": [
+    {
+      "check": "dense vs SVD n60 p4 lambda0.01",
+      "passed": true
+    },
+    {
+      "check": "dense vs SVD n60 p4 lambda0.3",
+      "passed": true
+    },
+    {
+      "check": "dense vs SVD n60 p4 lambda1.0",
+      "passed": true
+    },
+    {
+      "check": "dense vs SVD n30 p80 lambda0.01",
+      "passed": true
+    },
+    {
+      "check": "dense vs SVD n30 p80 lambda0.3",
+      "passed": true
+    },
+    {
+      "check": "dense vs SVD n30 p80 lambda1.0",
+      "passed": true
+    },
+    {
+      "check": "dense vs SVD n30 p1 lambda0.01",
+      "passed": true
+    },
+    {
+      "check": "dense vs SVD n30 p1 lambda0.3",
+      "passed": true
+    },
+    {
+      "check": "dense vs SVD n30 p1 lambda1.0",
+      "passed": true
+    },
+    {
+      "check": "{'method': 'ridge', 'lam': 0.1} normalized finite scores",
+      "passed": true
+    },
+    {
+      "check": "{'method': 'ridge', 'lam': 0.1} batch invariance",
+      "passed": true
+    },
+    {
+      "check": "{'method': 'ridge', 'lam': 0.5} normalized finite scores",
+      "passed": true
+    },
+    {
+      "check": "{'method': 'ridge', 'lam': 0.5} batch invariance",
+      "passed": true
+    },
+    {
+      "check": "{'method': 'qda', 'lam': 0.2} normalized finite scores",
+      "passed": true
+    },
+    {
+      "check": "{'method': 'qda', 'lam': 0.2} batch invariance",
+      "passed": true
+    },
+    {
+      "check": "{'method': 'sparse_centroid', 'threshold': 0.25} normalized finite scores",
+      "passed": true
+    },
+    {
+      "check": "{'method': 'sparse_centroid', 'threshold': 0.25} batch invariance",
+      "passed": true
+    },
+    {
+      "check": "{'method': 'resistant_centroid'} normalized finite scores",
+      "passed": true
+    },
+    {
+      "check": "{'method': 'resistant_centroid'} batch invariance",
+      "passed": true
+    },
+    {
+      "check": "{'method': 'kernel', 'bandwidth': 0.5} normalized finite scores",
+      "passed": true
+    },
+    {
+      "check": "{'method': 'kernel', 'bandwidth': 0.5} batch invariance",
+      "passed": true
+    },
+    {
+      "check": "{'method': 'kernel', 'bandwidth': 1.0} normalized finite scores",
+      "passed": true
+    },
+    {
+      "check": "{'method': 'kernel', 'bandwidth': 1.0} batch invariance",
+      "passed": true
+    },
+    {
+      "check": "all centroid components thresholded: prior only",
+      "passed": true
+    },
+    {
+      "check": "classical direct Gaussian decision vs sklearn LDA",
+      "passed": true
+    },
+    {
+      "check": "iris inner 0/0 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris inner 0/1 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris inner 0/2 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris inner 1/0 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris inner 1/1 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris inner 1/2 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris inner 2/0 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris inner 2/1 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris inner 2/2 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris inner 3/0 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris inner 3/1 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris inner 3/2 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris inner 4/0 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris inner 4/1 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris inner 4/2 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris selected_pipeline complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "iris selected_pipeline normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "iris ridge complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "iris ridge normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "iris qda complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "iris qda normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "iris sparse_centroid complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "iris sparse_centroid normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "iris resistant_centroid complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "iris resistant_centroid normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "iris kernel complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "iris kernel normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs outer 0 unit disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 0/0 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 0/0 units disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 0/1 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 0/1 units disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 0/2 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 0/2 units disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs outer 1 unit disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 1/0 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 1/0 units disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 1/1 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 1/1 units disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 1/2 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 1/2 units disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs outer 2 unit disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 2/0 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 2/0 units disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 2/1 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 2/1 units disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 2/2 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 2/2 units disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs outer 3 unit disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 3/0 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 3/0 units disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 3/1 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 3/1 units disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 3/2 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 3/2 units disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs outer 4 unit disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 4/0 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 4/0 units disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 4/1 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 4/1 units disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 4/2 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs inner 4/2 units disjoint",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs selected_pipeline complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs selected_pipeline normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs ridge complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs ridge normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs qda complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs qda normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs sparse_centroid complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs sparse_centroid normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs resistant_centroid complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs resistant_centroid normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs kernel complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "iris_grouped_pairs kernel normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor inner 0/0 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor inner 0/1 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor inner 0/2 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor inner 1/0 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor inner 1/1 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor inner 1/2 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor inner 2/0 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor inner 2/1 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor inner 2/2 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor inner 3/0 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor inner 3/1 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor inner 3/2 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor inner 4/0 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor inner 4/1 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor inner 4/2 outer assessment excluded",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor selected_pipeline complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor selected_pipeline normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor ridge complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor ridge normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor qda complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor qda normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor sparse_centroid complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor sparse_centroid normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor resistant_centroid complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor resistant_centroid normalized posterior",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor kernel complete outer coverage",
+      "passed": true
+    },
+    {
+      "check": "synthetic_xor kernel normalized posterior",
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 0.7817303539995919,
+  "leakage_means": {
+    "rep": 15.5,
+    "global_screen": 0.7333333333333335,
+    "training_screen": 0.47833333333333333
+  },
+  "scenarios": 3,
+  "null_repetitions": 30
+}

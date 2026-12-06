@@ -1,0 +1,651 @@
+{
+  "scope": "independent Python reference only",
+  "passed": 161,
+  "total": 161,
+  "checks": [
+    {
+      "check": "observedpillai conservation",
+      "passed": true
+    },
+    {
+      "check": "observedpillai Shapley",
+      "passed": true
+    },
+    {
+      "check": "observedpillai reconstruct 1",
+      "passed": true
+    },
+    {
+      "check": "observedpillai reconstruct 2",
+      "passed": true
+    },
+    {
+      "check": "observedpillai reconstruct 3",
+      "passed": true
+    },
+    {
+      "check": "observedpillai reconstruct 4",
+      "passed": true
+    },
+    {
+      "check": "observedpillai reconstruct 5",
+      "passed": true
+    },
+    {
+      "check": "observedpillai reconstruct 6",
+      "passed": true
+    },
+    {
+      "check": "observedpillai reconstruct 7",
+      "passed": true
+    },
+    {
+      "check": "observedpillai reconstruct 8",
+      "passed": true
+    },
+    {
+      "check": "observedpillai reconstruct 9",
+      "passed": true
+    },
+    {
+      "check": "observedpillai reconstruct 10",
+      "passed": true
+    },
+    {
+      "check": "observedpillai reconstruct 11",
+      "passed": true
+    },
+    {
+      "check": "observedpillai reconstruct 12",
+      "passed": true
+    },
+    {
+      "check": "observedpillai reconstruct 13",
+      "passed": true
+    },
+    {
+      "check": "observedpillai reconstruct 14",
+      "passed": true
+    },
+    {
+      "check": "observedpillai reconstruct 15",
+      "passed": true
+    },
+    {
+      "check": "observedpillai unique deletion",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks conservation",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks Shapley",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks reconstruct 1",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks reconstruct 2",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks reconstruct 3",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks reconstruct 4",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks reconstruct 5",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks reconstruct 6",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks reconstruct 7",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks reconstruct 8",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks reconstruct 9",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks reconstruct 10",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks reconstruct 11",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks reconstruct 12",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks reconstruct 13",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks reconstruct 14",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks reconstruct 15",
+      "passed": true
+    },
+    {
+      "check": "observedlog_wilks unique deletion",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley conservation",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley Shapley",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley reconstruct 1",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley reconstruct 2",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley reconstruct 3",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley reconstruct 4",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley reconstruct 5",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley reconstruct 6",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley reconstruct 7",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley reconstruct 8",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley reconstruct 9",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley reconstruct 10",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley reconstruct 11",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley reconstruct 12",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley reconstruct 13",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley reconstruct 14",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley reconstruct 15",
+      "passed": true
+    },
+    {
+      "check": "observedhotelling_lawley unique deletion",
+      "passed": true
+    },
+    {
+      "check": "observedroy conservation",
+      "passed": true
+    },
+    {
+      "check": "observedroy Shapley",
+      "passed": true
+    },
+    {
+      "check": "observedroy reconstruct 1",
+      "passed": true
+    },
+    {
+      "check": "observedroy reconstruct 2",
+      "passed": true
+    },
+    {
+      "check": "observedroy reconstruct 3",
+      "passed": true
+    },
+    {
+      "check": "observedroy reconstruct 4",
+      "passed": true
+    },
+    {
+      "check": "observedroy reconstruct 5",
+      "passed": true
+    },
+    {
+      "check": "observedroy reconstruct 6",
+      "passed": true
+    },
+    {
+      "check": "observedroy reconstruct 7",
+      "passed": true
+    },
+    {
+      "check": "observedroy reconstruct 8",
+      "passed": true
+    },
+    {
+      "check": "observedroy reconstruct 9",
+      "passed": true
+    },
+    {
+      "check": "observedroy reconstruct 10",
+      "passed": true
+    },
+    {
+      "check": "observedroy reconstruct 11",
+      "passed": true
+    },
+    {
+      "check": "observedroy reconstruct 12",
+      "passed": true
+    },
+    {
+      "check": "observedroy reconstruct 13",
+      "passed": true
+    },
+    {
+      "check": "observedroy reconstruct 14",
+      "passed": true
+    },
+    {
+      "check": "observedroy reconstruct 15",
+      "passed": true
+    },
+    {
+      "check": "observedroy unique deletion",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai conservation",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai Shapley",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai reconstruct 1",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai reconstruct 2",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai reconstruct 3",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai reconstruct 4",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai reconstruct 5",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai reconstruct 6",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai reconstruct 7",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai reconstruct 8",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai reconstruct 9",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai reconstruct 10",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai reconstruct 11",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai reconstruct 12",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai reconstruct 13",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai reconstruct 14",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai reconstruct 15",
+      "passed": true
+    },
+    {
+      "check": "ridgepillai unique deletion",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks conservation",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks Shapley",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks reconstruct 1",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks reconstruct 2",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks reconstruct 3",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks reconstruct 4",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks reconstruct 5",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks reconstruct 6",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks reconstruct 7",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks reconstruct 8",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks reconstruct 9",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks reconstruct 10",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks reconstruct 11",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks reconstruct 12",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks reconstruct 13",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks reconstruct 14",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks reconstruct 15",
+      "passed": true
+    },
+    {
+      "check": "ridgelog_wilks unique deletion",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley conservation",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley Shapley",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley reconstruct 1",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley reconstruct 2",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley reconstruct 3",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley reconstruct 4",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley reconstruct 5",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley reconstruct 6",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley reconstruct 7",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley reconstruct 8",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley reconstruct 9",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley reconstruct 10",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley reconstruct 11",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley reconstruct 12",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley reconstruct 13",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley reconstruct 14",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley reconstruct 15",
+      "passed": true
+    },
+    {
+      "check": "ridgehotelling_lawley unique deletion",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy conservation",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy Shapley",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy reconstruct 1",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy reconstruct 2",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy reconstruct 3",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy reconstruct 4",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy reconstruct 5",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy reconstruct 6",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy reconstruct 7",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy reconstruct 8",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy reconstruct 9",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy reconstruct 10",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy reconstruct 11",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy reconstruct 12",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy reconstruct 13",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy reconstruct 14",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy reconstruct 15",
+      "passed": true
+    },
+    {
+      "check": "ridgeroy unique deletion",
+      "passed": true
+    },
+    {
+      "check": "suppression example has negative shared component",
+      "passed": true
+    },
+    {
+      "check": "projector sum",
+      "passed": true
+    },
+    {
+      "check": "basis invariance",
+      "passed": true
+    },
+    {
+      "check": "unit equivariance",
+      "passed": true
+    },
+    {
+      "check": "QR SVD parity",
+      "passed": true
+    },
+    {
+      "check": "axis 0 subset [0] parallel",
+      "passed": true
+    },
+    {
+      "check": "axis 0 singleton magnitude",
+      "passed": true
+    },
+    {
+      "check": "axis 0 subset [1, 2] parallel",
+      "passed": true
+    },
+    {
+      "check": "axis 0 subset [0, 1, 2, 3] parallel",
+      "passed": true
+    },
+    {
+      "check": "axis 0 full magnitude",
+      "passed": true
+    },
+    {
+      "check": "axis 1 subset [0] parallel",
+      "passed": true
+    },
+    {
+      "check": "axis 1 singleton magnitude",
+      "passed": true
+    },
+    {
+      "check": "axis 1 subset [1, 2] parallel",
+      "passed": true
+    },
+    {
+      "check": "axis 1 subset [0, 1, 2, 3] parallel",
+      "passed": true
+    },
+    {
+      "check": "axis 1 full magnitude",
+      "passed": true
+    },
+    {
+      "check": "rank agreement identical",
+      "passed": true
+    },
+    {
+      "check": "rank agreement reversed",
+      "passed": true
+    }
+  ]
+}

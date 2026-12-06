@@ -1,0 +1,40 @@
+test_that("commonality conserves value and equal allocation matches Shapley", {
+  f <- cda(y=iris[,1:4],group=iris$Species)
+  for (crit in c("pillai","log_wilks","hotelling_lawley","roy")) {
+    a <- cda_commonality(f,crit)
+    expect_equal(sum(a$components$estimate),a$full_value,tolerance=1e-8)
+    expect_equal(a$variables$allocated,cda_shapley(f,crit)$estimate,tolerance=1e-8)
+    expect_equal(a$variables$unique,subset(cda_discrimination_loss(f),method_id==switch(crit,pillai="pillai_loss",log_wilks="wilks_partial",hotelling_lawley="hotelling_lawley_loss",roy="roy_loss"))$estimate,tolerance=1e-8)
+  }
+})
+test_that("projector fractions are invariant to internal basis changes", {
+  f <- cda(y=iris[,1:4],group=iris$Species)
+  a <- cda_subspace_importance(f)
+  expect_equal(sum(a$estimate),1,tolerance=1e-10)
+  g <- f; g$canonical$coefficients <- f$canonical$coefficients %*% matrix(c(1,2,0,1),2,2)
+  dimnames(g$canonical$coefficients) <- dimnames(f$canonical$coefficients)
+  expect_equal(a$estimate,cda_subspace_importance(g)$estimate,tolerance=1e-10)
+  expect_error(cda_subspace_importance(f,c(1,1)))
+})
+test_that("DRC subset uses joint observed length", {
+  f <- cda(y=iris[,1:4],group=iris$Species,method="ridge",lambda=.2)
+  a <- cda_drc_subset(f,names(iris)[1:4]); expect_equal(a$total_drc,rep(1,nrow(a)),tolerance=1e-10)
+  b <- cda_drc_subset(f,"Petal.Length")
+  d <- subset(cda_drc(f),variable=="Petal.Length" & metric_id=="total" & method_id=="total_drc")
+  expect_equal(b$total_drc,d$estimate,tolerance=1e-10)
+  expect_error(cda_drc_subset(f,"missing"))
+})
+test_that("suppression diagnostics preserve observed DRC and disclose flags", {
+  f <- cda(y=iris[,1:4],group=iris$Species)
+  a <- cda_suppression(f)
+  expect_equal(nrow(a),8L); expect_equal(a$possible_suppressor,abs(a$parallel_drc)<=a$parallel_max & a$total_drc>=a$total_min)
+  expect_error(cda_suppression(f,total_min=-1))
+})
+test_that("advanced methods enter common tables and rank agreement reports counts", {
+  f <- cda(y=iris[,1:4],group=iris$Species)
+  a <- cda_importance(f,c("commonality","subspace","shapley","dominance"))
+  expect_true(all(c("commonality","subspace_participation","shapley","dominance") %in% a$method_id))
+  w <- cda_importance_compare(a); z <- cda_importance_agreement(a)
+  expect_equal(dim(z$correlation),c(nrow(w$columns),nrow(w$columns)))
+  expect_true(all(z$n_complete==4))
+})

@@ -1,0 +1,5 @@
+{
+  "R_files_unchanged_excluding_roxygen_lines": 50,
+  "namespace_identical": true,
+  "tests_and_vignettes_identical": true
+}

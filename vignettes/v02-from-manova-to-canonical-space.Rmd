@@ -1,6 +1,7 @@
 ---
 title: "From MANOVA to canonical space"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{From MANOVA to canonical space}
   %\VignetteEngine{knitr::rmarkdown}
@@ -33,3 +34,53 @@ cda_matrices(fit)[c("E","H")]
 ```
 
 Use Pillai or another justified multivariate statistic for the omnibus question, and use canonical roots for interpretation rather than treating the first plot as a replacement for MANOVA.
+
+## Read the roots before the plot
+
+The generalized eigenproblem is $Ha_j=\lambda_j Ea_j$. The squared canonical correlation is $\lambda_j/(1+\lambda_j)$; the root share is $\lambda_j/\sum_l\lambda_l$. They are different quantities. `cda_dimensions()` reports both, and the full spectrum is not reconstructed from a truncated fit.
+
+```{r phase09-roots, eval=FALSE}
+a <- cda(y=iris[,1:4],group=iris$Species,n_dims=1)
+cda_dimensions(a)
+cda_spectral(a)$table
+```
+
+Classical root tests require the appropriate independent-error model. When E is regularized, the fitted roots remain descriptive, but the original classical null reference distribution is not automatically available.
+
+
+## Visual learning guide (09C)
+
+These original English infographics summarize the concepts, workflows and interpretation checks for this topic. Conceptual diagrams use schematic marks, not measured data. Panels marked as independent reference data reproduce previous Python calculations, not output from R chunks. For the complete catalogue see `figures/infographics/index.csv` in the source.
+
+### Infographic 02: PCA and CDA answer different questions
+
+![PCA and CDA answer different questions. Conceptual diagram; not measured data. A direction with low total variance can still discriminate strongly. Neither method proves causality.](figures/infographics/09C_02.svg)
+
+Related API: `cda()`, `cda_scores()`.
+
+### Infographic 04: Canonical roots and canonical scores
+
+![Canonical roots and canonical scores. Conceptual diagram; not measured data. With g groups and p traits, one-way CDA has at most min(p, g−1) discriminant axes. Iris has at most two.](figures/infographics/09C_04.svg)
+
+Related API: `cda_spectral()`, `cda_dimensions()`, `cda_scores()`.
+
+### Infographic 05: Four MANOVA summaries, one spectrum
+
+![Four MANOVA summaries, one spectrum. Conceptual diagram; not measured data. Use the complete spectrum for global criteria. Classical significance is not automatically valid for regularized geometries.](figures/infographics/09C_05.svg)
+
+Related API: `cda_manova()`, `cda_test_dimensions()`, `cda_spectral()`.
+
+### Infographic 06: Root share is not canonical correlation
+
+![Root share is not canonical correlation. Conceptual diagram; not measured data. Never compare a percent of root sum with a squared correlation as though they had the same meaning.](figures/infographics/09C_06.svg)
+
+Related API: `cda_dimensions()`, `cda_spectral()`, `compare_sas_candisc()`.
+
+## Scientific context and sources
+
+The linear discriminant direction and generalized canonical interpretation are foundational; inspect the chosen error matrix before interpreting dimensions. [@fisher1936; @friendlyfox2026candisc].
+
+## References
+
+::: {#refs}
+:::

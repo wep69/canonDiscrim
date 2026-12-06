@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc"><title id="title">34. Split-plot: two randomization strata</title><desc id="desc">Supported balanced split plots require valid strata. Treating all subplots as independent can inflate false positives. Whole plot: Factor A is randomized at the whole-plot level. Subplot: Factor B is randomized within each whole plot. Correct error: A uses whole-plot error; B and A × B use subplot error.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#465E70"/></marker></defs>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F5F8FA" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1440" height="177" rx="0" fill="#13344B" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="14" height="177" rx="0" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="start">EXPERIMENTAL DESIGN</text>
+<text x="1375" y="44" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#D4E9F1" text-anchor="end">canonDiscrim  /  34 of 40</text>
+<text x="65" y="101" font-family="DejaVu Sans, sans-serif" font-size="40" font-weight="700" fill="#FFFFFF" text-anchor="start">Split-plot: two randomization strata</text>
+<text x="66" y="211" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#465E70" text-anchor="start">CONCEPTUAL DIAGRAM  •  follow the scientific workflow</text>
+<rect x="66" y="242" width="664" height="420" rx="14" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.5"/>
+<text x="86" y="272" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#465E70" text-anchor="start">SCHEMATIC • not measured data</text>
+<rect x="752" y="242" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="242" width="6" height="128" rx="2" fill="#166D9C" stroke="none" stroke-width="1"/>
+<text x="769" y="269" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Whole plot</text>
+<text x="769" y="297" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Factor A is randomized at the whole-plot level.</text>
+<rect x="752" y="382" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="382" width="6" height="128" rx="2" fill="#127C78" stroke="none" stroke-width="1"/>
+<text x="769" y="409" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Subplot</text>
+<text x="769" y="437" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">Factor B is randomized within each whole plot.</text>
+<rect x="752" y="522" width="622" height="128" rx="9" fill="#FFFFFF" stroke="#B6C9D2" stroke-width="1.2"/>
+<rect x="752" y="522" width="6" height="128" rx="2" fill="#705297" stroke="none" stroke-width="1"/>
+<text x="769" y="549" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#13344B" text-anchor="start">Correct error</text>
+<text x="769" y="577" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#20374A" text-anchor="start">A uses whole-plot error; B and A × B use subplot error.</text>
+<rect x="94" y="312" width="608" height="280" rx="12" fill="#EDF4F4" stroke="#127C78" stroke-width="2"/>
+<text x="112" y="341" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#127C78" text-anchor="start">One illustrative block</text>
+<rect x="111" y="355" width="278" height="216" rx="9" fill="#FFFFFF" stroke="#166D9C" stroke-width="2"/>
+<text x="123" y="383" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#166D9C" text-anchor="start">Whole plot A1</text>
+<rect x="121" y="400" width="258" height="67" rx="4" fill="#E6F0F4" stroke="#B6C9D2" stroke-width="1"/>
+<text x="131" y="428" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">B1</text>
+<rect x="121" y="478" width="258" height="67" rx="4" fill="#E6F0F4" stroke="#B6C9D2" stroke-width="1"/>
+<text x="131" y="506" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">B2</text>
+<rect x="407" y="355" width="278" height="216" rx="9" fill="#FFFFFF" stroke="#166D9C" stroke-width="2"/>
+<text x="419" y="383" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#166D9C" text-anchor="start">Whole plot A2</text>
+<rect x="417" y="400" width="258" height="67" rx="4" fill="#E6F0F4" stroke="#B6C9D2" stroke-width="1"/>
+<text x="427" y="428" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">B1</text>
+<rect x="417" y="478" width="258" height="67" rx="4" fill="#E6F0F4" stroke="#B6C9D2" stroke-width="1"/>
+<text x="427" y="506" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">B2</text>
+<text x="86" y="618" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#465E70" text-anchor="start">Randomization occurs at each nested level; replicate whole</text>
+<text x="86" y="643" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#465E70" text-anchor="start">units, not individual response rows.</text>
+<rect x="66" y="690" width="1308" height="121" rx="10" fill="#E7F0F3" stroke="none" stroke-width="1"/>
+<text x="88" y="719" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#13344B" text-anchor="start">INTERPRETATION CHECK</text>
+<text x="88" y="752" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">Supported balanced split plots require valid strata. Treating all subplots as independent can inflate</text>
+<text x="88" y="783" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="400" fill="#13344B" text-anchor="start">false positives.</text>
+<text x="66" y="845" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#13344B" text-anchor="start">R entry point: cda_agri_splitplot()</text>
+<text x="66" y="875" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#465E70" text-anchor="start">Basis: v22; phase 07D.1</text>
+</svg>
