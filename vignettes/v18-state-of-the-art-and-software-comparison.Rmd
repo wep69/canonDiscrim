@@ -37,7 +37,7 @@ No absolute novelty claim is made. The package contribution is the dated combina
 
 Traditional canonical confidence circles condition on the estimated canonical axes. Krzanowski (1989) showed that ignoring axis uncertainty can yield incorrect probability content and proposed improved regions; Ringrose and Krzanowski (1991) studied the behavior of confidence regions by simulation. `canonDiscrim` therefore labels its chi-square circles as conditional and provides bootstrap-axis sensitivity through `cda_stability()` and `method="bootstrap-radius"`.
 
-See `STATE_OF_THE_ART.md` and `inst/metadata/reference_verification.csv` for the dated evidence ledger.
+See `inst/metadata/reference_verification.csv` for the dated evidence ledger.
 
 ## Benchmark status and external definitions
 

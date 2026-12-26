@@ -25,7 +25,7 @@ Tests cover the root/correlation identity, within-standardization of canonical c
 
 ## Runtime release gate
 
-A source archive is not declared CRAN-ready until `R CMD build` and `R CMD check --as-cran` run successfully in an R-enabled environment. Follow `LOCAL_VALIDATION.md` and inspect `VALIDATION.md` for the exact status.
+A source archive is not declared CRAN-ready until `R CMD build` and `R CMD check --as-cran` run successfully in an R-enabled environment, and the exact status of both runs is recorded with the release.
 
 ## Audit bundle and remaining gates
 
