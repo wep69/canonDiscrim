@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>canonDiscrim 0.9.0 — Cheatsheet (EN)</title>
+<style>
+@page { size:A4; margin:14mm 14mm 16mm;
+  @bottom-center { content:"canonDiscrim 0.9.0 cheatsheet · Esquema C Campo & Matriz · page " counter(page) " of " counter(pages);
+    font-size:9.5pt; color:#38618C; font-family:Helvetica,Arial,sans-serif; } }
+*{box-sizing:border-box}
+body{font-family:Helvetica,Arial,'Noto Sans',sans-serif;color:#22301f;background:#F7F4EA;
+  margin:0;font-size:18px;line-height:1.45}
+.wrap{max-width:1020px;margin:auto;padding:22px 20px 30px}
+header{background:#274C2B;color:#F7F4EA;border-radius:14px;padding:26px 28px;
+  border-bottom:8px solid #D9A441}
+.badge{display:inline-block;background:#D9A441;color:#274C2B;font-weight:700;
+  border-radius:20px;padding:2px 14px}
+header h1{margin:10px 0 4px;font-size:2.2em;line-height:1.1}
+header .sub{font-size:1.15em;color:#E9E2CC;margin:0}
+header p{margin:12px 0 0}
+.card{background:#fffdf6;border:1px solid #d8d2bd;border-top:6px solid #38618C;
+  border-radius:12px;padding:18px 22px;margin-top:18px}
+.card.gold{border-top-color:#D9A441}
+h2{margin:0 0 6px;font-size:1.45em;color:#274C2B;line-height:1.2}
+.count{color:#38618C;font-size:.72em;font-weight:700;white-space:nowrap}
+.intro{margin:0 0 8px;color:#3d4a38}
+section{background:#fffdf6;border:1px solid #d8d2bd;border-radius:12px;
+  padding:20px 22px;margin-top:18px}
+section h2{border-bottom:3px solid #D9A441;padding-bottom:8px}
+.fn{border-left:5px solid #38618C;background:#F7F4EA;border-radius:0 8px 8px 0;
+  padding:12px 16px;margin-top:12px;break-inside:avoid}
+.sig{font-family:'DejaVu Sans Mono',Consolas,monospace;font-weight:700;color:#274C2B;
+  overflow-wrap:anywhere}
+.purp{margin-top:4px}
+.pill{display:inline-block;background:#38618C;color:#F7F4EA;font-weight:700;
+  border-radius:14px;padding:0 10px;white-space:nowrap}
+.note{margin-top:6px;color:#5a4a1a;background:#f3e8c8;border-radius:6px;padding:6px 10px}
+code,pre{font-family:'DejaVu Sans Mono',Consolas,monospace}
+pre{background:#274C2B;color:#F7F4EA;border-radius:8px;padding:14px 16px;
+  overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+.flow{margin:10px 0}
+.chip{display:inline-block;background:#38618C;color:#F7F4EA;font-weight:700;
+  border-radius:8px;padding:4px 12px;margin:3px 2px}
+.arrow{color:#D9A441;font-weight:700}
+ul{margin:8px 0;padding-left:1.3em} li{margin:5px 0}
+table{border-collapse:collapse;width:100%;margin-top:10px}
+td,th{border:1px solid #d8d2bd;padding:8px 12px;text-align:left;vertical-align:top}
+th{background:#274C2B;color:#F7F4EA}
+footer{color:#38618C;margin:22px 2px 0}
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.42}
+  .wrap{max-width:none;padding:0}
+  section,.card,header{break-inside:auto}
+  h2{break-after:avoid} .intro{break-after:avoid}
+}
+</style></head><body><div class="wrap">
+<header>
+<span class="badge">v0.9.0 · 104 exported functions · R ≥ 4.2.0 · MIT</span>
+<h1>canonDiscrim</h1>
+<p class="sub"><b>Canonical discriminant analysis and modern multivariate discrimination workflows.</b></p>
+<p>Fit the canonical geometry once, then interrogate it in order: inference on roots and
+centroids, signed variable attribution on fixed H/E geometry, aligned bootstrap stability,
+diagnostics, honest classification validation, graphics, and designed agricultural
+experiments that keep their error strata separate.</p>
+<p><b>Status:</b> 0.9.0 is a validation candidate — not a certified release and not on CRAN.
+This cheatsheet documents the audited 0.9.0 source snapshot; it does not upgrade that status.</p>
+</header>
+
+<div class="card"><h2>How to read this sheet</h2>
+<ul>
+<li><b>Signature</b> = the function's actual <code>formals()</code> in 0.9.0, defaults included.
+Long signatures wrap; nothing is abbreviated.</li>
+<li><b>Purpose line</b> = the help-page title. <span class="pill">Example 01</span> marks use in the
+five self-contained examples (01 iris · 02 agro · 03 importance + bootstrap ·
+04 diagnostics/HE · 05 classification/validation); no pill only means “not exercised there”.</li>
+<li><b>Gold notes</b> name the optional <code>Suggests</code> backend a route needs — what a
+<code>dependencies = TRUE</code> installation adds. Core routes are native; an absent optional
+package is reported, never silently substituted.</li>
+<li>S3 methods (<code>print</code>, <code>summary</code>, <code>plot</code>, <code>autoplot</code>,
+<code>coef</code>, <code>predict</code>) are registered separately and are not counted in the 104.</li>
+</ul></div>
+
+<div class="card gold"><h2>Workflow</h2>
+<div class="flow">
+<span class="chip">cda() fit</span><span class="arrow"> → </span><span class="chip">dimensions · scores · centroids</span><span class="arrow"> → </span><span class="chip">MANOVA · roots · centroid tests</span><span class="arrow"> → </span><span class="chip">coefficients · structure · attribution</span><span class="arrow"> → </span><span class="chip">bootstrap · rank stability</span><span class="arrow"> → </span><span class="chip">diagnose</span><span class="arrow"> → </span><span class="chip">classify · validate</span><span class="arrow"> → </span><span class="chip">plot · report · audit</span>
+</div>
+<p>Designed experiments enter through the <code>cda_agri_*</code> family (group 8) instead of
+<code>cda()</code>, so each hypothesis is tested against its own error stratum. Check what your
+installation can do first with <code>cda_capabilities()</code>.</p>
+<h2>Minimal example</h2>
+<pre>library(canonDiscrim)
+
+fit &lt;- cda(Species ~ Sepal.Length + Sepal.Width +
+             Petal.Length + Petal.Width, data = iris)
+summary(fit)
+cda_dimensions(fit)          # roots, proportions, canonical correlations
+cda_test_dimensions(fit)     # sequential root tests
+cda_centroids(fit)           # group centroids in canonical space
+cda_confidence_circles(fit)  # centroid confidence circles
+cda_structure(fit)           # structure correlations
+cda_importance(fit)          # integrated point attribution</pre>
+<p>Matrix interface: <code>cda(y = iris[, 1:4], group = iris$Species)</code>.
+Bundled teaching data (simulated, not field data):
+<code>cda_example_data("agro")</code> — also <code>"balanced"</code>, <code>"heterocov"</code>,
+<code>"outliers"</code>, <code>"highdim"</code>.</p></div>
+
+<section><h2>1 · Core fit, geometry and extractors <span class="count">12 functions</span></h2>
+<p class="intro">Fit once, then read the geometry back out: dimensions, scores, centroids, distances and the SSCP matrices behind them.</p><article class="fn" data-fn="cda">
+<div class="sig">cda(formula = NULL, data = NULL, y = NULL, group = NULL, variables = NULL, method = c(&quot;auto&quot;, &quot;classical&quot;, &quot;ridge&quot;, &quot;shrinkage&quot;, &quot;resistant&quot;, &quot;sparse&quot;), engine = c(&quot;native&quot;, &quot;candisc&quot;), prior = &quot;sample&quot;, weights = NULL, frequency = NULL, n_dims = NULL, lambda = NULL, sparse_stop = NULL, sparse_lambda = 1e-06, na_action = c(&quot;omit&quot;, &quot;fail&quot;), tol = 1e-10, ..., condition_max = 1e+06)</div>
+<div class="purp">Fit canonical discriminant analysis. <span class="pill">Example 01, 02, 03, 04, 05</span></div></article><article class="fn" data-fn="cda_term">
+<div class="sig">cda_term(model, term, type = c(&quot;II&quot;, &quot;III&quot;, &quot;2&quot;, &quot;3&quot;), n_dims = NULL, ..., reference = TRUE, tol = 1e-10)</div>
+<div class="purp">Generalized post-MANOVA canonical analysis. </div><div class="note">Optional backend: candisc (Suggests).</div></article><article class="fn" data-fn="cda_dimensions">
+<div class="sig">cda_dimensions(fit)</div>
+<div class="purp">Extract canonical dimensions. <span class="pill">Example 01, 02, 05</span></div></article><article class="fn" data-fn="cda_eigen">
+<div class="sig">cda_eigen(fit)</div>
+<div class="purp">Extract canonical dimensions. </div></article><article class="fn" data-fn="cda_spectral">
+<div class="sig">cda_spectral(fit)</div>
+<div class="purp">Full fitted canonical spectrum and numerical diagnostics. </div></article><article class="fn" data-fn="cda_scores">
+<div class="sig">cda_scores(fit, include_group = TRUE)</div>
+<div class="purp">Extract canonical scores. <span class="pill">Example 01, 02, 05</span></div></article><article class="fn" data-fn="cda_centroids">
+<div class="sig">cda_centroids(fit)</div>
+<div class="purp">Extract canonical centroids. <span class="pill">Example 01, 02, 05</span></div></article><article class="fn" data-fn="cda_distances">
+<div class="sig">cda_distances(fit, squared = FALSE)</div>
+<div class="purp">Mahalanobis distances among group centroids. <span class="pill">Example 01</span></div></article><article class="fn" data-fn="cda_matrices">
+<div class="sig">cda_matrices(fit)</div>
+<div class="purp">Extract SSCP and covariance matrices. </div></article><article class="fn" data-fn="cda_sscp">
+<div class="sig">cda_sscp(fit)</div>
+<div class="purp">Extract observed and fitted SSCP matrices. </div></article><article class="fn" data-fn="augment_cda">
+<div class="sig">augment_cda(fit)</div>
+<div class="purp">Add canonical scores to the analysis data. </div></article><article class="fn" data-fn="explain_cda">
+<div class="sig">explain_cda(fit, step = c(&quot;all&quot;, &quot;means&quot;, &quot;E&quot;, &quot;H&quot;, &quot;whitening&quot;, &quot;eigen&quot;, &quot;scores&quot;, &quot;circles&quot;), dims = c(1, 2), level = 0.95)</div>
+<div class="purp">Explain a canonical discriminant solution step by step. </div></article></section><section><h2>2 · Omnibus, root and centroid inference <span class="count">8 functions</span></h2>
+<p class="intro">Omnibus and root-wise inference first, centroid separation second — confidence circles group treatments by overlap, not by eye.</p><article class="fn" data-fn="cda_manova">
+<div class="sig">cda_manova(fit, test = c(&quot;Pillai&quot;, &quot;Wilks&quot;, &quot;Hotelling-Lawley&quot;, &quot;Roy&quot;), method = c(&quot;classical&quot;, &quot;resampling&quot;), iter = 9999, resampling = c(&quot;paramBS&quot;, &quot;WildBS&quot;), alpha = 0.05, seed = NULL, para = FALSE, CPU = NULL)</div>
+<div class="purp">MANOVA summary associated with a CDA fit. <span class="pill">Example 01</span></div><div class="note">Classical route native; resampling route may use MANOVA.RM (Suggests).</div></article><article class="fn" data-fn="cda_test_dimensions">
+<div class="sig">cda_test_dimensions(fit, method = c(&quot;bartlett&quot;, &quot;permutation&quot;), B = 999, strata = NULL, seed = NULL, parallel = FALSE, tol = 1e-10)</div>
+<div class="purp">Test retained canonical dimensions. <span class="pill">Example 01, 02</span></div></article><article class="fn" data-fn="cda_univariate">
+<div class="sig">cda_univariate(fit, p_adjust = &quot;holm&quot;)</div>
+<div class="purp">Univariate follow-up summaries. <span class="pill">Example 02</span></div></article><article class="fn" data-fn="cda_pairwise_centroid_tests">
+<div class="sig">cda_pairwise_centroid_tests(fit, p_adjust = &quot;holm&quot;)</div>
+<div class="purp">Pairwise centroid separation tests. <span class="pill">Example 01, 02</span></div></article><article class="fn" data-fn="cda_contrast">
+<div class="sig">cda_contrast(model, contrast, n_dims = NULL, tol = 1e-10)</div>
+<div class="purp">Canonical analysis of an explicit model coefficient contrast. </div></article><article class="fn" data-fn="cda_confidence_circles">
+<div class="sig">cda_confidence_circles(fit, dims = c(1, 2), level = 0.95, method = c(&quot;chi-square&quot;, &quot;bootstrap-radius&quot;), sample_size = c(&quot;frequency&quot;, &quot;rows&quot;, &quot;kish&quot;), stability = NULL, R = 999, seed = NULL, npoints = 181)</div>
+<div class="purp">Confidence circles for treatment/group centroids in canonical space. <span class="pill">Example 01, 02</span></div></article><article class="fn" data-fn="cda_confidence_groups">
+<div class="sig">cda_confidence_groups(fit, circles = NULL, dims = c(1, 2), level = 0.95, method = c(&quot;chi-square&quot;, &quot;bootstrap-radius&quot;), sample_size = c(&quot;frequency&quot;, &quot;rows&quot;, &quot;kish&quot;))</div>
+<div class="purp">Group treatments by overlap of canonical confidence circles. <span class="pill">Example 01, 02</span></div></article><article class="fn" data-fn="cda_centroid_regions">
+<div class="sig">cda_centroid_regions(x, level = 0.95, shape = c(&quot;ellipsoid&quot;, &quot;radial&quot;), min_valid = 100L, min_fraction = 0.8, min_tail = 5L, npoints = 61L, tol = 1e-10)</div>
+<div class="purp">Approximate bootstrap centroid regions. </div></article></section><section><h2>3 · Coefficients, structure and point attribution <span class="count">17 functions</span></h2>
+<p class="intro">What each variable contributes: signed coefficients, structure correlations, DRC, Singh/Mahalanobis attribution, Shapley, dominance and commonality on fixed H/E geometry.</p><article class="fn" data-fn="cda_coefficients">
+<div class="sig">cda_coefficients(fit, type = c(&quot;raw&quot;, &quot;pooled_observed&quot;, &quot;pooled_fitted&quot;, &quot;total&quot;))</div>
+<div class="purp">Signed coefficients in explicit canonical scales. <span class="pill">Example 01</span></div></article><article class="fn" data-fn="cda_structure">
+<div class="sig">cda_structure(fit, type = c(&quot;total&quot;, &quot;pooled&quot;, &quot;between&quot;))</div>
+<div class="purp">Extract canonical structure correlations. <span class="pill">Example 01</span></div></article><article class="fn" data-fn="cda_structure_table">
+<div class="sig">cda_structure_table(fit, metric = c(&quot;total&quot;, &quot;within&quot;, &quot;between&quot;, &quot;fitted_within&quot;, &quot;effect_total&quot;))</div>
+<div class="purp">Structural correlations in explicit scatter metrics. <span class="pill">Example 02</span></div></article><article class="fn" data-fn="cda_potency">
+<div class="sig">cda_potency(fit, metric = c(&quot;total&quot;, &quot;within&quot;, &quot;between&quot;, &quot;fitted_within&quot;, &quot;effect_total&quot;), weighting = c(&quot;retained&quot;, &quot;global&quot;))</div>
+<div class="purp">Eigenvalue-weighted squared structural associations. </div></article><article class="fn" data-fn="cda_drc">
+<div class="sig">cda_drc(fit, weighting = c(&quot;retained&quot;, &quot;global&quot;))</div>
+<div class="purp">Parallel and total discriminant ratio coefficients. </div></article><article class="fn" data-fn="cda_drc_subset">
+<div class="sig">cda_drc_subset(fit, variables)</div>
+<div class="purp">Observed total-space DRC for a subset. </div></article><article class="fn" data-fn="cda_mahalanobis">
+<div class="sig">cda_mahalanobis(fit, metric = c(&quot;observed&quot;, &quot;fitted&quot;), tol = 1e-10)</div>
+<div class="purp">Signed pairwise Mahalanobis contributions. </div></article><article class="fn" data-fn="cda_singh">
+<div class="sig">cda_singh(fit, metric = c(&quot;observed&quot;, &quot;fitted&quot;), tol = 1e-10)</div>
+<div class="purp">Signed Singh-style centroid divergence attribution. </div></article><article class="fn" data-fn="cda_discrimination_loss">
+<div class="sig">cda_discrimination_loss(fit, metric = c(&quot;fitted&quot;, &quot;observed&quot;), tol = 1e-10)</div>
+<div class="purp">Fixed-geometry variable deletion criteria. </div></article><article class="fn" data-fn="cda_importance">
+<div class="sig">cda_importance(fit, methods = c(&quot;coefficients&quot;, &quot;structure&quot;, &quot;potency&quot;, &quot;drc&quot;, &quot;singh&quot;, &quot;loss&quot;), metric = c(&quot;fitted&quot;, &quot;observed&quot;), structure_metric = c(&quot;total&quot;, &quot;within&quot;, &quot;between&quot;), potency_metric = &quot;total&quot;, weighting = c(&quot;retained&quot;, &quot;global&quot;), fit_id = &quot;fit&quot;, bootstrap = NULL, tol = 1e-10, coalition_criterion = c(&quot;pillai&quot;, &quot;log_wilks&quot;, &quot;hotelling_lawley&quot;, &quot;roy&quot;), max_exact = 12L)</div>
+<div class="purp">Integrated point attribution table. <span class="pill">Example 03</span></div></article><article class="fn" data-fn="cda_importance_compare">
+<div class="sig">cda_importance_compare(x, value = c(&quot;rank&quot;, &quot;estimate&quot;))</div>
+<div class="purp">Comparative point attribution table. </div></article><article class="fn" data-fn="cda_importance_agreement">
+<div class="sig">cda_importance_agreement(x, columns = NULL, method = c(&quot;spearman&quot;, &quot;kendall&quot;))</div>
+<div class="purp">Descriptive agreement among importance rankings. </div></article><article class="fn" data-fn="cda_shapley">
+<div class="sig">cda_shapley(fit, criterion = c(&quot;pillai&quot;, &quot;log_wilks&quot;, &quot;hotelling_lawley&quot;, &quot;roy&quot;), metric = c(&quot;fitted&quot;, &quot;observed&quot;), algorithm = c(&quot;exact&quot;, &quot;mc&quot;), n_perm = 1999L, seed = NULL, max_exact = 12L, tol = 1e-10)</div>
+<div class="purp">Shapley attribution of fixed H/E discrimination. </div></article><article class="fn" data-fn="cda_dominance">
+<div class="sig">cda_dominance(fit, criterion = c(&quot;pillai&quot;, &quot;log_wilks&quot;, &quot;hotelling_lawley&quot;, &quot;roy&quot;), metric = c(&quot;fitted&quot;, &quot;observed&quot;), max_exact = 12L, tol = 1e-10, dominance_tol = 1e-09)</div>
+<div class="purp">Discriminant dominance across fixed H/E subsets. </div></article><article class="fn" data-fn="cda_commonality">
+<div class="sig">cda_commonality(fit, criterion = c(&quot;pillai&quot;, &quot;log_wilks&quot;, &quot;hotelling_lawley&quot;, &quot;roy&quot;), metric = c(&quot;fitted&quot;, &quot;observed&quot;), max_exact = 12L, tol = 1e-10)</div>
+<div class="purp">Signed discriminant commonality partition. </div></article><article class="fn" data-fn="cda_subspace_importance">
+<div class="sig">cda_subspace_importance(fit, dims = NULL, metric = c(&quot;fitted_within&quot;, &quot;within&quot;, &quot;total&quot;), tol = 1e-10)</div>
+<div class="purp">Standardized coefficient subspace participation. </div></article><article class="fn" data-fn="cda_suppression">
+<div class="sig">cda_suppression(fit, parallel_max = NULL, total_min = 0.25, small_root_share = 0.02)</div>
+<div class="purp">Exploratory DRC suppression and conditioning diagnostics. </div></article></section><section><h2>4 · Bootstrap, rank stability and selection <span class="count">10 functions</span></h2>
+<p class="intro">One reusable bootstrap plan, aligned axes, then attribution intervals and rank/selection stability from the same resamples.</p><article class="fn" data-fn="cda_bootstrap">
+<div class="sig">cda_bootstrap(fit, R = 999L, scheme = c(&quot;stratified&quot;, &quot;ordinary&quot;, &quot;cluster&quot;, &quot;stratified_cluster&quot;), cluster = NULL, seed = NULL, tuning = c(&quot;original_policy&quot;, &quot;fixed&quot;), analytic_weights = c(&quot;reject&quot;, &quot;fixed_case&quot;), keep_fits = TRUE, parallel = FALSE)</div>
+<div class="purp">Reusable bootstrap plan and unaligned CDA refits. <span class="pill">Example 03</span></div></article><article class="fn" data-fn="cda_bootstrap_align">
+<div class="sig">cda_bootstrap_align(bootstrap, gap_tol = 0.05, min_cosine = 0.7, match_margin = 0.05)</div>
+<div class="purp">Canonical bootstrap axis and subspace alignment diagnostics. </div></article><article class="fn" data-fn="cda_bootstrap_importance">
+<div class="sig">cda_bootstrap_importance(bootstrap, methods = c(&quot;coefficients&quot;, &quot;structure&quot;, &quot;potency&quot;, &quot;drc&quot;, &quot;singh&quot;, &quot;loss&quot;), metric = c(&quot;fitted&quot;, &quot;observed&quot;), structure_metric = c(&quot;total&quot;, &quot;within&quot;, &quot;between&quot;), potency_metric = &quot;total&quot;, weighting = c(&quot;retained&quot;, &quot;global&quot;), fit_id = &quot;fit&quot;, tol = 1e-10, coalition_criterion = c(&quot;pillai&quot;, &quot;log_wilks&quot;, &quot;hotelling_lawley&quot;, &quot;roy&quot;), max_exact = 12L, bootstrap_id = &quot;bootstrap&quot;, gap_tol = 0.05, min_cosine = 0.7, match_margin = 0.05)</div>
+<div class="purp">Shared-bootstrap variable attribution. <span class="pill">Example 03</span></div></article><article class="fn" data-fn="cda_bootstrap_intervals">
+<div class="sig">cda_bootstrap_intervals(x, level = 0.95, method = c(&quot;percentile&quot;, &quot;basic&quot;, &quot;normal&quot;), min_valid = 100L, min_fraction = 0.8, min_tail = 5L)</div>
+<div class="purp">Pointwise bootstrap attribution intervals. <span class="pill">Example 03</span></div></article><article class="fn" data-fn="cda_rank_stability">
+<div class="sig">cda_rank_stability(x, top_k = 1L, level = 0.95, min_valid = 100L, min_fraction = 0.8)</div>
+<div class="purp">Bootstrap rank stability. <span class="pill">Example 03</span></div></article><article class="fn" data-fn="cda_rank_agreement_bootstrap">
+<div class="sig">cda_rank_agreement_bootstrap(x, column_a, column_b, method = c(&quot;spearman&quot;, &quot;kendall&quot;), level = 0.95, min_valid = 100L, min_fraction = 0.8)</div>
+<div class="purp">Paired bootstrap rank agreement. </div></article><article class="fn" data-fn="cda_stable_selection">
+<div class="sig">cda_stable_selection(x, column_id, rule = c(&quot;top_k&quot;, &quot;threshold&quot;, &quot;cumulative&quot;), top_k = 1L, threshold = NULL, target = 0.8, direction = c(&quot;positive&quot;, &quot;absolute&quot;), probability = 0.8, min_valid = 100L, min_fraction = 0.8)</div>
+<div class="purp">Bootstrap selection frequencies. </div></article><article class="fn" data-fn="cda_bootstrap_centroids">
+<div class="sig">cda_bootstrap_centroids(bootstrap, dims = c(1L, 2L), coordinates = c(&quot;fixed&quot;, &quot;refitted&quot;), gap_tol = 0.05, min_cosine = 0.7, match_margin = 0.05)</div>
+<div class="purp">Bootstrap centroid coordinates. </div></article><article class="fn" data-fn="cda_stability">
+<div class="sig">cda_stability(fit, R = 999, level = 0.95, seed = NULL, method = NULL, parallel = FALSE)</div>
+<div class="purp">Bootstrap stability of canonical geometry. </div><div class="note">Legacy classical bootstrap pipeline; see cda_bootstrap() family for aligned attribution.</div></article><article class="fn" data-fn="cda_subspace_stability">
+<div class="sig">cda_subspace_stability(x, level = x$level %||% 0.95)</div>
+<div class="purp">Summarize subspace stability. </div></article></section><section><h2>5 · Diagnostics, regularization and high dimensions <span class="count">5 functions</span></h2>
+<p class="intro">Check assumptions and conditioning before interpreting; regularization and low-rank directions when p approaches n.</p><article class="fn" data-fn="cda_diagnose">
+<div class="sig">cda_diagnose(fit, box_m = TRUE, mvn = FALSE, alpha = 0.05, outlier_quantile = 0.975)</div>
+<div class="purp">Diagnose a canonical discriminant analysis. <span class="pill">Example 04</span></div><div class="note">Box&#x27;s M via biotools and MVN via MVN are optional (Suggests); absent packages return NULL components.</div></article><article class="fn" data-fn="cda_matrix_diagnostics">
+<div class="sig">cda_matrix_diagnostics(fit, tol = 1e-10)</div>
+<div class="purp">Diagnose observed and fitted SSCP matrices. <span class="pill">Example 04</span></div></article><article class="fn" data-fn="cda_regularization">
+<div class="sig">cda_regularization(fit, precision = FALSE)</div>
+<div class="purp">Inspect covariance regularization and precision. </div></article><article class="fn" data-fn="cda_highdim">
+<div class="sig">cda_highdim(y, group, lambda = 0.1, scale = TRUE, screen = NULL, n_dims = NULL, tol = 1e-10)</div>
+<div class="purp">Low-rank regularized canonical discriminant directions. </div></article><article class="fn" data-fn="cda_highdim_scores">
+<div class="sig">cda_highdim_scores(fit, newdata)</div>
+<div class="purp">Project new observations into fitted low-rank directions. </div></article></section><section><h2>6 · Classification, validation and capabilities <span class="count">8 functions</span></h2>
+<p class="intro">Description is not prediction: classify, validate by stratified (nested) resampling, and check capabilities before choosing a backend.</p><article class="fn" data-fn="cda_classify">
+<div class="sig">cda_classify(fit, method = c(&quot;lda&quot;, &quot;qda&quot;, &quot;rda&quot;, &quot;shrinkage&quot;, &quot;sparse&quot;, &quot;highdim&quot;, &quot;mixture&quot;), prior = c(&quot;fit&quot;, &quot;sample&quot;, &quot;equal&quot;), ...)</div>
+<div class="purp">Fit a discriminant classifier linked to a CDA workflow. <span class="pill">Example 05</span></div><div class="note">LDA/QDA via MASS; RDA/shrinkage/sparse/highdim/mixture need klaR/sda/sparseLDA/sparsediscrim/mclust (Suggests).</div></article><article class="fn" data-fn="cda_validate">
+<div class="sig">cda_validate(fit, method = &quot;lda&quot;, v = 5L, repeats = 1L, seed = 1234, prior = &quot;fit&quot;, parallel = FALSE, ...)</div>
+<div class="purp">Validate a discriminant classifier by stratified resampling. <span class="pill">Example 05</span></div><div class="note">Same classifier backends as cda_classify(); failed folds are counted, not hidden.</div></article><article class="fn" data-fn="cda_select">
+<div class="sig">cda_select(fit, method = c(&quot;structure&quot;, &quot;cat&quot;, &quot;stepwise&quot;, &quot;stability&quot;), top = NULL, level = 0.2, stability = NULL, R = 499, seed = 1234, ...)</div>
+<div class="purp">Rank or select variables for discriminant workflows. </div></article><article class="fn" data-fn="cda_compare">
+<div class="sig">cda_compare(fit, methods = c(&quot;classical&quot;, &quot;ridge&quot;, &quot;shrinkage&quot;, &quot;resistant&quot;, &quot;sparse&quot;, &quot;lda&quot;), validate = TRUE, v = 5L, seed = 1234, ...)</div>
+<div class="purp">Compare complementary discriminant workflows. </div><div class="note">Geometry routes are native; sparse route needs sparseLDA (Suggests).</div></article><article class="fn" data-fn="cda_predictive_fit">
+<div class="sig">cda_predictive_fit(y, group, method = c(&quot;ridge&quot;, &quot;qda&quot;, &quot;sparse_centroid&quot;, &quot;resistant_centroid&quot;, &quot;kernel&quot;), lambda = 0.1, screen = NULL, threshold = 0.25, bandwidth = 1, prior = c(&quot;sample&quot;, &quot;equal&quot;))</div>
+<div class="purp">Train a native prediction-only discriminant classifier. </div></article><article class="fn" data-fn="cda_predictive_predict">
+<div class="sig">cda_predictive_predict(fit, newdata)</div>
+<div class="purp">Predict from a native discriminant classifier. </div></article><article class="fn" data-fn="cda_nested_validate">
+<div class="sig">cda_nested_validate(y, group, candidates = list(list(method = &quot;ridge&quot;, lambda = 0.1), list(method = &quot;ridge&quot;, lambda = 0.5), list(method = &quot;qda&quot;, lambda = 0.2), list(method = &quot;sparse_centroid&quot;), list(method = &quot;resistant_centroid&quot;), list(method = &quot;kernel&quot;)), outer = 5L, inner = 3L, units = NULL, seed = 1234, criterion = c(&quot;balanced_accuracy&quot;, &quot;log_loss&quot;))</div>
+<div class="purp">Nested validation of complete predictive pipelines. </div></article><article class="fn" data-fn="cda_capabilities">
+<div class="sig">cda_capabilities()</div>
+<div class="purp">Capability registry for canonical and discriminant methods. </div></article></section><section><h2>7 · Graphics and interactive exploration <span class="count">15 functions</span></h2>
+<p class="intro">Scores, centroids, structure vectors and H/E geometry — native plots first, optional interactive/tour routes labelled.</p><article class="fn" data-fn="cda_graphics_catalog">
+<div class="sig">cda_graphics_catalog(x)</div>
+<div class="purp">List graphics estimands. <span class="pill">Example 03</span></div></article><article class="fn" data-fn="cda_plot_importance">
+<div class="sig">cda_plot_importance(x, type = c(&quot;points&quot;, &quot;rank_heatmap&quot;, &quot;rank_profile&quot;), columns = NULL, base_size = 11)</div>
+<div class="purp">Plot point attribution. </div></article><article class="fn" data-fn="cda_plot_bootstrap_importance">
+<div class="sig">cda_plot_bootstrap_importance(x, type = c(&quot;forest&quot;, &quot;distribution&quot;), columns = NULL, level = 0.95, method = c(&quot;percentile&quot;, &quot;basic&quot;, &quot;normal&quot;), min_valid = 100L, min_fraction = 0.8, min_tail = 5L, base_size = 11)</div>
+<div class="purp">Plot bootstrap variable attribution. <span class="pill">Example 03</span></div></article><article class="fn" data-fn="cda_plot_rank_stability">
+<div class="sig">cda_plot_rank_stability(x, type = c(&quot;top_k&quot;, &quot;rank&quot;, &quot;selection&quot;), columns = NULL, base_size = 11)</div>
+<div class="purp">Plot rank and selection stability. </div></article><article class="fn" data-fn="cda_matrix_plot">
+<div class="sig">cda_matrix_plot(fit, geometry = c(&quot;observed&quot;, &quot;fitted&quot;), scale = c(&quot;total_diagonal&quot;, &quot;raw&quot;, &quot;correlation&quot;), matrices = NULL, annotate = FALSE, base_size = 11)</div>
+<div class="purp">Visualize hypothesis, error and total matrices. </div></article><article class="fn" data-fn="cda_he_geometry">
+<div class="sig">cda_he_geometry(fit, dims = c(1L, 2L), space = c(&quot;canonical&quot;, &quot;response&quot;), geometry = c(&quot;observed&quot;, &quot;fitted&quot;), whiten = FALSE, npoints = 73L, tol = 1e-10)</div>
+<div class="purp">Native projected hypothesis and error geometry. <span class="pill">Example 04</span></div></article><article class="fn" data-fn="cda_plot_he">
+<div class="sig">cda_plot_he(x, base_size = 11)</div>
+<div class="purp">Plot native two-dimensional HE geometry. <span class="pill">Example 04</span></div></article><article class="fn" data-fn="cda_plot_he3d">
+<div class="sig">cda_plot_he3d(x)</div>
+<div class="purp">Plot native three-dimensional HE geometry. </div></article><article class="fn" data-fn="cda_score_geometry">
+<div class="sig">cda_score_geometry(fit, dims = c(1L, 2L), metric = c(&quot;total&quot;, &quot;within&quot;, &quot;between&quot;, &quot;fitted_within&quot;, &quot;effect_total&quot;), vector_scale = NULL, regions = NULL)</div>
+<div class="purp">Prepare canonical score, centroid and structure-vector coordinates. </div></article><article class="fn" data-fn="cda_plot_triplot">
+<div class="sig">cda_plot_triplot(x, show_scores = TRUE, show_centroids = TRUE, show_vectors = TRUE, base_size = 11)</div>
+<div class="purp">Canonical score biplot or triplot with structure vectors and centroids. </div></article><article class="fn" data-fn="cda_plot_interactive_importance">
+<div class="sig">cda_plot_interactive_importance(x, columns = NULL, variables = NULL, source = &quot;importance&quot;)</div>
+<div class="purp">Inspect variable attribution interactively. </div><div class="note">Interactive route needs plotly (Suggests).</div></article><article class="fn" data-fn="cda_export_figure">
+<div class="sig">cda_export_figure(plot, file, width = 7, height = 5, dpi = 300, background = &quot;white&quot;)</div>
+<div class="purp">Export a scientific figure. </div></article><article class="fn" data-fn="cda_heplot">
+<div class="sig">cda_heplot(fit, which = c(1, 2), ...)</div>
+<div class="purp">Canonical hypothesis-error plot. </div><div class="note">Optional backend: candisc/heplots (Suggests); native alternative: cda_plot_he().</div></article><article class="fn" data-fn="plot_interactive">
+<div class="sig">plot_interactive(fit, dims = c(1, 2), confidence = c(&quot;chi-square&quot;, &quot;none&quot;, &quot;bootstrap-radius&quot;), confidence_level = 0.95, sample_size = c(&quot;frequency&quot;, &quot;rows&quot;, &quot;kish&quot;), show_groups = TRUE, data_ellipsoids = FALSE, ellipse_level = 0.68, show_vectors = FALSE, vector_scale = NULL, source = &quot;canonical&quot;, seed = NULL, R = 999)</div>
+<div class="purp">Interactive canonical score plot. </div><div class="note">Interactive route needs plotly (Suggests).</div></article><article class="fn" data-fn="cda_tour">
+<div class="sig">cda_tour(fit, type = c(&quot;grand&quot;, &quot;lda_pp&quot;), animate = interactive(), ...)</div>
+<div class="purp">Explore multivariate projections with tours. </div><div class="note">Needs tourr (Suggests).</div></article></section><section><h2>8 · Agricultural experimental designs <span class="count">21 functions</span></h2>
+<p class="intro">Designed experiments keep their error strata: split-plot, repeated, mixed, GLS and covariance-component hypotheses with matching tests and bootstrap.</p><article class="fn" data-fn="cda_agri_design">
+<div class="sig">cda_agri_design(data, responses, treatments, design = c(&quot;CRD&quot;, &quot;RCBD&quot;, &quot;DIC&quot;, &quot;DBC&quot;), block = NULL, unit = NULL, interaction = TRUE, tol = 1e-10)</div>
+<div class="purp">Fit an agricultural multivariate fixed-effect design. </div></article><article class="fn" data-fn="cda_agri_term">
+<div class="sig">cda_agri_term(x, term, type = c(&quot;II&quot;, &quot;III&quot;), n_dims = NULL)</div>
+<div class="purp">Canonical analysis of an agricultural treatment hypothesis. </div></article><article class="fn" data-fn="cda_agri_means">
+<div class="sig">cda_agri_means(x, fit = NULL, level = 0.95, by = NULL)</div>
+<div class="purp">Adjusted treatment means and projected centroids. </div></article><article class="fn" data-fn="cda_agri_contrast">
+<div class="sig">cda_agri_contrast(x, weights, n_dims = NULL)</div>
+<div class="purp">Canonical analysis of contrasts among adjusted treatment cells. </div></article><article class="fn" data-fn="cda_agri_trend">
+<div class="sig">cda_agri_trend(x, factor, scores, degree = 1L, n_dims = NULL)</div>
+<div class="purp">Polynomial contrasts at actual quantitative treatment levels. </div></article><article class="fn" data-fn="cda_agri_test">
+<div class="sig">cda_agri_test(x, method = c(&quot;classical&quot;, &quot;gaussian&quot;, &quot;randomization&quot;), statistic = c(&quot;Pillai&quot;, &quot;Wilks&quot;, &quot;Hotelling-Lawley&quot;, &quot;Roy&quot;), B = 999L, seed = NULL, tol = 1e-10, randomized = FALSE)</div>
+<div class="purp">Classical or simulated multivariate inference for agricultural hypotheses. </div></article><article class="fn" data-fn="cda_agri_splitplot">
+<div class="sig">cda_agri_splitplot(data, responses, whole, sub, unit, block = NULL, tol = 1e-10)</div>
+<div class="purp">Balanced split-plot hypotheses with two error strata. </div></article><article class="fn" data-fn="cda_agri_repeated">
+<div class="sig">cda_agri_repeated(data, responses, between, time, unit, block = NULL, tol = 1e-10)</div>
+<div class="purp">Complete-profile multivariate repeated measures. </div></article><article class="fn" data-fn="cda_agri_mixed">
+<div class="sig">cda_agri_mixed(y, X, contrast, cluster, variance_ratio = NULL, upper = 10000, tol = 1e-10)</div>
+<div class="purp">Multivariate separable random-intercept model with REML or fixed variance ratio. </div></article><article class="fn" data-fn="cda_agri_stratum_cda">
+<div class="sig">cda_agri_stratum_cda(x, effect, n_dims = NULL)</div>
+<div class="purp">Canonical description of a selected experimental error stratum. </div></article><article class="fn" data-fn="cda_agri_stratum_test">
+<div class="sig">cda_agri_stratum_test(x, effect, method = c(&quot;classical&quot;, &quot;gaussian&quot;, &quot;randomization&quot;, &quot;parametric&quot;), statistic = c(&quot;Pillai&quot;, &quot;Wilks&quot;, &quot;Hotelling-Lawley&quot;, &quot;Roy&quot;), B = 999L, seed = NULL, randomized = FALSE)</div>
+<div class="purp">Inference using the correct complex-design error stratum. </div></article><article class="fn" data-fn="cda_agri_strata_bootstrap">
+<div class="sig">cda_agri_strata_bootstrap(x, effect, B = 999L, seed = NULL, statistic = c(&quot;Pillai&quot;, &quot;Wilks&quot;, &quot;Hotelling-Lawley&quot;, &quot;Roy&quot;), resample_blocks = FALSE)</div>
+<div class="purp">Design-preserving bootstrap for split plots and repeated profiles. </div></article><article class="fn" data-fn="cda_agri_gls">
+<div class="sig">cda_agri_gls(y, X, contrast, V, tol = 1e-10)</div>
+<div class="purp">Multivariate GLS with a known observation covariance shape. </div></article><article class="fn" data-fn="cda_agri_splitsplit">
+<div class="sig">cda_agri_splitsplit(data, responses, whole, sub, subsub, unit, subunit, block = NULL, tol = 1e-10)</div>
+<div class="purp">Balanced split-split-plot hypotheses with three error strata. </div></article><article class="fn" data-fn="cda_agri_covariance">
+<div class="sig">cda_agri_covariance(y, X, contrast, kernels = list(), tol = 1e-10, maxit = 300L, starts = 3L)</div>
+<div class="purp">Nonseparable Gaussian covariance-component model. </div></article><article class="fn" data-fn="cda_agri_temporal">
+<div class="sig">cda_agri_temporal(y, X, contrast, unit, time, random_intercept = TRUE, kernels = list(), range_bounds = NULL, tol = 1e-10, maxit = 300L, starts = 3L)</div>
+<div class="purp">Irregular occasions with estimated continuous-time correlation. </div></article><article class="fn" data-fn="cda_agri_covariance_test">
+<div class="sig">cda_agri_covariance_test(x, B = 199L, seed = NULL)</div>
+<div class="purp">Refitted null parametric bootstrap of the nonseparable Wald statistic. </div></article><article class="fn" data-fn="cda_agri_covariance_cda">
+<div class="sig">cda_agri_covariance_cda(x, n_dims = NULL)</div>
+<div class="purp">Descriptive canonical geometry of a covariance-component contrast. </div></article><article class="fn" data-fn="cda_agri_bootstrap">
+<div class="sig">cda_agri_bootstrap(x, effect = &quot;contrast&quot;, B = 199L, seed = NULL, n_dims = NULL, resample_blocks = FALSE)</div>
+<div class="purp">Full-model complex-design bootstrap for canonical attributions. </div></article><article class="fn" data-fn="cda_agri_bootstrap_importance">
+<div class="sig">cda_agri_bootstrap_importance(bootstrap, methods = c(&quot;coefficients&quot;, &quot;structure&quot;, &quot;potency&quot;, &quot;drc&quot;, &quot;loss&quot;), level = 0.95, interval = c(&quot;percentile&quot;, &quot;basic&quot;, &quot;normal&quot;), min_valid = 100L, min_fraction = 0.8, min_tail = 5L, ...)</div>
+<div class="purp">Aligned attribution and pointwise intervals for complex designs. </div></article><article class="fn" data-fn="cda_agri_summary">
+<div class="sig">cda_agri_summary(x, effects = NULL, type = c(&quot;II&quot;, &quot;III&quot;), methods = c(&quot;coefficients&quot;, &quot;structure&quot;, &quot;drc&quot;, &quot;loss&quot;), inference = c(&quot;none&quot;, &quot;classical&quot;, &quot;parametric&quot;), B = 199L, seed = NULL, adjust = c(&quot;none&quot;, &quot;holm&quot;))</div>
+<div class="purp">Consolidate agricultural effect tables without mixing error strata. </div></article></section><section><h2>9 · Data, simulation, reporting, app and interoperability <span class="count">8 functions</span></h2>
+<p class="intro">Bundled simulated data, simulation with known truth, reproducible reports, audit, SAS comparison and the Shiny workbench.</p><article class="fn" data-fn="cda_example_data">
+<div class="sig">cda_example_data(name = c(&quot;balanced&quot;, &quot;heterocov&quot;, &quot;outliers&quot;, &quot;highdim&quot;, &quot;agro&quot;))</div>
+<div class="purp">Load a bundled canonDiscrim example dataset. <span class="pill">Example 02, 04</span></div><div class="note">Bundled simulated datasets only (balanced/heterocov/outliers/highdim/agro); not field data.</div></article><article class="fn" data-fn="simulate_cda">
+<div class="sig">simulate_cda(scenario = c(&quot;balanced&quot;, &quot;heterocov&quot;, &quot;overlap&quot;, &quot;separated&quot;, &quot;collinear&quot;, &quot;highdim&quot;, &quot;outliers&quot;, &quot;heavy_tail&quot;, &quot;irrelevant&quot;, &quot;sparse&quot;, &quot;unbalanced&quot;, &quot;multimodal&quot;), n_per_group = 30, groups = 3, p = 5, separation = 1.5, seed = 1234)</div>
+<div class="purp">Simulate discriminant-analysis data with known scenarios. </div></article><article class="fn" data-fn="cda_report">
+<div class="sig">cda_report(fit, file = &quot;canonDiscrim_report.Rmd&quot;, output = c(&quot;rmd&quot;, &quot;html&quot;, &quot;docx&quot;, &quot;pdf&quot;), title = &quot;Canonical Discriminant Analysis Report&quot;, render = FALSE, confidence = TRUE, level = 0.95)</div>
+<div class="purp">Create a reproducible CDA report. </div><div class="note">R Markdown report; needs knitr/rmarkdown + Pandoc (Suggests).</div></article><article class="fn" data-fn="cda_report_bundle">
+<div class="sig">cda_report_bundle(x, directory, methods = c(&quot;coefficients&quot;, &quot;structure&quot;, &quot;drc&quot;, &quot;loss&quot;), bootstrap = NULL, title = &quot;Canonical discrimination audit&quot;, max_rows = 100L)</div>
+<div class="purp">Export a self-contained audit report and complete summary tables. </div></article><article class="fn" data-fn="cda_audit">
+<div class="sig">cda_audit(fit, diagnostics = TRUE)</div>
+<div class="purp">Audit a canonical discriminant workflow. </div></article><article class="fn" data-fn="compare_sas_candisc">
+<div class="sig">compare_sas_candisc(fit, sas_out = NULL, sas_outstat = NULL, tolerance = 1e-06)</div>
+<div class="purp">Compare canonDiscrim output with exported SAS PROC CANDISC results. </div></article><article class="fn" data-fn="launch_cda_app">
+<div class="sig">launch_cda_app(fit = NULL, launch.browser = TRUE)</div>
+<div class="purp">Launch the canonDiscrim teaching/professional Shiny app. </div><div class="note">Needs shiny (Suggests).</div></article><article class="fn" data-fn="cda_workbench">
+<div class="sig">cda_workbench(run = FALSE, launch.browser = TRUE)</div>
+<div class="purp">Build or launch the integrated Shiny workbench. </div><div class="note">Shiny workbench; needs shiny/bslib (Suggests) to launch.</div></article></section>
+
+<div class="card"><h2>Coverage &amp; provenance</h2>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>Exports in <code>NAMESPACE</code> (0.9.0 audit snapshot)</td><td>104</td></tr>
+<tr><td>Functions on this sheet (12 + 8 + 17 + 10 + 5 + 8 + 15 + 21 + 8)</td><td>104 / 104, each once</td></tr>
+<tr><td>Signatures</td><td><code>formals()</code> of the installed 0.9.0 build, defaults verbatim</td></tr>
+<tr><td>Purposes &amp; grouping</td><td>Help-page titles; workflow grouping is editorial, not API</td></tr>
+<tr><td>Type size</td><td>Body 18px on screen / 11.5pt in print; signatures and notes at body size</td></tr>
+</table>
+<p>Colour scheme C · Campo &amp; Matriz: field green <code>#274C2B</code>, cream
+<code>#F7F4EA</code>, matrix blue <code>#38618C</code>, gold <code>#D9A441</code>.</p></div>
+
+<footer>canonDiscrim 0.9.0 cheatsheet (EN) · generated from the audited source snapshot
+(fact table + NAMESPACE + formals) · validation candidate, not on CRAN.</footer>
+</div></body></html>
